@@ -40,3 +40,9 @@ Allen & Heath DR128 is a standalone DSP/routing processor after configuration. W
 
 ## Archive boundary
 This brief preserves substantive decisions and actionable state from the available conversation, not a complete verbatim export, credentials, raw photographs or generated mockups. Existing handover is the detailed longitudinal record. No software deployment is represented by this documentation commit.
+
+
+### 29 November 2026 — 19:26 GMT: network reservation and audio baseline
+- User confirms DrayTek DHCP reservation for Bullshits: `10.0.0.32`. SSH target `studio@10.0.0.32`; hostname `bullshits.local` remains available where mDNS works. Reservation reported by user; address not independently checked.
+- RDLibrary 4.4.1 opened successfully, showing generated cart 999999 Test Tone. Native Rivendell playback not yet audible; no error reported. ALSA direct headphone test `speaker-test -D plughw:CARD=Headphones,DEV=0 -c 2 -t sine -f 440 -l 1` physically confirmed audible. PipeWire and caed running; no JACK daemon observed; Airlite not yet detected on USB.
+- User installed desktop app and opened Codex; remote SSH capability/connection still to be tested. Do not expose SSH publicly.

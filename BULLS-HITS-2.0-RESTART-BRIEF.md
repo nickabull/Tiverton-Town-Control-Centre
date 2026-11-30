@@ -113,3 +113,8 @@ This brief preserves substantive decisions and actionable state from the availab
 
 - Played the same 16-second 440 Hz stereo cut, cart `999998`, through RDAirPlay in Manual mode. Card 1 / Airlite channel 4 played at 20:28:01 and card 2 / channel 5 at 20:29:18. Both completed without an ALSA playback error in their Rivendell log windows.
 - With one channel in CUE at a time and both faders down, the operator reported matching levels on channels 4 and 5, with each reaching the meter mark −12 at full GAIN. FFmpeg measured the source WAV at −13 dBFS peak and −16 dBFS mean. Use a representative programme cart to set working gain and check whether the intermittent clicks recur. The click cause remains open.
+
+### 30 November 2026 — 20:32 GMT — Channel 4 click check
+
+- Played Rivendell's built-in 10-second test tone, cart `999999`, on Main Log Output 1 / Airlite channel 4 from 20:31:50 to 20:32:00. The Rivendell log showed normal completion without an ALSA playback error in that window.
+- With both faders down, channel ON buttons off, CUE on 4 only, and channel GAIN at 1 o’clock, the operator heard the tone without clicks and saw no LEDs light on the CUE meter. The library showed three test-tone carts. Working gain still needs a check with a representative programme cart after import.

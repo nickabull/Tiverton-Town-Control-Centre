@@ -68,7 +68,7 @@ footer{color:#b7b7b7;font-size:12px;padding:9px 2px}
 <details><summary>⚙ SETTINGS · Facebook group link &amp; fixture</summary>
 <label for="fbUrl">Facebook group link (saved only on this phone)</label><div class="row"><input id="fbUrl" type="url" placeholder="https://www.facebook.com/groups/…"><button id="saveGroup" class="smallbtn">SAVE</button></div>
 <p class="note">Paste the address of Darren's group once. We only store it in this browser, not in GitHub.</p>
-<label for="fixture">Fixture</label><select id="fixture"><option value="2026-11-28">Sat 28 Nov · Hartpury v Tiverton</option><option value="2026-11-23">Mon 23 Nov · Swindon Supermarine v Tiverton (archive)</option></select>
+<label for="fixture">Fixture</label><select id="fixture"><option value="2026-12-05">Sat 5 Dec · Tiverton v Swindon Supermarine</option><option value="2026-11-28">Sat 28 Nov · Hartpury v Tiverton</option><option value="2026-11-23">Mon 23 Nov · Swindon Supermarine v Tiverton (archive)</option></select>
 <p class="note">Only these authorised match dates are enabled. The reporter account must be added separately before Darren can submit directly.</p>
 </details>
 <footer><p>Only relay group posts with Darren's permission. This screen never reads Facebook automatically. <a class="textlink" href="https://github.com/nickabull/Tiverton-Town-Control-Centre/actions/workflows/publish-manual-facebook-post.yml" target="_blank" rel="noopener">Publishing status ↗</a></p></footer>
@@ -76,9 +76,9 @@ footer{color:#b7b7b7;font-size:12px;padding:9px 2px}
 <script>
 (()=>{"use strict";
 const $=id=>document.getElementById(id);
-const fixtures={"2026-11-28":{teams:"HARTPURY UNIVERSITY <strong>v</strong> TIVERTON TOWN",day:"SAT 28 NOV 2026 · 15:00"},"2026-11-23":{teams:"SWINDON SUPERMARINE <strong>v</strong> TIVERTON TOWN",day:"MON 23 NOV 2026 · 19:45"}};
+const fixtures={"2026-12-05":{teams:"TIVERTON TOWN <strong>v</strong> SWINDON SUPERMARINE",day:"SAT 5 DEC 2026 · 15:00"},"2026-11-28":{teams:"HARTPURY UNIVERSITY <strong>v</strong> TIVERTON TOWN",day:"SAT 28 NOV 2026 · 15:00"},"2026-11-23":{teams:"SWINDON SUPERMARINE <strong>v</strong> TIVERTON TOWN",day:"MON 23 NOV 2026 · 19:45"}};
 const params=new URLSearchParams(location.search);
-const matchDate=params.get("date") in fixtures?params.get("date"):"2026-11-28";
+const matchDate=params.get("date") in fixtures?params.get("date"):"2026-12-05";
 $("fixture").value=matchDate;
 let lastUrl="";
 function ukClock(){return new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date())}

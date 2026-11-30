@@ -1,5 +1,11 @@
 # Tivvy Programme Designer — project handover
 
+## 30 November 2026 · 15:08 GMT — assembly checkpoint
+
+- League So Far user approved at 14:17; residual substitution verification deferred to Thursday preflight. Official audit 46434297806 reconciled 19 fixtures, 32 goals, six penalties, 26 cards; player-data commits 84b067be1b064c23466b2ee9692e73071fc45956 and Dorchester screenshot correction 07510701974b5dc1dcf189a56efa076803953863; renderer 8cc88e45bd289dceda807ff8133e3cbd902b3d86. Four browser page grabs and corrected first page received.
+- Around the League two user-supplied photos imported and visual layout accepted; importer 20d0a6b6bc85baa9e32a6cc684ce94a899b5364d. Photo rights and credits remain Thursday checks. Checkpoint A JSON backup confirmed by user at 14:30, too large to attach; restore not tested.
+- Current task: assembly, including Next Away Trip and On This Day. Bristol Manor Farm 19 Dec away corrections 611223c30ae58aa4b742f50d278cbce1631782a2 (player repo) and 07582eee23db66acb9616698b2e73bfff9071462 (control centre). Website guide 038f693a1afc87e44e3f9310a7c772fc3bd8e0ce. Away trial 71f21d4eb5c6fc9f2aa475fc5b125343b702e8ba rendered, competition clipped. Fix 02aa3654be081af4c740130d9c1481a76284f6a3: taller fixture bar and shifted rows; new V2 trial, browser QA pending. Stadium photo not sourced or inserted. On This Day still outstanding. No cloud deployment, latest edition cloud save, cross-device restore or promotion yet.
+
 ## 30 November 2026 · 13:56 GMT — LOCKED production plan for 5 December Swindon edition
 
 User explicitly requests strict sequential execution, one step at a time, no distractions or feature creep. Saturday's digital PDF is absolute priority; no Canva. Do not advance until current gate is accepted or user explicitly changes priority.

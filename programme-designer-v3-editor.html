@@ -1477,6 +1477,24 @@ $('addMatrix').onclick=()=>{
  const matrix=ensureMatrix();multiSelected.clear();multiSelected.add(matrix.id);selected=matrix.id;paint();save('matrix-add');syncMatrix(matrix,false);
 };
 $('matrixRefresh').onclick=()=>syncMatrix(current(),true);
+const verifiedStandingsButton=document.createElement('button');
+verifiedStandingsButton.type='button';verifiedStandingsButton.className='button';verifiedStandingsButton.textContent='REFRESH VERIFIED LEAGUE TABLE';
+$('matrixRefresh').parentElement.parentElement.insertBefore(verifiedStandingsButton,$('matrixRefresh').parentElement);
+verifiedStandingsButton.onclick=async()=>{
+ const table=layers.find(l=>l.type==='standings');
+ if(!table){alert('Open the new editable league table page first. No changes made.');return}
+ if(!confirm('Refresh this editable league table from the verified Programme Centre revision?'))return;
+ try{
+  const d=await window.TivvyMatrix.verifiedFeed();
+  const date=d.date.split('-').reverse().join('/');
+  table.standingsRows=d.rows;table.dataRevision=d.revision;table.standingsDate=d.date;
+  for(const l of layers){
+   if(l.type!=='text'||!(/TABLE DATE/i.test(l.name||'')))continue;
+   for(const key of ['text','richHtml'])if(typeof l[key]==='string')l[key]=l[key].replace(/\d{1,2}\/\d{1,2}\/\d{2,4}/g,date.slice(0,6)+date.slice(-2));
+  }
+  paint();save('verified-standings-refresh');alert('Verified league table updated through '+d.date+' · '+d.count+' results');
+ }catch(e){alert('Refresh stopped: '+e.message)}
+};
 $('addText').onclick=()=>add('text');$('addYellow').onclick=()=>add('shape');$('addPhoto').onclick=()=>$('assetInput').click();$('assetInput').onchange=e=>{const f=e.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{add('image',reader.result);$('assetInput').value=''};reader.readAsDataURL(f)};
 
 function duplicateLayer(){

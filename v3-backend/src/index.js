@@ -1640,7 +1640,8 @@ function fullDesignerTrialPortal(){
  const originalAssetRefs=new Map(),referencePages=new Map();
  function sourcePdfPage(p){
   if(!p)return 0;
-  const direct=Number(p.source||0);
+  if(p.matchContinuation)return 0;
+  const direct=Number(p.source||p.masterSource||0);
   if(Number.isInteger(direct)&&direct>=1&&direct<=54)return direct;
   // Old backup provenance: page IDs such as issue-20261114-p06
   // retain the original PDF number even if the manifest source field
@@ -1726,13 +1727,13 @@ function fullDesignerTrialPortal(){
    return l;
   });
  }
+ function referenceUrl(n){const ref=referencePages.get(n);if(!ref)return null;return ref.original?.v3CloudAsset?sourceUrl(ref.original):"/api/issues/"+encodeURIComponent(copy.issue.id)+"/reference-pages/"+n;}
  function page(){return copy?.document.pages.find(x=>x.id===pageId)}
  function inject(){
   if(!copy||!page()||!frameReady)return;
   const draft=toEditor(page().layers);
   const pdfPage=sourcePdfPage(page());
-  const referenceURL=pdfPage>=1&&pdfPage<=54&&referencePages.has(pdfPage)?
-   "/api/issues/"+encodeURIComponent(copy.issue.id)+"/reference-pages/"+pdfPage:null;
+  const referenceURL=referenceUrl(pdfPage);
   $("frame").contentWindow.postMessage({type:"tivvy-cloud-load",cloudIssue:copy.issue.id,pageId,layers:draft,referenceURL},location.origin);
  }
  function schedule(){clearTimeout(timer);if(blocked)return;timer=setTimeout(()=>void save(true),1800)}
@@ -1773,7 +1774,7 @@ function fullDesignerTrialPortal(){
  }
  function setPages(){
   const sel=$("pages");sel.replaceChildren();
-  copy.document.pages.forEach((p,i)=>sel.add(new Option(String(i+1)+". "+p.name,p.id)));
+  let exportNo=0;copy.document.pages.forEach(p=>sel.add(new Option((p.include!==false?String(++exportNo)+". ":"EXCLUDED · ")+p.name,p.id)));
   sel.disabled=false;
  }
  function openPage(id){
@@ -1792,6 +1793,7 @@ function fullDesignerTrialPortal(){
   if(obj.document.migrationState!=="CLOUD_EDIT_TRIAL")throw Error("The selected issue is not an independent cloud trial");
   copy=obj;dirty=false;blocked=false;serial=0;clearConflict();originalAssetRefs.clear();
   referencePages.clear();
+  for(const ref of copy.document.referencePages||[])if(ref.original?.v3CloudAsset)referencePages.set(Number(ref.page),ref);
   try{
    const refs=await api(API+encodeURIComponent(id)+"/reference-pages");
    for(const item of refs.pages||[])referencePages.set(Number(item.pdf_page),item);
@@ -1856,7 +1858,7 @@ function fullDesignerTrialPortal(){
   if(!copy||!page())return;
   const pdfPage=sourcePdfPage(page());
   if(!referencePages.has(pdfPage)){state("Original PDF reference not migrated for page "+pdfPage,"bad");return}
-  window.open(API+encodeURIComponent(copy.issue.id)+"/reference-pages/"+pdfPage,"_blank","noopener,noreferrer");
+  window.open(referenceUrl(pdfPage),"_blank","noopener,noreferrer");
  };
  $("check").onclick=async()=>{await checkRemote();if(!conflictDetected)state("No newer cloud revision found · current copy v"+(copy?.version||"?"),"good")};
  $("save").onclick=async()=>{

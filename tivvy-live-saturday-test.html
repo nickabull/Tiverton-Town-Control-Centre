@@ -143,7 +143,7 @@ button.x-expand:hover{background:#554b6b}
 <div class="layout" id="combinedLayout" data-active-panel="featured">
 <section class="panel" id="featuredPanel" aria-label="Featured match"><h2>FEATURED MATCH</h2>
 <div class="matchhead"><span class="teams" id="fixtureHome">TIVERTON TOWN</span><strong class="score" id="featureScore">—</strong><span class="teams" id="fixtureAway">FIXTURE PENDING</span></div>
-<div class="matchmeta" id="featuredMeta">Awaiting verified data</div>
+<div class="matchmeta" id="featuredMeta">Awaiting verified data</div><div id="featuredCountdown" hidden role="timer" style="text-align:center;color:#ffda00;font:700 24px Antonio,Impact,Arial,sans-serif;padding:8px 0"></div>
 <details id="tivvyLineup" class="matchmeta"><summary>Tiverton team sheet</summary><div id="lineupContent">Awaiting a verified team sheet.</div></details>
 <h3>Match timeline</h3><div class="scroll" id="featuredEvents" aria-live="polite">Loading incidents…</div>
 <div class="foot"><span id="featureDiag">Source check pending</span><a href="https://www.southern-football-league.co.uk/live" target="_blank" rel="noopener">Southern League live listings</a></div>
@@ -232,7 +232,17 @@ function formatFixtureScore(m){
  if(pregame(m))return m?.isFeatured?(fixture.kickoff||"KO"): (/^\d\d:\d\d$/.test(m?.kickoff||"")?m.kickoff:"KO");
  return scoreText(m?.score);
 }
+function updateFeaturedCountdown(){
+ const el=$("featuredCountdown"),m=current.matchday?.featured;
+ const remaining=matchday.kickoffTime(EXPECTED_DATE,fixture.kickoff)-Date.now();
+ const status=String(m?.status||"");
+ if(!Number.isFinite(remaining)||remaining<=0||postponement(m)||/full.?time|half.?time|in.?play|first.?half|second.?half|finished/i.test(status)){el.hidden=true;return}
+ const seconds=Math.ceil(remaining/1000),pad=n=>String(n).padStart(2,"0");
+ el.textContent="KICK-OFF IN "+Math.floor(seconds/86400)+"D "+pad(Math.floor(seconds%86400/3600))+"H "+pad(Math.floor(seconds%3600/60))+"M "+pad(seconds%60)+"S";
+ el.hidden=false;
+}
 function renderFeatured(){
+updateFeaturedCountdown();
 const d=current.matchday, m=d?.featured;
 $("featureDiag").textContent=d?(d.status==="ok"?"SOURCE CHECKED · ":"SOURCE ERROR · ")+uk(d.checkedAt):"Awaiting today's collector";
 if(!m){
@@ -528,6 +538,7 @@ async function refreshMidweek(){
  midweekBoard=await matchday.midweek(EXPECTED_DATE);
  if(chosen!=="xupdates")renderRight();
 }
+updateFeaturedCountdown();setInterval(updateFeaturedCountdown,1000);
 poll();
 if(EXPECTED_DATE<new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}))refreshLineup();
 refreshMidweek();

@@ -1490,7 +1490,7 @@ verifiedStandingsButton.onclick=async()=>{
   table.standingsRows=d.rows;table.dataRevision=d.revision;table.standingsDate=d.date;
   for(const l of layers){
    if(l.type!=='text'||!(/TABLE DATE/i.test(l.name||'')||/TABLE AS AT/i.test(String(l.text||'')+' '+String(l.richHtml||'').replace(/<[^>]*>/g,' '))))continue;
-   for(const key of ['text','richHtml'])if(typeof l[key]==='string')l[key]=l[key].replace(/\d{1,2}\/\d{1,2}\/\d{2,4}/g,date.slice(0,6)+date.slice(-2)).replace(/\d{1,2}\s+[A-Za-z]+\s+20\d{2}/g,new Date(d.date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}));
+   for(const key of ['text','richHtml'])if(typeof l[key]==='string')l[key]=l[key].replace(/\d{1,2}\/\d{1,2}\/\d{2,4}/g,date.slice(0,6)+date.slice(-2)).replace(/\d{1,2}\s+[A-Za-z]+\s+20\d{2}/g,new Date(d.date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).toUpperCase());
   }
   paint();save('verified-standings-refresh');alert('Verified league table updated through '+d.date+' · '+d.count+' results');
  }catch(e){alert('Refresh stopped: '+e.message)}

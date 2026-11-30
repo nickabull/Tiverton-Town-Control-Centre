@@ -120,7 +120,7 @@ body.nav-collapsed #pageNavigation{display:none}
 <p><a style="color:#ffda00" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/source-hub" target="_blank" rel="noopener noreferrer">OPEN MATCHDAY SOURCE HUB</a> · Southern League, FootballWebPages, official X updates and Viv Flickr discovery. ESPN pending.</p>
 <p><a style="color:#ffda00" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/cloud-import" target="_blank" rel="noopener noreferrer">OPEN SAFE CLOUD MIGRATION</a> · After Worker deployment, analyse a full browser backup, then create a separate verified archival cloud copy; never replaces this browser&#39;s drafts.</p>
 <p class="muted">The original browser programme remains local. Keep your JSON backups. Full legacy editor-to-cloud autosync, separate PDF reference art and production PDF are not yet connected.</p>
-<p><button class="btn gold" id="cloudAuditBtn">CHECK ALL PAGES FOR CLOUD SAVE</button>
+<p><button class="btn gold" id="cloudInventoryBtn">BUILD LOSSLESS MIGRATION INVENTORY</button></p><pre id="cloudInventoryStatus" style="white-space:pre-wrap"></pre><p><button class="btn gold" id="cloudAuditBtn">CHECK ALL PAGES FOR CLOUD SAVE</button>
 <button class="btn" id="cloudAuditReportBtn" disabled>DOWNLOAD READINESS REPORT</button></p>
 <p id="cloudAuditStatus" role="status" class="muted">Read-only check. No uploads or changes to page designs.</p>
 <pre id="cloudAuditSummary" style="white-space:pre-wrap;max-height:210px;overflow:auto;color:#eee;font-size:12px"></pre>
@@ -662,6 +662,57 @@ function csv(){
    }catch(e){output.textContent="No readiness report was confirmed.";status.textContent="CHECK FAILED: "+e.message}
    finally{db?.close();button.disabled=false}
  }
+
+ $("cloudInventoryBtn").onclick=async()=>{
+ const btn=$("cloudInventoryBtn"),out=$("cloudInventoryStatus");btn.disabled=true;let db=null;
+ try{
+ if(loadedEditorPage&&!await flushEditor())throw Error("Current draft not saved");
+ db=await openBackupDb();
+ const inventory={format:"tivvy-migration-inventory-v1",created:new Date().toISOString(),issue:"Tiverton Town v Swindon Supermarine · 2026-12-05",pages:structuredClone(pages),trash:structuredClone(trash),active,entries:[],uniqueAssets:[],references:[],problems:[]};
+ const seen=new Map(),enc=new TextEncoder();
+ const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+ let occurrences=0,originalBytes=0,draftBytes=0;
+ async function walk(v,row){
+ if(typeof v==="string"){
+ if(!v.startsWith("data:"))return v;
+ const m=/^data:([^;,]+);base64,([A-Za-z0-9+/=\r\n]+)$/.exec(v);
+ if(!m){inventory.problems.push(row.id+": unsupported data URI");return null}
+ const mime=m[1].toLowerCase();
+ if(!["image/png","image/jpeg","image/webp","image/gif","image/avif","application/pdf"].includes(mime)){inventory.problems.push(row.id+": unsupported "+mime);return null}
+ const raw=Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0));
+ const sha256=await hash(raw),key=mime+":"+sha256;
+ occurrences++;row.assets++;
+ if(raw.length>95000000)inventory.problems.push(row.id+": original exceeds 95 MB");
+ if(!seen.has(key)){const entry={mime,sha256,size:raw.length};seen.set(key,entry);inventory.uniqueAssets.push(entry);originalBytes+=raw.length}
+ return {v3CloudAsset:"00000000-0000-4000-8000-000000000000",mime_type:mime,sha256,size:raw.length};
+ }
+ if(Array.isArray(v)){const arr=[];for(const x of v)arr.push(await walk(x,row));return arr}
+ if(v&&typeof v==="object"){const obj={};for(const [k,x] of Object.entries(v))Object.defineProperty(obj,k,{value:await walk(x,row),enumerable:true,writable:true,configurable:true});return obj}
+ return v;
+ }
+ const targets=[];
+ for(const [i,p] of [...pages,...trash].entries()){
+ out.textContent="Reading draft "+(i+1)+" of "+(pages.length+trash.length)+" · "+p.name;
+ const raw=await getBackup(db,PREFIX+p.id)||localStorage.getItem(PREFIX+p.id);
+ const row={id:p.id,hasDraft:!!raw,bytes:raw?new Blob([raw]).size:0,assets:0};inventory.entries.push(row);draftBytes+=row.bytes;
+ const layers=raw?JSON.parse(raw):[];if(!Array.isArray(layers))throw Error("Invalid draft "+p.id);
+ targets.push({...p,layers:await walk(layers,row)});
+ }
+ if(!refDb)throw Error("Original PDF reference database unavailable");
+ for(let n=1;n<=54;n++){
+ const blob=await refGet("page-"+String(n).padStart(2,"0"));
+ if(!blob){inventory.problems.push("Missing PDF reference "+n);continue}
+ inventory.references.push({page:n,size:blob.size,sha256:await hash(await blob.arrayBuffer())});
+ }
+ const candidate={pages:targets.slice(0,pages.length),trash:targets.slice(pages.length),sourceActivity:log,sourceActivePage:active,migrationState:"ARCHIVAL_COPY_NOT_EDITOR_READY"};
+ inventory.metadataBytes=enc.encode(JSON.stringify(candidate)).length;
+ if(inventory.metadataBytes>2900000)inventory.problems.push("Metadata exceeds 2.9 MB; requires segmented metadata");
+ inventory.summary={production:pages.filter(p=>p.include).length,editorPages:pages.length,deleted:trash.length,drafts:inventory.entries.filter(x=>x.hasDraft).length,draftBytes,occurrences,uniqueAssets:seen.size,uniqueAssetBytes:originalBytes,references:inventory.references.length};
+ if(inventory.summary.production!==55)inventory.problems.push("Expected 55 production pages");
+ download("tivvy-lossless-migration-inventory.json",JSON.stringify(inventory,null,2),"application/json");
+ out.textContent=JSON.stringify(inventory.summary,null,2)+"\nMetadata bytes: "+inventory.metadataBytes+"\nBlocking issues: "+inventory.problems.length+"\n"+inventory.problems.join("\n")+"\nInventory downloaded. No cloud upload or local draft replacement.";
+ }catch(e){out.textContent="Inventory stopped: "+e.message}finally{db?.close();btn.disabled=false}
+ };
  $("cloudAuditBtn").onclick=auditCloudReadiness;
  $("cloudAuditReportBtn").onclick=()=>{if(lastCloudAudit)download("tivvy-v3-cloud-readiness.json",JSON.stringify(lastCloudAudit,null,2),"application/json")};
 

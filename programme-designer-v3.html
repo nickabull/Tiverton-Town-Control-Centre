@@ -693,19 +693,33 @@ async function buildAutoShirtTrials(){
   const when=new Date(report.latestResult+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).toUpperCase();
   for(const [n,heading] of targets){
    const old=pages.find(p=>p.source===n);
-   if(!old||pages.some(p=>p.trialFor===n||p.name.startsWith('PAGE '+n+' · SHIRT'))){skipped.push(n);continue}
+   const existing=pages.find(p=>p.trialFor===n||p.name.startsWith('PAGE '+n+' · SHIRT'));
+   if(!old||(existing&&(n!==20||existing.include))){skipped.push(n);continue}
    const id=newId(),layers=[...art,...bottom].map(l=>({...structuredClone(l),id:newId(),locked:true,base:false}));
    layers.push({...structuredClone(title),id:newId(),text:heading,richHtml:null,name:'WHITE HEADING',z:160});
    layers.push({...structuredClone(sub),id:newId(),text:'SOUTHERN LEAGUE DIVISION ONE SOUTH · UP TO '+when,richHtml:null,name:'DATA DATE',z:160});
    if(n===20){
+    const dateLayer=layers.find(l=>l.name==='DATA DATE');dateLayer.text='KEY STATS FROM THE 2026/27 LEAGUE SEASON · UP TO '+when;
+    const panel=(name,x,y,w,h,fill)=>({...textLayer(name,'',x,y,w,h,10),type:'shape',fill,z:110});
+    const txt=(name,value,x,y,w,h,font,color='#111111')=>({...textLayer(name,String(value),x,y,w,h,font),align:'center',color});
     const ordinal=row.pos+(row.pos%100>=11&&row.pos%100<=13?'th':({1:'st',2:'nd',3:'rd'}[row.pos%10]||'th'));
     const vals=[['POSITION',ordinal],['POINTS',row.pts],['PLAYED',row.p],['WON',row.w],['DRAWN',row.d],['LOST',row.l],['GOALS FOR',row.gf],['GOALS AGAINST',row.ga],['GD',row.gd>0?'+'+row.gd:row.gd]];
-    vals.forEach(([label,value],i)=>{const x=15+i*63;layers.push({...textLayer(label,label,x,180,62,22,10),align:'center'},{...textLayer(label+' VALUE',String(value),x,203,62,40,24),align:'center'})});
+    vals.forEach(([label,value],i)=>{const x=15+i*63;layers.push(panel(label+' HEADER',x,178,62,21,'#ffd200'),panel(label+' CELL',x,200,62,37,'#fff6d8'),txt(label,label,x,179,62,20,10),txt(label+' VALUE',value,x,201,62,36,24))});
     const home=rec(fs.filter(x=>x.venue==='H')),away=rec(fs.filter(x=>x.venue==='A'));
-    const form=fs.slice(-5).map(m=>{const [g,h]=m.result.split('-').map(Number);return g>h?'W':g===h?'D':'L'}).join('  ');
-    [['FORM',form],['HOME RECORD','W '+home.w+'  D '+home.d+'  L '+home.l+'\nF '+home.gf+'  A '+home.ga],['AWAY RECORD','W '+away.w+'  D '+away.d+'  L '+away.l+'\nF '+away.gf+'  A '+away.ga]].forEach(([label,value],i)=>{const x=15+i*190;layers.push({...textLayer(label,label,x,255,185,25,14),align:'center'},{...textLayer(label+' VALUE',value,x,285,185,65,19),align:'center'})});
-    layers.push(textLayer('PLAYER LEADERS — REVIEW','PLAYER LEADERS · DATA AND PHOTOS TO BE VERIFIED',20,365,555,40,16));
-    layers.push(textLayer('NEXT FIXTURES — REVIEW','NEXT FIXTURES · VERIFIED FIXTURE BINDING PENDING',20,455,555,40,16));
+    const form=fs.slice(-5).map(m=>{const [g,h]=m.result.split('-').map(Number);return g>h?'W':g===h?'D':'L'});
+    const colors={W:'#16833b',D:'#ba6500',L:'#c52229'};
+    ['FORM','HOME RECORD','AWAY RECORD'].forEach((label,i)=>{const x=15+i*190;layers.push(panel(label+' HEADER',x,246,185,23,'#ffd200'),panel(label+' PANEL',x,270,185,62,'#fff6d8'),txt(label,label,x,247,185,22,14));if(i===0)form.forEach((v,j)=>layers.push(txt('FORM '+j,v,x+20+j*29,280,28,35,23,colors[v])));else{const a=i===1?home:away;['W','D','L'].forEach((v,j)=>layers.push(txt(label+' '+v,v+' '+a[v.toLowerCase()],x+12+j*54,273,54,28,18,colors[v])));layers.push(txt(label+' GOALS','F '+a.gf+'   A '+a.ga,x,300,185,28,17));}});
+    const ps=new Map(), getPlayer=name=>{if(!ps.has(name))ps.set(name,{name,apps:0,goals:0,mins:0});return ps.get(name)};
+    const minute=v=>{const m=String(v??'').match(/^(\d+)(?:\+(\d+))?$/);return m?Number(m[1])+Number(m[2]||0):null};
+    for(const m of fs){for(const p of [...(m.starterDetails||[]),...(m.subDetails||[]).filter(p=>p.used===true)]){if(!p.name)continue;const a=getPlayer(p.name);a.apps++;a.goals+=Number(p.goalCount||0);const on=minute(p.onMinute)??0,off=minute(p.offMinute)??90;a.mins+=Math.max(0,off-on)}}
+    const players=[...ps.values()];
+    [['TOP SCORER','goals','GOALS'],['MOST APPEARANCES','apps','APPEARANCES'],['MOST MINUTES','mins','MINUTES (APPROX.)']].forEach(([label,key,unit],i)=>{const x=15+i*190,max=Math.max(0,...players.map(p=>p[key])),names=players.filter(p=>p[key]===max).map(p=>p.name).join(' / ');layers.push(panel(label+' HEADER',x,340,185,22,'#ffd200'),panel(label+' PANEL',x,363,185,100,'#fff6d8'),txt(label,label,x,341,185,21,14),txt(label+' NAMES',names,x+3,365,179,39,13),txt(label+' VALUE',max,x,404,185,32,26),txt(label+' UNIT',unit,x,436,185,22,10));});
+    const fixtureData=JSON.parse(await get('https://nickabull.github.io/Tiverton-Town-Get-Player-Info/match-centre-fixtures-2026-27.json'));
+    const upcoming=fixtureData.fixtures.filter(m=>m.date>report.latestResult&&!m.result&&!/postponed|cancelled/i.test(m.notes||'')).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,10);
+    layers.push(panel('FIXTURE HEADER',15,474,565,24,'#ffd200'),txt('NEXT FIXTURES','NEXT FIXTURES · VENUES SUBJECT TO CONFIRMATION',15,475,565,22,14));
+    layers.push(panel('FIXTURE COLUMNS',15,500,565,19,'#111111'));
+    [['DATE',20,112],['OPPOSITION',132,260],['H/A',392,50],['COMPETITION',442,133]].forEach(([v,x,w])=>layers.push(txt('COLUMN '+v,v,x,500,w,18,10,'#ffffff')));
+    upcoming.forEach((m,i)=>{const y=520+i*20;layers.push(panel('FIXTURE ROW '+i,15,y,565,20,i%2?'#ffd200':'#fff6d8'),txt('FIXTURE DATE '+i,new Date(m.date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),20,y,112,19,11),{...txt('FIXTURE OPPONENT '+i,m.opposition,134,y,258,19,12),align:'left'},txt('FIXTURE VENUE '+i,m.homeAway,392,y,50,19,12),txt('FIXTURE COMP '+i,m.competition==='SLD1S'?'DIVISION ONE SOUTH':m.competition,442,y,133,19,10));});
    }else if(n>=10&&n<=12){
     const subset=fs.slice((n-10)*7,(n-9)*7);
     subset.forEach((m,i)=>{
@@ -734,11 +748,11 @@ async function buildAutoShirtTrials(){
     layers.push(textLayer('EDITORIAL REVIEW','RESULTS VERIFIED · MATCH REPORTS AND PHOTO CREDITS PENDING',20,700,555,30,12));
    }
    await putTrialDraft(db,PREFIX+id,JSON.stringify(layers));
-   const trial={id,name:'PAGE '+n+' · SHIRT DESIGN TRIAL',source:null,mode:'editable',include:false,trialFor:n};
+   const trial={id,name:'PAGE '+n+' · SHIRT DESIGN TRIAL'+(existing?' · V2':''),source:null,mode:'editable',include:false,trialFor:n};
    pages.splice(pages.indexOf(old)+1,0,trial);made.push(n);record('shirt-trial-created','Excluded trial; content bindings pending',id);persist();
   }
-  render();alert('Created excluded trials: '+made.join(', ')+'. Existing trials skipped: '+skipped.join(', ')+'. Page 20 core stats populated; remaining content bindings pending. No original pages replaced.');
-  const next=pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
+  render();alert('Created excluded trials: '+made.join(', ')+'. Existing trials skipped: '+skipped.join(', ')+'. Page 20 statistics, player leaders and fixture list populated; photo and venue review pending. No original pages replaced.');
+  const next=pages.filter(p=>p.trialFor===20).find(p=>/V2$/.test(p.name))||pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
  }catch(e){alert('Trial creation stopped: '+e.message)}finally{if(db)db.close();btn.disabled=false}
 }
 $("trialP06Btn").onclick=makePage6ShirtTrial;

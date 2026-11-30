@@ -7,7 +7,7 @@
 const DATE="2026-11-14";
 const CREST_ROOT="https://raw.githubusercontent.com/nickabull/Tiverton-Town-Get-Player-Info/main/assets/locked-crests/";
 const CRESTS={
- WEY:"weymouthfc",WES:"westburyunited",SWI:"swindonsm",DOR:"dorchestertown",
+ WEY:"weymouth",WES:"westburyunited",SWI:"swindonsupermarine",DOR:"dorchestertown",
  HUN:"hungerfordtown",HAR:"hartpury",SPO:"scinkberrow",TIV:"tivertontown",
  FAL:"falmouthtown",POR:"portlandunited",WIL:"willandrovers",WOR:"worcesterraiders",
  BIS:"bishopscleeve",EXM:"exmouthtown",BAR:"barnstapletown",MEL:"melkshamtown",

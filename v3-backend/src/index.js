@@ -1729,8 +1729,9 @@ function fullDesignerTrialPortal(){
  }
  function referenceUrl(n){const ref=referencePages.get(n);if(!ref)return null;return ref.original?.v3CloudAsset?sourceUrl(ref.original):"/api/issues/"+encodeURIComponent(copy.issue.id)+"/reference-pages/"+n;}
  function page(){return copy?.document.pages.find(x=>x.id===pageId)}
- function legacyEligible(p){return !!p&&p.mode==="fixed"&&p.include!==false&&(!p.layers||p.layers.length===0)&&!!referenceUrl(sourcePdfPage(p))}
- function updateLegacyControl(){const eligible=legacyEligible(page());$("convertLegacy").disabled=!eligible||!loaded||blocked||saving||dirty;$("convertHint").textContent=eligible?"Fixed reference page: create one editable image layer from its exact archived JPEG.":"Only included fixed pages with no existing layers and a mapped source are eligible."}
+ function defaultMapOnly(layers){return Array.isArray(layers)&&layers.length===1&&layers[0].id==="map"&&layers[0].name==="Map Background"&&layers[0].type==="image"&&layers[0].locked===true&&layers[0].base===true}
+ function legacyEligible(p){return !!p&&p.mode==="fixed"&&p.include!==false&&(!p.layers||p.layers.length===0||defaultMapOnly(p.layers))&&!!referenceUrl(sourcePdfPage(p))}
+ function updateLegacyControl(){const eligible=legacyEligible(page());$("convertLegacy").disabled=!eligible||!loaded||blocked||saving||dirty;$("convertHint").textContent=eligible?"Fixed reference page: create one editable image layer from its exact archived JPEG.":"Only included fixed pages with no layers or just the locked default Map Background, and a mapped source, are eligible."}
  $("convertLegacy").onclick=async()=>{
   if(!legacyEligible(page())||!loaded||blocked||saving||dirty)return;
   const target=page(),issue=copy.issue.id,version=copy.version,at=serial,n=sourcePdfPage(target),url=referenceUrl(n),ref=referencePages.get(n);
@@ -1747,7 +1748,7 @@ function fullDesignerTrialPortal(){
    if(hash!==expected)throw Error("Reference checksum mismatch; conversion stopped");
    if(copy.issue.id!==issue||copy.version!==version||page()!==target||serial!==at||dirty||blocked||saving||!legacyEligible(target))throw Error("Page or revision changed during verification; try again");
    const src=ref.original?.v3CloudAsset?structuredClone(ref.original):url;
-   target.layers=[{id:"original-advert-"+n,name:"Original PDF artwork · page "+n,type:"image",src,x:0,y:0,w:595,h:842,z:1,locked:false,hidden:false,transparency:0,scale:100,rotate:0,base:false,fit:"fill",strokeWidth:0,strokeColor:"#ffffff"}];
+   target.layers=[...(target.layers||[]),{id:"original-advert-"+n,name:"Original PDF artwork · page "+n,type:"image",src,x:0,y:0,w:595,h:842,z:Math.max(0,...(target.layers||[]).map(l=>Number(l.z)||0))+1,locked:false,hidden:false,transparency:0,scale:100,rotate:0,base:false,fit:"fill",strokeWidth:0,strokeColor:"#ffffff"}];
    target.mode="editable";target.preferReference=false;serial++;dirty=true;keepLocal();
    if(await save(false)){openPage(target.id);state("Original JPEG verified and editable artwork saved to cloud.","good")}
    else state("Conversion not verified in cloud. Recovery retained; do not reload.","bad");

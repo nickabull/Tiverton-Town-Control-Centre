@@ -120,7 +120,7 @@ body.nav-collapsed #pageNavigation{display:none}
 <p><a style="color:#ffda00" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/source-hub" target="_blank" rel="noopener noreferrer">OPEN MATCHDAY SOURCE HUB</a> · Southern League, FootballWebPages, official X updates and Viv Flickr discovery. ESPN pending.</p>
 <p><a style="color:#ffda00" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/cloud-import" target="_blank" rel="noopener noreferrer">OPEN SAFE CLOUD MIGRATION</a> · After Worker deployment, analyse a full browser backup, then create a separate verified archival cloud copy; never replaces this browser&#39;s drafts.</p>
 <p class="muted">The original browser programme remains local. Keep your JSON backups. Full legacy editor-to-cloud autosync, separate PDF reference art and production PDF are not yet connected.</p>
-<p><button class="btn gold" id="cloudInventoryBtn">BUILD LOSSLESS MIGRATION INVENTORY</button></p><pre id="cloudInventoryStatus" style="white-space:pre-wrap"></pre><p><button class="btn gold" id="cloudAuditBtn">CHECK ALL PAGES FOR CLOUD SAVE</button>
+<p><button class="btn gold" id="cloudInventoryBtn">BUILD LOSSLESS MIGRATION INVENTORY</button></p><p><button class="btn gold" id="cloudPackageBtn">EXPORT COMPACT CLOUD MIGRATION PACKAGE</button></p><pre id="cloudInventoryStatus" style="white-space:pre-wrap"></pre><p><button class="btn gold" id="cloudAuditBtn">CHECK ALL PAGES FOR CLOUD SAVE</button>
 <button class="btn" id="cloudAuditReportBtn" disabled>DOWNLOAD READINESS REPORT</button></p>
 <p id="cloudAuditStatus" role="status" class="muted">Read-only check. No uploads or changes to page designs.</p>
 <pre id="cloudAuditSummary" style="white-space:pre-wrap;max-height:210px;overflow:auto;color:#eee;font-size:12px"></pre>
@@ -663,8 +663,10 @@ function csv(){
    finally{db?.close();button.disabled=false}
  }
 
- $("cloudInventoryBtn").onclick=async()=>{
- const btn=$("cloudInventoryBtn"),out=$("cloudInventoryStatus");btn.disabled=true;let db=null;
+ $("cloudPackageBtn").onclick=()=>buildMigrationInventory(true);
+ $("cloudInventoryBtn").onclick=()=>buildMigrationInventory(false);
+ async function buildMigrationInventory(makePackage){
+ const btn=$("cloudInventoryBtn"),out=$("cloudInventoryStatus");btn.disabled=true;$("cloudPackageBtn").disabled=true;let db=null;const originals=new Map();
  try{
  if(loadedEditorPage&&!await flushEditor())throw Error("Current draft not saved");
  db=await openBackupDb();
@@ -683,7 +685,7 @@ function csv(){
  const sha256=await hash(raw),key=mime+":"+sha256;
  occurrences++;row.assets++;
  if(raw.length>95000000)inventory.problems.push(row.id+": original exceeds 95 MB");
- if(!seen.has(key)){const entry={mime,sha256,size:raw.length};seen.set(key,entry);inventory.uniqueAssets.push(entry);originalBytes+=raw.length}
+ if(!seen.has(key)){const entry={mime,sha256,size:raw.length};seen.set(key,entry);inventory.uniqueAssets.push(entry);originalBytes+=raw.length;if(makePackage)originals.set(key,v)}
  return {v3CloudAsset:"00000000-0000-4000-8000-000000000000",mime_type:mime,sha256,size:raw.length};
  }
  if(Array.isArray(v)){const arr=[];for(const x of v)arr.push(await walk(x,row));return arr}
@@ -702,17 +704,18 @@ function csv(){
  for(let n=1;n<=54;n++){
  const blob=await refGet("page-"+String(n).padStart(2,"0"));
  if(!blob){inventory.problems.push("Missing PDF reference "+n);continue}
- inventory.references.push({page:n,size:blob.size,sha256:await hash(await blob.arrayBuffer())});
+ const checksum=await hash(await blob.arrayBuffer());inventory.references.push({page:n,size:blob.size,sha256:checksum});if(makePackage){const uri=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(new Blob([blob],{type:"image/jpeg"}))});originals.set("image/jpeg:"+checksum,uri)}
  }
  const candidate={pages:targets.slice(0,pages.length),trash:targets.slice(pages.length),sourceActivity:log,sourceActivePage:active,migrationState:"ARCHIVAL_COPY_NOT_EDITOR_READY"};
  inventory.metadataBytes=enc.encode(JSON.stringify(candidate)).length;
  if(inventory.metadataBytes>2900000)inventory.problems.push("Metadata exceeds 2.9 MB; requires segmented metadata");
  inventory.summary={production:pages.filter(p=>p.include).length,editorPages:pages.length,deleted:trash.length,drafts:inventory.entries.filter(x=>x.hasDraft).length,draftBytes,occurrences,uniqueAssets:seen.size,uniqueAssetBytes:originalBytes,references:inventory.references.length};
  if(inventory.summary.production!==55)inventory.problems.push("Expected 55 production pages");
+ if(makePackage){if(inventory.problems.length)throw Error(inventory.problems.join("; "));const pkg={format:"tivvy-v3-compact-migration-v1",created:inventory.created,issue:inventory.issue,pages:targets.slice(0,pages.length),trash:targets.slice(pages.length),active,activity:log,referencePages:inventory.references};const parts=[new Blob([JSON.stringify(pkg).slice(0,-1)+',"assets":{'])];let index=0;for(const [key,uri] of originals)parts.push(new Blob([(index++?",":"")+JSON.stringify(key)+":"+JSON.stringify(uri)]));parts.push(new Blob(["}}"]));const blob=new Blob(parts,{type:"application/json"});download("tivvy-swindon-compact-cloud-migration.json",blob,"application/json");out.textContent="Compact migration package downloaded: "+blob.size+" bytes. No cloud upload.";return}
  download("tivvy-lossless-migration-inventory.json",JSON.stringify(inventory,null,2),"application/json");
  out.textContent=JSON.stringify(inventory.summary,null,2)+"\nMetadata bytes: "+inventory.metadataBytes+"\nBlocking issues: "+inventory.problems.length+"\n"+inventory.problems.join("\n")+"\nInventory downloaded. No cloud upload or local draft replacement.";
- }catch(e){out.textContent="Inventory stopped: "+e.message}finally{db?.close();btn.disabled=false}
- };
+ }catch(e){out.textContent="Inventory stopped: "+e.message}finally{db?.close();btn.disabled=false;$("cloudPackageBtn").disabled=false}
+ }
  $("cloudAuditBtn").onclick=auditCloudReadiness;
  $("cloudAuditReportBtn").onclick=()=>{if(lastCloudAudit)download("tivvy-v3-cloud-readiness.json",JSON.stringify(lastCloudAudit,null,2),"application/json")};
 

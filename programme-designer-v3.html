@@ -676,7 +676,7 @@ async function buildAutoShirtTrials(){
   const title=master.find(l=>l.type==='text'&&/white title/i.test(l.name||''));
   const sub=master.find(l=>l.type==='text'&&/table date/i.test(l.name||''));
   if(!art.some(l=>/shirt background/i.test(l.name||''))||!bottom.length||!title||!sub)throw Error('Approved artwork or named title/subtitle layers missing; no changes made');
-  const targets=[[20,'TIVVY AT A GLANCE'],[4,'TODAY IN 60 SECONDS'],[10,'THE LEAGUE SO FAR'],[11,'THE LEAGUE SO FAR'],[12,'THE LEAGUE SO FAR'],[16,'AROUND THE LEAGUE'],[38,'ON THIS DAY'],[49,'OPPOSITION PREVIEW'],[53,'NEXT AWAY TRIP'],[54,'MATCHDAY SQUADS']];
+  const targets=[[20,'TIVVY AT A GLANCE'],[4,'TODAY IN 60 SECONDS'],[10,'THE LEAGUE SO FAR'],[11,'THE LEAGUE SO FAR'],[12,'THE LEAGUE SO FAR'],[16,'AROUND THE LEAGUE'],[38,'ON THIS DAY'],[53,'NEXT AWAY TRIP'],[54,'MATCHDAY SQUADS']];
   const made=[],skipped=[];
   const textLayer=(name,text,x,y,w,h,font)=>({id:newId(),name,type:'text',text,x,y,w,h,font,weight:'700',color:'#111111',align:'left',z:150,locked:false,hidden:false,transparency:0,scale:100,rotate:0,base:false});
   const get=async url=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('Feed HTTP '+r.status);return r.text()};

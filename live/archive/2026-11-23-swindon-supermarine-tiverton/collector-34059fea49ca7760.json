@@ -1,0 +1,2018 @@
+{
+  "schemaVersion": 1,
+  "matchDate": "2026-11-23",
+  "archivedAt": "2026-11-30T21:22:39.565398+00:00",
+  "sourceCheckedAt": "2026-11-30T21:22:39.152Z",
+  "officialFixture": {
+    "id": "6a5a1aacce9ef452b61f42e5",
+    "home": "Swindon Supermarine",
+    "away": "Tiverton Town",
+    "homeTeamId": "6a0adf9eda5d0d0847a02417",
+    "awayTeamId": "6a0adf9eda5d0d0847a02400",
+    "competition": "onesouth",
+    "status": "FullTime",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "events": [
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1aacce9ef452b61f42e5",
+        "externalMatchId": "d387d108-81d7-11f1-886a-0204f6006b57",
+        "minute": 20,
+        "phase": "FirstHalf",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "kickOffDate": "2026-11-23",
+        "kickOffTime": "19:45",
+        "eventType": "SUBSTITUTION",
+        "person": {
+          "id": "3be3c18f-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Joshua William Bissett",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a7b88e2f3cafeb650524503"
+        },
+        "personOff": {
+          "id": "3b941f13-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Louis Jagger Cane",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a775429f3cafeb650523e30"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "createdAt": "2026-11-25T02:40:12.644Z",
+        "updatedAt": "2026-11-25T02:40:12.644Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1aacce9ef452b61f42e5",
+        "externalMatchId": "d387d108-81d7-11f1-886a-0204f6006b57",
+        "minute": 46,
+        "phase": "FirstHalf",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "kickOffDate": "2026-11-23",
+        "kickOffTime": "19:45",
+        "eventType": "SUBSTITUTION",
+        "person": {
+          "id": "3bfd48ba-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Aiden Lee Horne",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a775429f3cafeb650523e57"
+        },
+        "personOff": {
+          "id": "3be3c18f-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Joshua William Bissett",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a7b88e2f3cafeb650524503"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "createdAt": "2026-11-25T02:40:12.644Z",
+        "updatedAt": "2026-11-25T02:40:12.644Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1aacce9ef452b61f42e5",
+        "externalMatchId": "d387d108-81d7-11f1-886a-0204f6006b57",
+        "minute": 59,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "kickOffDate": "2026-11-23",
+        "kickOffTime": "19:45",
+        "eventType": "GOAL",
+        "person": {
+          "id": "3bfd21da-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Zach Rugman",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a7a2be1f3cafeb650523f73"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02417",
+        "createdAt": "2026-11-25T02:40:12.644Z",
+        "updatedAt": "2026-11-25T02:40:12.644Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1aacce9ef452b61f42e5",
+        "externalMatchId": "d387d108-81d7-11f1-886a-0204f6006b57",
+        "minute": 66,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "kickOffDate": "2026-11-23",
+        "kickOffTime": "19:45",
+        "eventType": "FIRST_YELLOW_CARD",
+        "person": {
+          "id": "3bce52cb-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Olly Case",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a7f7d5df3cafeb650524f12"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02417",
+        "createdAt": "2026-11-25T02:40:12.644Z",
+        "updatedAt": "2026-11-25T02:40:12.644Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1aacce9ef452b61f42e5",
+        "externalMatchId": "d387d108-81d7-11f1-886a-0204f6006b57",
+        "minute": 67,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "kickOffDate": "2026-11-23",
+        "kickOffTime": "19:45",
+        "eventType": "SUBSTITUTION",
+        "person": {
+          "id": "3bf40a79-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Evander Marvin Grubb",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6ab2e895f3cafeb65052fdd7"
+        },
+        "personOff": {
+          "id": "3bae089c-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Aaron Wellington",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a775429f3cafeb650523e59"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "createdAt": "2026-11-25T02:40:12.644Z",
+        "updatedAt": "2026-11-25T02:40:12.644Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1aacce9ef452b61f42e5",
+        "externalMatchId": "d387d108-81d7-11f1-886a-0204f6006b57",
+        "minute": 69,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "kickOffDate": "2026-11-23",
+        "kickOffTime": "19:45",
+        "eventType": "FIRST_YELLOW_CARD",
+        "person": {
+          "id": "3be2f1cf-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Joe Shepherd",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a7f7d5df3cafeb650524f13"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02417",
+        "createdAt": "2026-11-25T02:40:12.644Z",
+        "updatedAt": "2026-11-25T02:40:12.644Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1aacce9ef452b61f42e5",
+        "externalMatchId": "d387d108-81d7-11f1-886a-0204f6006b57",
+        "minute": 70,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "kickOffDate": "2026-11-23",
+        "kickOffTime": "19:45",
+        "eventType": "FIRST_YELLOW_CARD",
+        "person": {
+          "id": "3bfd48ba-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Aiden Lee Horne",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a775429f3cafeb650523e57"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "createdAt": "2026-11-25T02:40:12.644Z",
+        "updatedAt": "2026-11-25T02:40:12.644Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1aacce9ef452b61f42e5",
+        "externalMatchId": "d387d108-81d7-11f1-886a-0204f6006b57",
+        "minute": 74,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "kickOffDate": "2026-11-23",
+        "kickOffTime": "19:45",
+        "eventType": "FIRST_YELLOW_CARD",
+        "person": {
+          "id": "3bf40a79-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Evander Marvin Grubb",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6ab2e895f3cafeb65052fdd7"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "createdAt": "2026-11-25T02:40:12.644Z",
+        "updatedAt": "2026-11-25T02:40:12.644Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1aacce9ef452b61f42e5",
+        "externalMatchId": "d387d108-81d7-11f1-886a-0204f6006b57",
+        "minute": 75,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "kickOffDate": "2026-11-23",
+        "kickOffTime": "19:45",
+        "eventType": "SUBSTITUTION",
+        "person": {
+          "id": "3be2002b-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Conor Lynch",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "69940e861af52659555a7d00"
+        },
+        "personOff": {
+          "id": "3bb3326b-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Dan Warre",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a7a2be1f3cafeb650523f76"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02417",
+        "createdAt": "2026-11-25T02:40:12.644Z",
+        "updatedAt": "2026-11-25T02:40:12.644Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1aacce9ef452b61f42e5",
+        "externalMatchId": "d387d108-81d7-11f1-886a-0204f6006b57",
+        "minute": 75,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "kickOffDate": "2026-11-23",
+        "kickOffTime": "19:45",
+        "eventType": "SUBSTITUTION",
+        "person": {
+          "id": "3bad92ff-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Sal Abubakar",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a7a2be1f3cafeb650523f74"
+        },
+        "personOff": {
+          "id": "3c01e5d8-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Tyger-J Hall",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a7a2be1f3cafeb650523f6f"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02417",
+        "createdAt": "2026-11-25T02:40:12.644Z",
+        "updatedAt": "2026-11-25T02:40:12.644Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1aacce9ef452b61f42e5",
+        "externalMatchId": "d387d108-81d7-11f1-886a-0204f6006b57",
+        "minute": 82,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "kickOffDate": "2026-11-23",
+        "kickOffTime": "19:45",
+        "eventType": "SUBSTITUTION",
+        "person": {
+          "id": "3bf2dbf0-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Finn Roberts",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a775429f3cafeb650523e53"
+        },
+        "personOff": {
+          "id": "3bdbfad6-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Corey Hayden Koerner",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a775429f3cafeb650523e4c"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "createdAt": "2026-11-25T02:40:12.644Z",
+        "updatedAt": "2026-11-25T02:40:12.644Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1aacce9ef452b61f42e5",
+        "externalMatchId": "d387d108-81d7-11f1-886a-0204f6006b57",
+        "minute": 92,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "kickOffDate": "2026-11-23",
+        "kickOffTime": "19:45",
+        "eventType": "SUBSTITUTION",
+        "person": {
+          "id": "3bc11767-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Jacob Bancroft",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "69940e861af52659555a7d52"
+        },
+        "personOff": {
+          "id": "3bcf3c7c-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Marcel Lewis",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "createdAt": "2026-11-25T02:40:12.644Z",
+          "updatedAt": "2026-11-25T02:40:12.644Z",
+          "profileId": "6a95a454f3cafeb65052a9e2"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02417",
+        "createdAt": "2026-11-25T02:40:12.644Z",
+        "updatedAt": "2026-11-25T02:40:12.644Z"
+      }
+    ],
+    "kickoff": "19:45",
+    "isFeatured": true
+  },
+  "verifiedPostmatch": {
+    "schemaVersion": 1,
+    "matchDate": "2026-11-23",
+    "status": "FullTime",
+    "verified": true,
+    "source": "Southern League public API through Tivvy Live collector",
+    "sourceCheckedAt": "2026-11-30T21:22:16.048Z",
+    "sourceMatchUrl": "https://www.southern-football-league.co.uk/match/6a5a1aacce9ef452b61f42e5",
+    "competition": "SLD1S",
+    "home": "Swindon Supermarine",
+    "away": "Tiverton Town",
+    "kickoff": "19:45",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venueForTiverton": "A",
+    "opponent": "Swindon Supermarine",
+    "incidents": {
+      "goals": [
+        {
+          "minute": 59,
+          "player": "Zach Rugman",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "eventType": "GOAL"
+        }
+      ],
+      "yellowCards": [
+        {
+          "minute": 66,
+          "player": "Olly Case",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "eventType": "FIRST_YELLOW_CARD"
+        },
+        {
+          "minute": 69,
+          "player": "Joe Shepherd",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "eventType": "FIRST_YELLOW_CARD"
+        },
+        {
+          "minute": 70,
+          "player": "Aiden Lee Horne",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "eventType": "FIRST_YELLOW_CARD"
+        },
+        {
+          "minute": 74,
+          "player": "Evander Marvin Grubb",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "eventType": "FIRST_YELLOW_CARD"
+        }
+      ],
+      "redCards": [],
+      "substitutions": [
+        {
+          "minute": 20,
+          "player": "Joshua William Bissett",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "eventType": "SUBSTITUTION",
+          "off": "Louis Jagger Cane"
+        },
+        {
+          "minute": 46,
+          "player": "Aiden Lee Horne",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "eventType": "SUBSTITUTION",
+          "off": "Joshua William Bissett"
+        },
+        {
+          "minute": 67,
+          "player": "Evander Marvin Grubb",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "eventType": "SUBSTITUTION",
+          "off": "Aaron Wellington"
+        },
+        {
+          "minute": 75,
+          "player": "Conor Lynch",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "eventType": "SUBSTITUTION",
+          "off": "Dan Warre"
+        },
+        {
+          "minute": 75,
+          "player": "Sal Abubakar",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "eventType": "SUBSTITUTION",
+          "off": "Tyger-J Hall"
+        },
+        {
+          "minute": 82,
+          "player": "Finn Roberts",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "eventType": "SUBSTITUTION",
+          "off": "Corey Hayden Koerner"
+        },
+        {
+          "minute": 92,
+          "player": "Jacob Bancroft",
+          "teamId": "6a0adf9eda5d0d0847a02417",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "eventType": "SUBSTITUTION",
+          "off": "Marcel Lewis"
+        }
+      ],
+      "other": []
+    },
+    "lineupsVerified": true,
+    "starters": [
+      {
+        "name": "Louis Smith",
+        "number": 1,
+        "captain": false,
+        "position": "GK",
+        "onMinute": "",
+        "offMinute": "",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": false,
+        "used": true,
+        "cards": [],
+        "officialGoalEvents": []
+      },
+      {
+        "name": "Mason Winter",
+        "number": 2,
+        "captain": false,
+        "position": null,
+        "onMinute": "",
+        "offMinute": "",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": false,
+        "used": true,
+        "cards": [],
+        "officialGoalEvents": []
+      },
+      {
+        "name": "Corey Koerner",
+        "number": 3,
+        "captain": false,
+        "position": null,
+        "onMinute": "",
+        "offMinute": "82",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": false,
+        "used": true,
+        "cards": [],
+        "officialGoalEvents": []
+      },
+      {
+        "name": "Louie Slough",
+        "number": 4,
+        "captain": false,
+        "position": null,
+        "onMinute": "",
+        "offMinute": "",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": false,
+        "used": true,
+        "cards": [],
+        "officialGoalEvents": []
+      },
+      {
+        "name": "Matt Wood",
+        "number": 5,
+        "captain": true,
+        "position": null,
+        "onMinute": "",
+        "offMinute": "",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": false,
+        "used": true,
+        "cards": [],
+        "officialGoalEvents": []
+      },
+      {
+        "name": "Asa Hall",
+        "number": 8,
+        "captain": false,
+        "position": null,
+        "onMinute": "",
+        "offMinute": "",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": false,
+        "used": true,
+        "cards": [],
+        "officialGoalEvents": []
+      },
+      {
+        "name": "Dan Koita",
+        "number": 9,
+        "captain": false,
+        "position": null,
+        "onMinute": "",
+        "offMinute": "",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": false,
+        "used": true,
+        "cards": [],
+        "officialGoalEvents": []
+      },
+      {
+        "name": "Louis Jagger Cane",
+        "number": 10,
+        "captain": false,
+        "position": null,
+        "onMinute": "",
+        "offMinute": "20",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": false,
+        "used": true,
+        "cards": [],
+        "officialGoalEvents": []
+      },
+      {
+        "name": "Jacob Wellington",
+        "number": 11,
+        "captain": false,
+        "position": null,
+        "onMinute": "",
+        "offMinute": "",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": false,
+        "used": true,
+        "cards": [],
+        "officialGoalEvents": []
+      },
+      {
+        "name": "Aaron Wellington",
+        "number": 21,
+        "captain": false,
+        "position": null,
+        "onMinute": "",
+        "offMinute": "67",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": false,
+        "used": true,
+        "cards": [],
+        "officialGoalEvents": []
+      },
+      {
+        "name": "Ryan Keates",
+        "number": 30,
+        "captain": false,
+        "position": null,
+        "onMinute": "",
+        "offMinute": "",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": false,
+        "used": true,
+        "cards": [],
+        "officialGoalEvents": []
+      }
+    ],
+    "substitutes": [
+      {
+        "name": "Josh Bissett",
+        "number": 7,
+        "captain": false,
+        "position": null,
+        "onMinute": "20",
+        "offMinute": "46",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": true,
+        "used": true,
+        "cards": [],
+        "officialGoalEvents": []
+      },
+      {
+        "name": "Finn Roberts",
+        "number": 12,
+        "captain": false,
+        "position": null,
+        "onMinute": "82",
+        "offMinute": "",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": true,
+        "used": true,
+        "cards": [],
+        "officialGoalEvents": []
+      },
+      {
+        "name": "Aiden Horne",
+        "number": 17,
+        "captain": false,
+        "position": null,
+        "onMinute": "46",
+        "offMinute": "",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": true,
+        "used": true,
+        "cards": [
+          {
+            "type": "first_yellow_card",
+            "minute": "70"
+          }
+        ],
+        "officialGoalEvents": []
+      },
+      {
+        "name": "Evander Grubb",
+        "number": 18,
+        "captain": false,
+        "position": null,
+        "onMinute": "67",
+        "offMinute": "",
+        "goalCount": 0,
+        "goalMinutes": [],
+        "sub": true,
+        "used": true,
+        "cards": [
+          {
+            "type": "first_yellow_card",
+            "minute": "74"
+          }
+        ],
+        "officialGoalEvents": []
+      }
+    ],
+    "editorialReview": {
+      "leagueTable": "Obtain verified season standings from Results Centre; do not infer from this one match",
+      "resultsMatrix": "Import full season league fixture grid separately",
+      "matchReport": "Await Darren's reviewed editorial copy",
+      "programmeArtwork": "Never overwritten by this export"
+    },
+    "officialReportUrl": "https://www.tivertontownfc.uk/post/supermarine-sink-tivvy-as-unbeaten-run-ends"
+  },
+  "audit": {
+    "status": "ok",
+    "date": "2026-11-23",
+    "events": [
+      {
+        "at": "2026-11-25T08:23:43.397Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 92' · SUBSTITUTION · Jacob Bancroft"
+      },
+      {
+        "at": "2026-11-25T08:23:43.397Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 75' · SUBSTITUTION · Sal Abubakar"
+      },
+      {
+        "at": "2026-11-25T08:23:43.397Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 75' · SUBSTITUTION · Conor Lynch"
+      },
+      {
+        "at": "2026-11-25T08:23:43.397Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 66' · FIRST_YELLOW_CARD · Olly Case"
+      },
+      {
+        "at": "2026-11-25T08:23:43.397Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 59' · GOAL · Zach Rugman"
+      },
+      {
+        "at": "2026-11-23T22:10:21.142Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 69' · FIRST_YELLOW_CARD · Joe Shepherd"
+      },
+      {
+        "at": "2026-11-23T21:42:31.796Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124981743568740680 · FULLTIME\n\nDefeat here in Wiltshire.  \n\nSWI🔵1-0🟡TIV\n\n#Onetivvy"
+      },
+      {
+        "at": "2026-11-23T21:42:11.600Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Swindon Supermarine v Tiverton Town · SecondHalf -> FullTime"
+      },
+      {
+        "at": "2026-11-23T21:40:11.011Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 94' · SUBSTITUTION · Jacob Bancroft"
+      },
+      {
+        "at": "2026-11-23T21:31:28.455Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124979060174438538 · 82’\n\nFinal substitution for the yellows \n\nOFF: Korener \nON: Roberts \n\nSWI🔵1-0🟡TIV\n\n#Onetivvy"
+      },
+      {
+        "at": "2026-11-23T21:30:07.933Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 82' · SUBSTITUTION · Finn Roberts"
+      },
+      {
+        "at": "2026-11-23T21:22:25.465Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 76' · SUBSTITUTION · Conor Lynch"
+      },
+      {
+        "at": "2026-11-23T21:22:25.465Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 76' · SUBSTITUTION · Sal Abubakar"
+      },
+      {
+        "at": "2026-11-23T21:22:25.465Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 74' · FIRST_YELLOW_CARD · Evander Marvin Grubb"
+      },
+      {
+        "at": "2026-11-23T21:17:24.031Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 70' · FIRST_YELLOW_CARD · Aiden Lee Horne"
+      },
+      {
+        "at": "2026-11-23T21:15:23.727Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 69' · FIRST_YELLOW_CARD · Tyger-J Hall"
+      },
+      {
+        "at": "2026-11-23T21:15:21.382Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124974923328487591 · 67’\n\nA third substitution for the yellows\n\nOFF: A.Wellington\nON: Grubb \n\nSWI🔵1-0🟡TIV\n\n#Onetivvy"
+      },
+      {
+        "at": "2026-11-23T21:14:23.579Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 67' · SUBSTITUTION · Evander Marvin Grubb"
+      },
+      {
+        "at": "2026-11-23T21:13:23.457Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 67' · FIRST_YELLOW_CARD · Olly Case"
+      },
+      {
+        "at": "2026-11-23T21:11:02.945Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124973891626090897 · 63’\n\nKoita is on the receiving end of a stamp to the calf and the referee somehow awards a free kick to Swindon . Not the only questionable decision he’s made this evening \n\nSWI🔵1"
+      },
+      {
+        "at": "2026-11-23T21:09:02.336Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124973330411258134 · 59’\n\nThe hosts continuing to apply pressure with a speculative overhead kick flashing past the post \n\nSWI🔵1-0🟡TIV\n\n#Onetivvy"
+      },
+      {
+        "at": "2026-11-23T21:06:21.446Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 60' · GOAL · Zach Rugman"
+      },
+      {
+        "at": "2026-11-23T21:06:21.446Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Swindon Supermarine v Tiverton Town · 0-0 -> 1-0"
+      },
+      {
+        "at": "2026-11-23T21:06:01.401Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124972677224169791 · 58’\n\nGoal . The hosts pull ahead \n\nSWI🔵1-0🟡TIV\n\n#Onetivvy"
+      },
+      {
+        "at": "2026-11-23T20:59:59.656Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124971156872597728 · 51’\n\nA flurry of chances for the yellows forces some smart defending from Swindon \n\nSWI🔵0-0🟡TIV\n\n#Onetivvy"
+      },
+      {
+        "at": "2026-11-23T20:54:17.830Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 46' · SUBSTITUTION · Aiden Lee Horne"
+      },
+      {
+        "at": "2026-11-23T20:53:57.792Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124969619353940209 · SECOND HALF UNDERWAY\n\nWe’re back underway here with a half time substitute from the yellows\n\nOFF: Bissett\nON: Horne\n\nSWI🔵0-0🟡TIV\n\n#Onetivvy"
+      },
+      {
+        "at": "2026-11-23T20:53:17.405Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Swindon Supermarine v Tiverton Town · HalfTime -> SecondHalf"
+      },
+      {
+        "at": "2026-11-23T20:34:51.485Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124964690304610497 · HALFTIME\n\nThe Yellows weather the late supermarine storm as we enter the break goalless \n\nSWI🔵0-0🟡TIV\n\n#Onetivvy"
+      },
+      {
+        "at": "2026-11-23T20:34:11.227Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Swindon Supermarine v Tiverton Town · FirstHalf -> HalfTime"
+      },
+      {
+        "at": "2026-11-23T20:25:48.737Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124962382485279103 · 35”\n\nCLOSE !\n\nSwindon starting to applying pressure now . A goal line clearance and the post keeping the score level \n\nSWI🔵0-0🟡TIV\n\n#Onetivvy"
+      },
+      {
+        "at": "2026-11-23T20:21:47.383Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124961452503048226 · 33’\n\nLimited chances for both sides in the opening half an hour here \n\nSWI🔵0-0🟡TIV\n\n#Onetivvy"
+      },
+      {
+        "at": "2026-11-23T20:09:44.183Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124958359095013691 · 20’\n\nAn unfortunate early substitution for the yellows \n\nOFF: Jagger-cane\nON: Bissett\n\nSWI🔵0-0🟡TIV\n\n#Onetivvy"
+      },
+      {
+        "at": "2026-11-23T20:08:23.674Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Swindon Supermarine v Tiverton Town · 20' · SUBSTITUTION · Joshua William Bissett"
+      },
+      {
+        "at": "2026-11-23T20:05:42.993Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124957371952730206 · 16’\n\nCHANCE\n\nLouis Jagger Cane’s shot is straight at the keeper however it slips through his hands . Luckily for him  he was able to grab it off the line \n\nSWI🔵0-0🟡TIV\n\n#Onetivvy"
+      },
+      {
+        "at": "2026-11-23T19:53:39.723Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124954295808508361 · 5’\n\nEnd to end football in the opening 5 with Tiverton having a few half chances in the early stages \n\nSWI🔵0-0🟡TIV\n\n#Onetivvy"
+      },
+      {
+        "at": "2026-11-23T19:48:17.692Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Swindon Supermarine v Tiverton Town · NotKickedOff -> FirstHalf"
+      },
+      {
+        "at": "2026-11-23T19:47:37.551Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124952850447106557 · We’re under way here in Swindon \n\nSWI🔵0-0🟡TIV https://t.co/SidDha40fq"
+      },
+      {
+        "at": "2026-11-23T19:15:26.457Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124236411729498400 · 🏆 𝙈𝘼𝙉 𝙊𝙁 𝙏𝙃𝙀 𝙈𝘼𝙏𝘾𝙃 🏆 \n\nToday’s Man of the Match as chosen by our travelling supporters, Jacob Wellington!\n\nWell done J Welly 👏 \n\n#OneTivvy https://t.co/zNQCEeIr4Q"
+      },
+      {
+        "at": "2026-11-23T19:15:26.457Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124466566599200979 · 🎙️ 𝙋𝙊𝙎𝙏-𝙈𝘼𝙏𝘾𝙃 𝙏𝙃𝙊𝙐𝙂𝙃𝙏𝙎 🎙️ \n\nMore points on the board as Asa discussed yesterday’s victory over Melksham 🗣️ \n\n#OneTivvy https://t.co/BYUBcyPc4e"
+      },
+      {
+        "at": "2026-11-23T19:15:26.457Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124478113761402987 · The Tivvy 😎 \n\n📸 @vivcurtis \n\n#OneTivvy https://t.co/wvbwvEomFo"
+      },
+      {
+        "at": "2026-11-23T19:15:26.457Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124503166049980633 · Due to unforeseen circumstances, we are unfortunately cancelling our Fans’ Forum on Tuesday evening.\n\nWe have however provided a lengthy Club Update over on our website which we ho"
+      },
+      {
+        "at": "2026-11-23T19:15:26.457Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124609384193966155 · ⏭️ 𝙉𝙀𝙓𝙏 𝙐𝙋 ⏭️\n\nAn extremely quick turn around for the lads but it’s the same for both sides so we get to it 🛣️\n\n🆚 @SupermarineFC \n🏆 @SouthernLeague1 \n🗓️ Tomorrow evening "
+      },
+      {
+        "at": "2026-11-23T19:15:26.457Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124806143507857767 · ⚽️ 𝙈𝘼𝙏𝘾𝙃𝘿𝘼𝙔 ⚽️ \n\nOn the road again this evening against a solid Swindon SM side 🚗 \n\n🆚 Swindon Supermarine \n🏆 Southern League\n⏰ 7:45pm\n🏟️ Imagine Cruising Stadium, SN3 4"
+      },
+      {
+        "at": "2026-11-23T19:15:26.457Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124835362841203082 · 📄 𝙍𝙀𝙎𝙐𝙇𝙏𝙎 📄 \n\nUnbeaten and zero goals conceded across the men, women and U18s last week… technically 👏 \n\n#OneTivvy https://t.co/ca31kDPjCk"
+      },
+      {
+        "at": "2026-11-23T19:15:26.457Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124939686057799734 · 📝 𝙏𝙃𝙀 𝙇𝙄𝙉𝙀𝙐𝙋 📝 \n\nHow we lineup for this Monday night fixture 👊 \n\nCome on Tivvy 💛\n\n#OneTivvy https://t.co/Td1nak3oST"
+      },
+      {
+        "at": "2026-11-23T19:15:26.457Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124942110545908115 · 💼 \n\n#OneTivvy https://t.co/Mz155p3F50"
+      },
+      {
+        "at": "2026-11-23T19:15:26.457Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2124943386075615285 · Tidy setup in Swindon 🤝 \n\n#OneTivvy https://t.co/dDId7epXhF"
+      },
+      {
+        "at": "2026-11-22T20:37:02.025Z",
+        "source": "southern-league",
+        "type": "initial-snapshot",
+        "detail": "Baseline: 1 matches, 0 incidents"
+      }
+    ],
+    "recentChecks": [
+      {
+        "at": "2026-11-30T21:22:39.152Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-30T21:22:39.152Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-30T21:22:16.048Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-30T21:22:16.048Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-30T21:16:08.690Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-30T21:16:08.690Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-30T20:49:49.787Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-30T20:49:49.787Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-30T14:03:56.276Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-30T14:03:56.276Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-30T11:44:41.198Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-30T11:44:41.198Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-30T08:57:04.064Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-30T08:57:04.064Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-30T08:07:33.659Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-30T08:07:33.659Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-30T05:45:11.463Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-30T05:45:11.463Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-30T01:58:08.016Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-30T01:58:08.016Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-30T00:30:16.546Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-30T00:30:16.546Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-29T23:51:22.876Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-29T23:51:22.876Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-29T22:48:46.703Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-29T22:48:46.703Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-29T19:21:38.252Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-29T19:21:38.252Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-29T18:14:13.645Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-29T18:14:13.645Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-29T16:26:17.975Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-29T16:26:17.975Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-29T10:32:39.993Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-29T10:32:39.993Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-29T09:25:55.762Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-29T09:25:55.762Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-29T07:17:27.802Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-29T07:17:27.802Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-29T03:54:37.397Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-29T03:54:37.397Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-29T01:35:45.464Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-29T01:35:45.464Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-29T01:21:36.024Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-29T01:21:36.024Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-28T23:29:16.131Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-28T23:29:16.131Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-28T22:33:24.902Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-28T22:33:24.902Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-28T20:24:32.176Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-28T20:24:32.176Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-28T20:12:51.391Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-28T20:12:51.391Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-28T16:25:35.460Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-28T16:25:35.460Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-28T12:20:27.759Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-28T12:20:27.759Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-28T11:54:47.688Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-28T11:54:47.688Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-28T07:39:54.698Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-28T07:39:54.698Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-28T03:35:41.724Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-28T03:35:41.724Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-28T02:45:16.368Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-28T02:45:16.368Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-28T01:16:30.922Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-28T01:16:30.922Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-27T21:41:54.217Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-27T21:41:54.217Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-27T19:59:57.780Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-27T19:59:57.780Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-27T18:20:24.201Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-27T18:20:24.201Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-27T12:48:28.147Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-27T12:48:28.147Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-27T10:58:19.641Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-27T10:58:19.641Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-27T09:36:17.868Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-27T09:36:17.868Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-27T08:19:07.629Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-27T08:19:07.629Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-27T03:14:16.079Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-27T03:14:16.079Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-27T02:14:41.860Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-27T02:14:41.860Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-27T01:36:31.529Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-27T01:36:31.529Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-26T20:30:56.467Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-26T20:30:56.467Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-26T19:05:49.410Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-26T19:05:49.410Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-26T18:24:58.817Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-26T18:24:58.817Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-26T11:27:10.339Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-26T11:27:10.339Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-26T10:07:41.320Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-26T10:07:41.320Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-26T08:29:17.492Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-26T08:29:17.492Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-26T08:08:44.665Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-26T08:08:44.665Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-26T07:39:24.484Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-26T07:39:24.484Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-26T02:30:02.113Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-26T02:30:02.113Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-26T01:42:38.838Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-26T01:42:38.838Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-26T00:06:30.127Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-26T00:06:30.127Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:59:32.618Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:59:32.618Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:58:50.606Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:58:50.606Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:58:16.891Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:58:16.891Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:57:32.441Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:57:32.441Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:56:50.437Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:56:50.437Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:56:28.849Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:56:28.849Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:55:50.324Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:55:50.324Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:54:49.991Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:54:49.991Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:53:59.417Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:53:59.417Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:45:42.940Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:45:42.940Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:44:58.785Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:44:58.785Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:44:28.281Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:44:28.281Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:43:58.969Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:43:58.969Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:43:38.789Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:43:38.789Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:43:08.588Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:43:08.588Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:42:48.378Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:42:48.378Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:42:18.827Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:42:18.827Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:41:48.429Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:41:48.429Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:41:28.296Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:41:28.296Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:40:58.791Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:40:58.791Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-11-25T23:40:28.378Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-11-25T23:40:28.378Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      }
+    ],
+    "retained": 49,
+    "lastLeagueCollection": "2026-11-30T21:22:39.152Z",
+    "xRequestsToday": 210,
+    "pollIntervalSeconds": 20,
+    "pollingActive": false,
+    "nextAlarmAt": null,
+    "kickoff": "19:45"
+  },
+  "clubX": {
+    "status": "ok",
+    "checkedAt": "2026-11-23T22:46:12.355Z",
+    "postsOnMatchDate": [
+      {
+        "id": "2124981743568740680",
+        "createdAt": "2026-11-23T21:41:42.000Z",
+        "text": "FULLTIME\n\nDefeat here in Wiltshire.  \n\nSWI🔵1-0🟡TIV\n\n#Onetivvy",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2124981743568740680"
+      },
+      {
+        "id": "2124979060174438538",
+        "createdAt": "2026-11-23T21:31:02.000Z",
+        "text": "82’\n\nFinal substitution for the yellows \n\nOFF: Korener \nON: Roberts \n\nSWI🔵1-0🟡TIV\n\n#Onetivvy",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2124979060174438538"
+      },
+      {
+        "id": "2124974923328487591",
+        "createdAt": "2026-11-23T21:14:36.000Z",
+        "text": "67’\n\nA third substitution for the yellows\n\nOFF: A.Wellington\nON: Grubb \n\nSWI🔵1-0🟡TIV\n\n#Onetivvy",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2124974923328487591"
+      },
+      {
+        "id": "2124973891626090897",
+        "createdAt": "2026-11-23T21:10:30.000Z",
+        "text": "63’\n\nKoita is on the receiving end of a stamp to the calf and the referee somehow awards a free kick to Swindon . Not the only questionable decision he’s made this evening \n\nSWI🔵1-0🟡TIV\n\n#Onetivvy",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2124973891626090897"
+      },
+      {
+        "id": "2124973330411258134",
+        "createdAt": "2026-11-23T21:08:16.000Z",
+        "text": "59’\n\nThe hosts continuing to apply pressure with a speculative overhead kick flashing past the post \n\nSWI🔵1-0🟡TIV\n\n#Onetivvy",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2124973330411258134"
+      },
+      {
+        "id": "2124972677224169791",
+        "createdAt": "2026-11-23T21:05:40.000Z",
+        "text": "58’\n\nGoal . The hosts pull ahead \n\nSWI🔵1-0🟡TIV\n\n#Onetivvy",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2124972677224169791"
+      },
+      {
+        "id": "2124971156872597728",
+        "createdAt": "2026-11-23T20:59:38.000Z",
+        "text": "51’\n\nA flurry of chances for the yellows forces some smart defending from Swindon \n\nSWI🔵0-0🟡TIV\n\n#Onetivvy",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2124971156872597728"
+      },
+      {
+        "id": "2124969619353940209",
+        "createdAt": "2026-11-23T20:53:31.000Z",
+        "text": "SECOND HALF UNDERWAY\n\nWe’re back underway here with a half time substitute from the yellows\n\nOFF: Bissett\nON: Horne\n\nSWI🔵0-0🟡TIV\n\n#Onetivvy",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2124969619353940209"
+      },
+      {
+        "id": "2124964690304610497",
+        "createdAt": "2026-11-23T20:33:56.000Z",
+        "text": "HALFTIME\n\nThe Yellows weather the late supermarine storm as we enter the break goalless \n\nSWI🔵0-0🟡TIV\n\n#Onetivvy",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2124964690304610497"
+      },
+      {
+        "id": "2124962382485279103",
+        "createdAt": "2026-11-23T20:24:46.000Z",
+        "text": "35”\n\nCLOSE !\n\nSwindon starting to applying pressure now . A goal line clearance and the post keeping the score level \n\nSWI🔵0-0🟡TIV\n\n#Onetivvy",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2124962382485279103"
+      },
+      {
+        "id": "2124961452503048226",
+        "createdAt": "2026-11-23T20:21:04.000Z",
+        "text": "33’\n\nLimited chances for both sides in the opening half an hour here \n\nSWI🔵0-0🟡TIV\n\n#Onetivvy",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2124961452503048226"
+      },
+      {
+        "id": "2124958359095013691",
+        "createdAt": "2026-11-23T20:08:47.000Z",
+        "text": "20’\n\nAn unfortunate early substitution for the yellows \n\nOFF: Jagger-cane\nON: Bissett\n\nSWI🔵0-0🟡TIV\n\n#Onetivvy",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2124958359095013691"
+      },
+      {
+        "id": "2124957371952730206",
+        "createdAt": "2026-11-23T20:04:51.000Z",
+        "text": "16’\n\nCHANCE\n\nLouis Jagger Cane’s shot is straight at the keeper however it slips through his hands . Luckily for him  he was able to grab it off the line \n\nSWI🔵0-0🟡TIV\n\n#Onetivvy",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2124957371952730206"
+      },
+      {
+        "id": "2124954295808508361",
+        "createdAt": "2026-11-23T19:52:38.000Z",
+        "text": "5’\n\nEnd to end football in the opening 5 with Tiverton having a few half chances in the early stages \n\nSWI🔵0-0🟡TIV\n\n#Onetivvy",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2124954295808508361"
+      },
+      {
+        "id": "2124952850447106557",
+        "createdAt": "2026-11-23T19:46:53.000Z",
+        "text": "We’re under way here in Swindon \n\nSWI🔵0-0🟡TIV https://t.co/SidDha40fq",
+        "media": [
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HX1ZWjxXgAAxQZE.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2124952850447106557"
+      },
+      {
+        "id": "2124943386075615285",
+        "createdAt": "2026-11-23T19:09:17.000Z",
+        "text": "Tidy setup in Swindon 🤝 \n\n#OneTivvy https://t.co/dDId7epXhF",
+        "media": [
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HX1QvrAXoAAjKE1.jpg",
+            "alt": ""
+          },
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HX1QvrnWQAA18NH.jpg",
+            "alt": ""
+          },
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HX1QvrRXQAACQbm.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2124943386075615285"
+      },
+      {
+        "id": "2124942110545908115",
+        "createdAt": "2026-11-23T19:04:13.000Z",
+        "text": "💼 \n\n#OneTivvy https://t.co/Mz155p3F50",
+        "media": [
+          {
+            "type": "video",
+            "url": "https://pbs.twimg.com/amplify_video_thumb/2124942077356056576/img/f9HfNbxWGNLZQi6V.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2124942110545908115"
+      },
+      {
+        "id": "2124939686057799734",
+        "createdAt": "2026-11-23T18:54:35.000Z",
+        "text": "📝 𝙏𝙃𝙀 𝙇𝙄𝙉𝙀𝙐𝙋 📝 \n\nHow we lineup for this Monday night fixture 👊 \n\nCome on Tivvy 💛\n\n#OneTivvy https://t.co/Td1nak3oST",
+        "media": [
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HX1NWMyWUAAgSAO.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2124939686057799734"
+      },
+      {
+        "id": "2124835362841203082",
+        "createdAt": "2026-11-23T12:00:02.000Z",
+        "text": "📄 𝙍𝙀𝙎𝙐𝙇𝙏𝙎 📄 \n\nUnbeaten and zero goals conceded across the men, women and U18s last week… technically 👏 \n\n#OneTivvy https://t.co/ca31kDPjCk",
+        "media": [
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HXzhj7pW8AAkjYG.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2124835362841203082"
+      },
+      {
+        "id": "2124806143507857767",
+        "createdAt": "2026-11-23T10:03:56.000Z",
+        "text": "⚽️ 𝙈𝘼𝙏𝘾𝙃𝘿𝘼𝙔 ⚽️ \n\nOn the road again this evening against a solid Swindon SM side 🚗 \n\n🆚 Swindon Supermarine \n🏆 Southern League\n⏰ 7:45pm\n🏟️ Imagine Cruising Stadium, SN3 4NZ, Swindon \n\n#OneTivvy https://t.co/niA5C4sHHs",
+        "media": [
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HXzT7IRXEAAiayV.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2124806143507857767"
+      }
+    ]
+  }
+}

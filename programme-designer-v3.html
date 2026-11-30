@@ -83,7 +83,7 @@ body.nav-collapsed #pageNavigation{display:none}
  <div class="brand"><button class="btn" id="togglePages" title="Collapse or expand programme pages" aria-expanded="true" aria-controls="pageNavigation">☰ PAGES</button> <span>TIVVY <strong>DESIGNER</strong> <small>V3.9.0 · ORIGINAL ARTWORK LIBRARY + AUDIT</small></span></div>
  <div class="headmeta"><span id="counts" class="chip">Loading pages...</span><span id="saveBadge" class="chip draft">LOCAL DRAFT · NO CLOUD SAVE</span>
  <button class="btn" id="backupBtn">BACKUP JSON</button>
- <details class="workspace-menu"><summary class="btn" aria-label="More programme tools">MORE TOOLS ▾</summary><div class="workspace-menu-panel"><button class="btn" id="importBtn">IMPORT 54 PAGES</button><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/reference-migration" target="_blank" rel="noopener noreferrer">REFERENCE ART → CLOUD ↗</a><button class="btn" id="storageBtn">CLOUD STORAGE</button><a class="btn gold" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/full-designer" target="_blank" rel="noopener noreferrer">FULL CLOUD EDITOR TRIAL ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/artwork-library" target="_blank" rel="noopener noreferrer">ARTWORK LIBRARY ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/activity-log" target="_blank" rel="noopener noreferrer">FULL AUDIT ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/source-hub" target="_blank" rel="noopener noreferrer">DATA SOURCES ↗</a><button class="btn" id="detailsBtn">LOCAL DETAILS LOG</button><button class="btn gold" id="swindonSweepBtn" title="Read-only scan of browser programme drafts using sourced Swindon facts. Downloads JSON report; makes no edits.">5 DEC · DRY-RUN SWEEP</button><button class="btn gold" id="swindonTrialBtn" title="Make an excluded separate Page 39 copy and insert Swindon text, preserving artwork and original page">CREATE SWINDON PAGE 39 TRIAL</button><button class="btn gold" id="previewBtn">EXPORT PAGE PREVIEW</button><button class="btn gold" id="trialP14Btn" title="Safely create a non-exporting trial using page 7 artwork and page 14 editable matrix">TRY PAGE 7 LOOK ON PAGE 14</button><button class="btn gold" id="trialP19Btn" title="Create a backed-up, non-exporting league-table trial with the Saturday 14 November standings">TRY PAGE 7 LOOK ON PAGE 19</button><button class="btn gold" id="fixP19Btn" title="Fix the key on the existing league-table trial without touching the original page">FIX PAGE 19 TRIAL KEY</button><button class="btn gold" id="trialP06Btn" title="Copy all page 7 master artwork including black footer to a safe editable Latest News trial">APPLY PAGE 7 LOOK TO PAGE 6</button><button class="btn gold" id="autoShirtTrialsBtn">CREATE REMAINING AUTO PAGE SHIRT TRIALS</button><button class="btn gold" id="matchTablesBtn">CREATE LEAGUE MATCH TABLE TRIALS 10–12</button><button class="btn gold" id="fixMatchLegendsBtn">SPACE MATCH TABLE KEYS</button><button class="btn gold" id="todayPanelBtn">CREATE TODAY IN 60 SECS TRIAL</button></div></details>
+ <details class="workspace-menu"><summary class="btn" aria-label="More programme tools">MORE TOOLS ▾</summary><div class="workspace-menu-panel"><button class="btn" id="importBtn">IMPORT 54 PAGES</button><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/reference-migration" target="_blank" rel="noopener noreferrer">REFERENCE ART → CLOUD ↗</a><button class="btn" id="storageBtn">CLOUD STORAGE</button><a class="btn gold" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/full-designer" target="_blank" rel="noopener noreferrer">FULL CLOUD EDITOR TRIAL ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/artwork-library" target="_blank" rel="noopener noreferrer">ARTWORK LIBRARY ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/activity-log" target="_blank" rel="noopener noreferrer">FULL AUDIT ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/source-hub" target="_blank" rel="noopener noreferrer">DATA SOURCES ↗</a><button class="btn" id="detailsBtn">LOCAL DETAILS LOG</button><button class="btn gold" id="swindonSweepBtn" title="Read-only scan of browser programme drafts using sourced Swindon facts. Downloads JSON report; makes no edits.">5 DEC · DRY-RUN SWEEP</button><button class="btn gold" id="swindonTrialBtn" title="Make an excluded separate Page 39 copy and insert Swindon text, preserving artwork and original page">CREATE SWINDON PAGE 39 TRIAL</button><button class="btn gold" id="previewBtn">EXPORT PAGE PREVIEW</button><button class="btn gold" id="trialP14Btn" title="Safely create a non-exporting trial using page 7 artwork and page 14 editable matrix">TRY PAGE 7 LOOK ON PAGE 14</button><button class="btn gold" id="trialP19Btn" title="Create a backed-up, non-exporting league-table trial with the Saturday 14 November standings">TRY PAGE 7 LOOK ON PAGE 19</button><button class="btn gold" id="fixP19Btn" title="Fix the key on the existing league-table trial without touching the original page">FIX PAGE 19 TRIAL KEY</button><button class="btn gold" id="trialP06Btn" title="Copy all page 7 master artwork including black footer to a safe editable Latest News trial">APPLY PAGE 7 LOOK TO PAGE 6</button><button class="btn gold" id="autoShirtTrialsBtn">CREATE REMAINING AUTO PAGE SHIRT TRIALS</button><button class="btn gold" id="matchTablesBtn">CREATE LEAGUE MATCH TABLE TRIALS 10–12</button><button class="btn gold" id="fixMatchLegendsBtn">SPACE MATCH TABLE KEYS</button><button class="btn gold" id="todayPanelBtn">CREATE TODAY IN 60 SECS TRIAL</button><button class="btn gold" id="aroundEditorialBtn">CREATE AROUND THE LEAGUE TRIAL</button></div></details>
  <input id="importFile" type="file" accept=".zip,application/zip" hidden></div>
 </header>
 <div class="main">
@@ -699,7 +699,7 @@ async function fixMatchLegends(){
  }catch(e){alert(e.message)}finally{if(db)db.close()}
 }
 
-async function buildAutoShirtTrials(matchTablesOnly=false,todayOnly=false){
+async function buildAutoShirtTrials(matchTablesOnly=false,todayOnly=false,aroundOnly=false){
  const btn=$('autoShirtTrialsBtn');btn.disabled=true;let db=null;
  try{
   if(loadedEditorPage&&!await flushEditor())throw Error('Current page save not confirmed');
@@ -712,7 +712,7 @@ async function buildAutoShirtTrials(matchTablesOnly=false,todayOnly=false){
   const title=master.find(l=>l.type==='text'&&/white title/i.test(l.name||''));
   const sub=master.find(l=>l.type==='text'&&/table date/i.test(l.name||''));
   if(!art.some(l=>/shirt background/i.test(l.name||''))||!bottom.length||!title||!sub)throw Error('Approved artwork or named title/subtitle layers missing; no changes made');
-  const targets=todayOnly?[[4,'TODAY IN 60 SECS']]:matchTablesOnly?[[10,'THE LEAGUE SO FAR'],[11,'THE LEAGUE SO FAR'],[12,'THE LEAGUE SO FAR']]:[[20,'TIVVY AT A GLANCE'],[4,'TODAY IN 60 SECONDS'],[10,'THE LEAGUE SO FAR'],[11,'THE LEAGUE SO FAR'],[12,'THE LEAGUE SO FAR'],[16,'AROUND THE LEAGUE']];
+  const targets=aroundOnly?[[16,'AROUND THE LEAGUE']]:todayOnly?[[4,'TODAY IN 60 SECS']]:matchTablesOnly?[[10,'THE LEAGUE SO FAR'],[11,'THE LEAGUE SO FAR'],[12,'THE LEAGUE SO FAR']]:[[20,'TIVVY AT A GLANCE'],[4,'TODAY IN 60 SECONDS'],[10,'THE LEAGUE SO FAR'],[11,'THE LEAGUE SO FAR'],[12,'THE LEAGUE SO FAR'],[16,'AROUND THE LEAGUE']];
   const made=[],skipped=[];
   const textLayer=(name,text,x,y,w,h,font)=>({id:newId(),name,type:'text',text,x,y,w,h,font,weight:'700',color:'#111111',align:'left',z:150,locked:false,hidden:false,transparency:0,scale:100,rotate:0,base:false});
   const get=async url=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('Feed HTTP '+r.status);return r.text()};
@@ -734,7 +734,7 @@ async function buildAutoShirtTrials(matchTablesOnly=false,todayOnly=false){
    const old=pages.find(p=>p.source===(continuation?12:n));
    const existing=pages.find(p=>continuation?p.matchContinuation===n-12:p.trialFor===n||p.name.startsWith('PAGE '+n+' · SHIRT'));
    if(matchTablesOnly&&pages.some(p=>p.include&&(continuation?p.matchContinuation===n-12:p.trialFor===n))){skipped.push(n);continue}
-   if(!old||(existing&&(existing.include||(!matchTablesOnly&&!todayOnly&&n!==20)))){skipped.push(n);continue}
+   if(!old||(existing&&(existing.include||(!matchTablesOnly&&!todayOnly&&!aroundOnly&&n!==20)))){skipped.push(n);continue}
    const id=newId(),layers=[...art,...(isMatchPage(n)?[]:bottom)].map(l=>({...structuredClone(l),id:newId(),locked:true,base:false}));
    layers.push({...structuredClone(title),id:newId(),text:heading,richHtml:null,name:'WHITE HEADING',z:160});
    layers.push({...structuredClone(sub),id:newId(),text:'SOUTHERN LEAGUE DIVISION ONE SOUTH · UP TO '+when,richHtml:null,name:'DATA DATE',z:160});
@@ -828,23 +828,28 @@ async function buildAutoShirtTrials(matchTablesOnly=false,todayOnly=false){
      }
     });
    }else if(n===16){
-    const latest=(d.results||[]).filter(m=>m.date===report.latestResult);
-    latest.forEach((m,i)=>{const x=20+(i%2)*285,y=180+Math.floor(i/2)*170;layers.push(textLayer('RESULT '+(i+1),m.home.toUpperCase()+' '+m.score+' '+m.away.toUpperCase(),x,y,270,70,18));});
-    layers.push(textLayer('EDITORIAL REVIEW','RESULTS VERIFIED · MATCH REPORTS AND PHOTO CREDITS PENDING',20,700,555,30,12));
+    const latest=(d.results||[]).filter(m=>m.date==='2026-11-28');
+    if(latest.length!==6)throw Error('28 November results require review');
+    const dateLayer=layers.find(l=>l.name==='DATA DATE');if(dateLayer)layers.splice(layers.indexOf(dateLayer),1);
+    const stories=[["HOLMES HAT-TRICK FOR TERRAS","Toby Holmes struck three times as leaders Weymouth beat Hungerford Town 4–0. Kieran Douglas was also on target as the Terras maintained their three-point advantage at the summit."],["MAGPIES HIT CLEEVE FOR FOUR","Ethan Taylor and Olaf Koszela scored twice each in Dorchester’s 4–2 victory. Aaron Evans-Harriott and Adulai Sambu replied for Bishops Cleeve, while the Magpies stayed third."],["HOOPER SEALS MARINE WIN","Dan Warre twice put Swindon Supermarine ahead, only for Bideford to respond through Jordan Ewing and Jack Magarotto. Brad Hooper struck the winner in a 3–2 home victory."],["PRITCHARD EDGES OUT PORTLAND","Harvey Pritchard’s second-half goal gave Larkhall Athletic a 1–0 win over Portland United at Plain Ham. The result took the Larks to 17 points, level with Bideford."],["DERBY ENDS ALL SQUARE","Ross Edwards put Exmouth ahead late in the Devon derby at Silver Street, but an own goal brought Willand level. The 1–1 draw was watched by 290 spectators."],["ROCKIES WIN AT WORCESTER","Shaftesbury returned to winning ways with a 3–1 victory at Worcester Raiders. Santos and Tyler Rudd were among the scorers, with Ben Mangadjene Sanogo replying late for the hosts."]];
+    stories.forEach(([head,body],i)=>{const x=20+(i%2)*285,y=150+Math.floor(i/2)*145;layers.push(textLayer('STORY '+(i+1)+' HEADLINE',head,x,y,270,30,18));layers.push({...textLayer('STORY '+(i+1)+' BODY',body,x,y+35,270,105,14),weight:'400'});});
+    layers.push({...textLayer('PHOTO 1 CREDIT','',20,723,270,20,10),weight:'400'},{...textLayer('PHOTO 2 CREDIT','',305,723,270,20,10),weight:'400'});
+
    }
    await putTrialDraft(db,PREFIX+id,JSON.stringify(layers));
-   const trial={id,name:continuation?'LEAGUE SO FAR · CONTINUATION '+(n-12)+' · TABLE TRIAL V2':'PAGE '+n+' · SHIRT DESIGN TRIAL'+(todayOnly?' · PANEL TRIAL V3':matchTablesOnly?' · TABLE TRIAL V2':existing?' · V3':''),source:null,mode:'editable',include:false,...(continuation?{matchContinuation:n-12}:{trialFor:n})};
+   const trial={id,name:continuation?'LEAGUE SO FAR · CONTINUATION '+(n-12)+' · TABLE TRIAL V2':'PAGE '+n+' · SHIRT DESIGN TRIAL'+(aroundOnly?' · EDITORIAL TRIAL V2':todayOnly?' · PANEL TRIAL V3':matchTablesOnly?' · TABLE TRIAL V2':existing?' · V3':''),source:null,mode:'editable',include:false,...(continuation?{matchContinuation:n-12}:{trialFor:n})};
    const insertAfter=continuation?Math.max(pages.indexOf(old),...pages.map((p,i)=>p.trialFor===12||p.matchContinuation?i:-1)):pages.indexOf(old);
    pages.splice(insertAfter+1,0,trial);made.push(n);record('shirt-trial-created','Excluded trial; content bindings pending',id);persist();
   }
   render();alert('Created excluded trials: '+made.join(', ')+'. Existing trials skipped: '+skipped.join(', ')+'. Page 20 statistics, player leaders and fixture list populated; photo and venue review pending. No original pages replaced.');
-  const next=todayOnly?pages.find(p=>p.trialFor===4&&p.name.endsWith('PANEL TRIAL V3')):matchTablesOnly?pages.find(p=>p.trialFor===10&&p.name.endsWith('TABLE TRIAL V2')):pages.filter(p=>p.trialFor===20).find(p=>/V3$/.test(p.name))||pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
+  const next=aroundOnly?pages.find(p=>p.trialFor===16&&p.name.endsWith('EDITORIAL TRIAL V2')):todayOnly?pages.find(p=>p.trialFor===4&&p.name.endsWith('PANEL TRIAL V3')):matchTablesOnly?pages.find(p=>p.trialFor===10&&p.name.endsWith('TABLE TRIAL V2')):pages.filter(p=>p.trialFor===20).find(p=>/V3$/.test(p.name))||pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
  }catch(e){alert('Trial creation stopped: '+e.message)}finally{if(db)db.close();btn.disabled=false}
 }
 $("trialP06Btn").onclick=makePage6ShirtTrial;
 $("autoShirtTrialsBtn").onclick=()=>buildAutoShirtTrials(false);
 $("matchTablesBtn").onclick=()=>buildAutoShirtTrials(true);
 $("todayPanelBtn").onclick=()=>buildAutoShirtTrials(false,true);
+$("aroundEditorialBtn").onclick=()=>buildAutoShirtTrials(false,false,true);
 $("fixMatchLegendsBtn").onclick=fixMatchLegends;
 $("fixP19Btn").onclick=fixPage19TrialLegend;
 $("previewBtn").onclick=preview;$("closePreview").onclick=()=>$("exportDialog").close();

@@ -1609,7 +1609,7 @@ function fullDesignerTrialPortal(){
  #conflict{display:none;padding:14px 16px;background:#351f20;border-bottom:2px solid #e39b47;color:#fff}
  #conflict.visible{display:block}#conflict strong{color:#ffd27d}
  #conflict button{margin:8px 8px 0 0}#conflict p{margin-top:6px;line-height:1.5}
- #frame{width:100%;height:calc(100vh - 114px);min-height:600px;border:0;display:block}#frame[hidden]{display:none}
+ #workspace{display:flex;align-items:stretch}#navigation{width:245px;flex:0 0 245px;background:#202226;border-right:1px solid #555;padding:10px;max-height:calc(100vh - 114px);overflow:auto}#navigation[hidden]{display:none}#navigation button{width:100%;text-align:left;margin:2px 0;padding:7px}#navigation button.active{border-color:#ffda00;color:#ffda00}#navigation h2{font-size:13px;color:#ffda00;margin:8px 0}#navigation .warning{color:#ffd27d;font-size:12px}#frame{flex:1;min-width:0;width:100%;height:calc(100vh - 114px);min-height:600px;border:0;display:block}#frame[hidden]{display:none}
  #initial{max-width:800px;margin:70px auto;border:1px solid #56575d;padding:22px;border-radius:7px}
  #initial h2{color:#ffda00}a{color:#ffda00}
  </style>
@@ -1630,7 +1630,7 @@ function fullDesignerTrialPortal(){
  <div id="initial"><h2>Your original editing tools, without the old browser storage dependency</h2>
  <p>Open a previously created separate cloud working copy. The full V3 editor will appear unchanged, with its typography, rich text, layer controls, resizing and zoom. Changes are automatically sent to D1 with a read-back confirmation and local browser recovery.</p>
  <p style="margin-top:12px"><strong>Safe trial:</strong> your original GitHub Pages drafts and historical cloud archive are not changed. Reference PDF pages can be imported from the ORIGINAL ZIP using the REFERENCE PAGES link; native preview/tracing only activates after verified import. Brand-new embedded images still require cloud asset registration.</p></div>
- <iframe id="frame" title="Original full V3 Designer trial" hidden></iframe>
+ <div id="workspace"><aside id="navigation" hidden><h2>PROGRAMME PAGES</h2><div id="pageList"></div><h2>EDITORIAL CHECK · CURRENT PAGE</h2><div id="editorialWarnings" aria-live="polite"></div></aside><iframe id="frame" title="Original full V3 Designer trial" hidden></iframe></div>
  <script>
  (()=>{"use strict";
  const $=id=>document.getElementById(id);
@@ -1772,6 +1772,17 @@ function fullDesignerTrialPortal(){
   })();
   return savePromise;
  }
+ function editorialFindings(p){
+  const out=[];const typo={teh:"the",recieve:"receive",recieved:"received",seperate:"separate",definately:"definitely",occured:"occurred",untill:"until",alot:"a lot",accomodation:"accommodation",acheive:"achieve",beleive:"believe",begining:"beginning",commited:"committed",knowlege:"knowledge",neccessary:"necessary",posession:"possession",recomend:"recommend",succesful:"successful",tommorow:"tomorrow",midfeilder:"midfielder",goalkeepr:"goalkeeper",subsitute:"substitute",attendence:"attendance",penatly:"penalty",solictors:"solicitors",commercail:"commercial"};
+  for(const l of p?.layers||[]){if(l.type!=="text"||l.hidden||typeof l.text!=="string")continue;const t=l.text;const flag=(m,n)=>out.push({layer:l.name||l.id,word:m[0],note:n});
+   for(const m of t.matchAll(/\\b([a-z]{2,})(?:\\s+\\1)+\\b/gi))flag(m,"Repeated word");
+   for(const m of t.matchAll(/\\b[a-z]+\\b/gi)){const v=typo[m[0].toLowerCase()];if(v)flag(m,"Possible spelling: "+v)}
+   for(const m of t.matchAll(/\\bArron\\s+Wellington\\b/gi))flag(m,"Check approved name: Aaron Wellington");
+   for(const m of t.matchAll(/[ \\t]+[,;:!?]/g))flag(m,"Space before punctuation");
+  }return out;
+ }
+ function renderEditorialWarnings(){const el=$("editorialWarnings");el.replaceChildren();const findings=editorialFindings(page());const summary=document.createElement("p");summary.textContent=findings.length?findings.length+" possible issues · review only":"No basic editorial warnings in editable text";el.append(summary);for(const f of findings){const item=document.createElement("p");item.className="warning";const word=document.createElement("u");word.textContent=f.word;item.append(document.createTextNode(f.layer+" · "),word,document.createTextNode(" — "+f.note));el.append(item)}}
+ function renderNavigation(){const el=$("pageList");el.replaceChildren();$("navigation").hidden=!copy;if(!copy)return;let n=0;for(const p of copy.document.pages){const button=document.createElement("button");button.type="button";button.className=p.id===pageId?"active":"";button.textContent=(p.include!==false?String(++n)+". ":"EXCLUDED · ")+p.name;button.onclick=()=>{$("pages").value=p.id;void $("pages").onchange()};el.append(button)}renderEditorialWarnings()}
  function setPages(){
   const sel=$("pages");sel.replaceChildren();
   let exportNo=0;copy.document.pages.forEach(p=>sel.add(new Option((p.include!==false?String(++exportNo)+". ":"EXCLUDED · ")+p.name,p.id)));
@@ -1779,7 +1790,7 @@ function fullDesignerTrialPortal(){
  }
  function openPage(id){
   if(!copy||!copy.document.pages.some(p=>p.id===id))return;
-  pageId=id;frameReady=false;loaded=false;$("pages").value=id;
+  pageId=id;frameReady=false;loaded=false;$("pages").value=id;renderNavigation();
   const pdfPage=sourcePdfPage(page());
   $("viewReference").disabled=!(pdfPage>=1&&pdfPage<=54&&referencePages.has(pdfPage));$("initial").hidden=true;$("frame").hidden=false;
   $("frame").src="/full-editor-frame?page="+encodeURIComponent(id)+"&cloudTrial=1&cloudIssue="+encodeURIComponent(copy.issue.id);
@@ -1837,7 +1848,7 @@ function fullDesignerTrialPortal(){
    if(!loaded)return;
    try{
     const result=fromEditor(JSON.parse(data.snapshot));
-    page().layers=result;serial++;dirty=true;const backed=keepLocal();
+    page().layers=result;serial++;dirty=true;renderEditorialWarnings();const backed=keepLocal();
     state(backed?"Local recovery stored · cloud autosave pending…":"Local backup unavailable; cloud autosave pending…",backed?"":"bad");
     schedule();
    }catch(err){blocked=true;dirty=true;keepLocal();state("CLOUD SAVE BLOCKED: "+err.message,"bad")}

@@ -40,14 +40,26 @@ function draw(div,layer,save){
   const im=el("img","",item);im.src=crest(c);im.alt="";
   const t=el("div","",item);el("strong","",t).textContent=c;el("small","",t).textContent=NAMES[c]});
 }
-async function refresh(layer,save,confirmed){
- if(confirmed&&!confirm("Refresh the matrix from Programme Centre results? Manually edited cells will be retained."))return null;
- const scores={...BASE};let date="2026-11-14";let loaded=0;
- const get=async url=>{const r=await fetch(url+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error(String(r.status));return r.json()};
- try{const d=await get(FEED);for(const m of d.results||[]){const h=code(m.home),a=code(m.away);if(h&&a&&/^\d+-\d+$/.test(m.score||"")){scores[h+":"+a]=m.score;loaded++}if(m.date&&m.date>date)date=m.date}}catch(e){console.warn("Results feed unavailable, verified baseline retained",e)}
- try{const d=await get(VERIFIED);for(const m of d.results||[]){const h=code(m.home),a=code(m.away);if(h&&a&&/^\d+-\d+$/.test(m.score||""))scores[h+":"+a]=m.score;if(m.date&&m.date>date)date=m.date}}catch(e){console.warn("Verified results overlay unavailable",e)}
- layer.matrixScores=layer.matrixScores||{};for(const [k,val]of Object.entries(scores))if(!layer.matrixManual?.[k])layer.matrixScores[k]=val;
- layer.matrixDate=date;save("matrix-refresh");return {date,loaded,count:Object.keys(scores).length};
+async function verifiedFeed(){
+ const stamp=Date.now(),get=async url=>{const r=await fetch(url+"?v="+stamp,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return r.text()};
+ const [raw,reportRaw]=await Promise.all([get(FEED),get(FEED.replace("data.json","verification.json"))]);
+ const d=JSON.parse(raw),report=JSON.parse(reportRaw);
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw))),b=>b.toString(16).padStart(2,"0")).join("");
+ if(report.status!=="PASS"||report.revision!==digest||report.errors?.length||report.clubCount!==22)throw Error("Results revision not verified; existing artwork retained");
+ const scores={},rows=[],seen=new Set();
+ for(const m of d.results||[]){const h=code(m.home),a=code(m.away),k=h+":"+a;if(!h||!a||h===a||seen.has(k)||!/^\d+-\d+$/.test(m.score||""))throw Error("Invalid result "+k);seen.add(k);scores[k]=m.score}
+ if(seen.size!==report.matches)throw Error("Result count mismatch");
+ const clubs=new Set();
+ for(const m of d.leagueTable||[]){const c=code(m.team);if(!c||clubs.has(c))throw Error("Invalid standings club");clubs.add(c);rows.push({rank:m.pos,code:c,club:NAMES[c],p:m.p,w:m.w,d:m.d,l:m.l,gf:m.gf,ga:m.ga,gd:m.gd,pts:m.pts})}
+ if(rows.length!==22)throw Error("Incomplete standings");
+ return {scores,rows,date:report.latestResult,revision:digest,count:seen.size};
 }
-window.TivvyMatrix={ORDER,NAMES,BASE,draw,refresh};
+async function refresh(layer,save,confirmed){
+ if(confirmed&&!confirm("Refresh matrix from verified Programme Centre results? Conflicting manual edits will stop the refresh."))return null;
+ const data=await verifiedFeed();
+ for(const k of Object.keys(layer.matrixManual||{})){if(layer.matrixManual[k]&&(layer.matrixScores?.[k]||"")!==(data.scores[k]||""))throw Error("Manual score conflicts with verified feed: "+k)}
+ layer.matrixScores=data.scores;layer.matrixDate=data.date;layer.dataRevision=data.revision;save("matrix-refresh");
+ return {date:data.date,loaded:data.count,count:data.count,revision:data.revision};
+}
+window.TivvyMatrix={ORDER,NAMES,BASE,draw,refresh,verifiedFeed};
 })();

@@ -715,11 +715,18 @@ async function buildAutoShirtTrials(){
     const players=[...ps.values()];
     [['TOP SCORER','goals','GOALS'],['MOST APPEARANCES','apps','APPEARANCES'],['MOST MINUTES','mins','MINUTES (APPROX.)']].forEach(([label,key,unit],i)=>{const x=15+i*190,max=Math.max(0,...players.map(p=>p[key])),names=players.filter(p=>p[key]===max).map(p=>p.name).join(' / ');layers.push(panel(label+' HEADER',x,340,185,22,'#ffd200'),panel(label+' PANEL',x,363,185,100,'#fff6d8'),txt(label,label,x,341,185,21,14),txt(label+' NAMES',names,x+3,365,179,39,13),txt(label+' VALUE',max,x,404,185,32,26),txt(label+' UNIT',unit,x,436,185,22,10));});
     const fixtureData=JSON.parse(await get('https://nickabull.github.io/Tiverton-Town-Get-Player-Info/match-centre-fixtures-2026-27.json'));
-    const upcoming=fixtureData.fixtures.filter(m=>m.date>report.latestResult&&!m.result&&!/postponed|cancelled/i.test(m.notes||'')).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,10);
-    layers.push(panel('FIXTURE HEADER',15,474,565,24,'#ffd200'),txt('NEXT FIXTURES','NEXT FIXTURES · VENUES SUBJECT TO CONFIRMATION',15,475,565,22,14));
+    // Edition date is explicit for this rehearsal; do not use latest played date.
+    const issueDate='2026-12-05';
+    const upcoming=fixtureData.fixtures.filter(m=>m.date>issueDate&&!m.result&&!/postponed|cancelled/i.test(m.notes||'')).map(m=>({...m})).sort((a,b)=>a.date.localeCompare(b.date));
+    const bristol=upcoming.find(m=>m.date==='2026-12-19'&&/bristol manor farm/i.test(m.opposition));if(bristol)bristol.homeAway='A';
+    // Bideford rearrangement appears in current FWP fixture list; venue still needs official confirmation.
+    const crestRoot='https://raw.githubusercontent.com/nickabull/Tiverton-Town-Get-Player-Info/main/assets/locked-crests/';
+    const crestNames={'slimbridge':'slimbridge','slimbridgeafc':'slimbridge','bristolmanorfarm':'bristolmanorfarm','willandrovers':'willandrovers','exmouthtown':'exmouthtown','shaftesbury':'shaftesbury','worcesterraiders':'worcesterraiders','falmouthtown':'falmouthtown','portlandunited':'portlandunited','larkhallathletic':'larkhallathletic','bideford':'bideford','bidefordafc':'bideford','weymouth':'weymouth','weymouthfc':'weymouth','swindonsupermarine':'swindonsupermarine','hartpury':'hartpury','hartpuryfc':'hartpury','sportingclubinkberrow':'scinkberrow'};
+    const key=v=>String(v).toLowerCase().replace(/[^a-z0-9]/g,'');
+    layers.push(panel('FIXTURE HEADER',15,474,565,24,'#ffd200'),{...txt('NEXT FIXTURES','NEXT FIXTURES · SCHEDULE UNDER REVIEW',22,475,550,22,14),align:'left'});
     layers.push(panel('FIXTURE COLUMNS',15,500,565,19,'#111111'));
-    [['DATE',20,112],['OPPOSITION',132,260],['H/A',392,50],['COMPETITION',442,133]].forEach(([v,x,w])=>layers.push(txt('COLUMN '+v,v,x,500,w,18,10,'#ffffff')));
-    upcoming.forEach((m,i)=>{const y=520+i*20;layers.push(panel('FIXTURE ROW '+i,15,y,565,20,i%2?'#ffd200':'#fff6d8'),txt('FIXTURE DATE '+i,new Date(m.date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),20,y,112,19,11),{...txt('FIXTURE OPPONENT '+i,m.opposition,134,y,258,19,12),align:'left'},txt('FIXTURE VENUE '+i,m.homeAway,392,y,50,19,12),txt('FIXTURE COMP '+i,m.competition==='SLD1S'?'DIVISION ONE SOUTH':m.competition,442,y,133,19,10));});
+    [['DATE',20,125],['OPPOSITION',150,230],['H/A',380,39],['COMPETITION',420,155]].forEach(([v,x,w])=>layers.push({...txt('COLUMN '+v,v,x,500,w,18,11,'#ffffff'),align:v==='H/A'?'center':'left'}));
+    upcoming.slice(0,10).forEach((m,i)=>{const y=520+i*20,crest=crestNames[key(m.opposition)];layers.push(panel('FIXTURE ROW '+i,15,y,565,20,i%2?'#ffd200':'#fff6d8'),{...txt('FIXTURE DATE '+i,new Date(m.date+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}),20,y,125,19,11),align:'left'},{...txt('FIXTURE OPPONENT '+i,m.opposition,174,y,204,19,12),align:'left'},txt('FIXTURE VENUE '+i,m.homeAway,380,y,39,19,12),{...txt('FIXTURE COMP '+i,m.competition==='SLD1S'?'Southern League Division One South':m.competition,420,y,158,19,10),align:'left'});if(crest)layers.push({id:newId(),name:'FIXTURE CREST '+i,type:'image',src:crestRoot+crest+'.png',x:151,y:y+2,w:16,h:16,z:151,fit:'contain',scale:100,rotate:0,transparency:0,locked:false,hidden:false,base:false});});
    }else if(n>=10&&n<=12){
     const subset=fs.slice((n-10)*7,(n-9)*7);
     subset.forEach((m,i)=>{
@@ -748,11 +755,11 @@ async function buildAutoShirtTrials(){
     layers.push(textLayer('EDITORIAL REVIEW','RESULTS VERIFIED · MATCH REPORTS AND PHOTO CREDITS PENDING',20,700,555,30,12));
    }
    await putTrialDraft(db,PREFIX+id,JSON.stringify(layers));
-   const trial={id,name:'PAGE '+n+' · SHIRT DESIGN TRIAL'+(existing?' · V2':''),source:null,mode:'editable',include:false,trialFor:n};
+   const trial={id,name:'PAGE '+n+' · SHIRT DESIGN TRIAL'+(existing?' · V3':''),source:null,mode:'editable',include:false,trialFor:n};
    pages.splice(pages.indexOf(old)+1,0,trial);made.push(n);record('shirt-trial-created','Excluded trial; content bindings pending',id);persist();
   }
   render();alert('Created excluded trials: '+made.join(', ')+'. Existing trials skipped: '+skipped.join(', ')+'. Page 20 statistics, player leaders and fixture list populated; photo and venue review pending. No original pages replaced.');
-  const next=pages.filter(p=>p.trialFor===20).find(p=>/V2$/.test(p.name))||pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
+  const next=pages.filter(p=>p.trialFor===20).find(p=>/V3$/.test(p.name))||pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
  }catch(e){alert('Trial creation stopped: '+e.message)}finally{if(db)db.close();btn.disabled=false}
 }
 $("trialP06Btn").onclick=makePage6ShirtTrial;

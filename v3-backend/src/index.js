@@ -1630,7 +1630,7 @@ function fullDesignerTrialPortal(){
  <div id="initial"><h2>Your original editing tools, without the old browser storage dependency</h2>
  <p>Open a previously created separate cloud working copy. The full V3 editor will appear unchanged, with its typography, rich text, layer controls, resizing and zoom. Changes are automatically sent to D1 with a read-back confirmation and local browser recovery.</p>
  <p style="margin-top:12px"><strong>Safe trial:</strong> your original GitHub Pages drafts and historical cloud archive are not changed. Reference PDF pages can be imported from the ORIGINAL ZIP using the REFERENCE PAGES link; native preview/tracing only activates after verified import. Brand-new embedded images still require cloud asset registration.</p></div>
- <div id="workspace"><aside id="navigation" hidden><h2>PROGRAMME PAGES</h2><div id="pageList"></div><h2>EDITORIAL CHECK · CURRENT PAGE</h2><div id="editorialWarnings" aria-live="polite"></div></aside><iframe id="frame" title="Original full V3 Designer trial" hidden></iframe></div>
+ <div id="workspace"><aside id="navigation" hidden><h2>PROGRAMME PAGES</h2><button id="convertLegacy" class="gold" disabled>USE ORIGINAL PAGE ARTWORK</button><p id="convertHint" style="font-size:11px;margin:6px 0"></p><div id="pageList"></div><h2>EDITORIAL CHECK · CURRENT PAGE</h2><div id="editorialWarnings" aria-live="polite"></div></aside><iframe id="frame" title="Original full V3 Designer trial" hidden></iframe></div>
  <script>
  (()=>{"use strict";
  const $=id=>document.getElementById(id);
@@ -1729,6 +1729,31 @@ function fullDesignerTrialPortal(){
  }
  function referenceUrl(n){const ref=referencePages.get(n);if(!ref)return null;return ref.original?.v3CloudAsset?sourceUrl(ref.original):"/api/issues/"+encodeURIComponent(copy.issue.id)+"/reference-pages/"+n;}
  function page(){return copy?.document.pages.find(x=>x.id===pageId)}
+ function legacyEligible(p){return !!p&&p.mode==="fixed"&&p.include!==false&&(!p.layers||p.layers.length===0)&&!!referenceUrl(sourcePdfPage(p))}
+ function updateLegacyControl(){const eligible=legacyEligible(page());$("convertLegacy").disabled=!eligible||!loaded||blocked||saving||dirty;$("convertHint").textContent=eligible?"Fixed reference page: create one editable image layer from its exact archived JPEG.":"Only included fixed pages with no existing layers and a mapped source are eligible."}
+ $("convertLegacy").onclick=async()=>{
+  if(!legacyEligible(page())||!loaded||blocked||saving||dirty)return;
+  const target=page(),issue=copy.issue.id,version=copy.version,at=serial,n=sourcePdfPage(target),url=referenceUrl(n),ref=referencePages.get(n);
+  if(!confirm("Convert "+target.name+" to an editable full-page image using original PDF page "+n+"? The archived reference stays untouched."))return;
+  $("convertLegacy").disabled=true;
+  try{
+   const response=await fetch(url,{credentials:"same-origin",cache:"no-store"});
+   if(!response.ok)throw Error("Original reference page "+n+" is unavailable (HTTP "+response.status+")");
+   const raw=new Uint8Array(await response.arrayBuffer());
+   if(raw.length<3||raw[0]!==255||raw[1]!==216||raw[2]!==255)throw Error("Reference is not a valid JPEG");
+   const expected=ref.sha256||ref.original?.sha256;
+   if(!expected)throw Error("Original reference checksum unavailable; conversion stopped");
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)),v=>v.toString(16).padStart(2,"0")).join("");
+   if(hash!==expected)throw Error("Reference checksum mismatch; conversion stopped");
+   if(copy.issue.id!==issue||copy.version!==version||page()!==target||serial!==at||dirty||blocked||saving||!legacyEligible(target))throw Error("Page or revision changed during verification; try again");
+   const src=ref.original?.v3CloudAsset?structuredClone(ref.original):url;
+   target.layers=[{id:"original-advert-"+n,name:"Original PDF artwork · page "+n,type:"image",src,x:0,y:0,w:595,h:842,z:1,locked:false,hidden:false,transparency:0,scale:100,rotate:0,base:false,fit:"fill",strokeWidth:0,strokeColor:"#ffffff"}];
+   target.mode="editable";target.preferReference=false;serial++;dirty=true;keepLocal();
+   if(await save(false)){openPage(target.id);state("Original JPEG verified and editable artwork saved to cloud.","good")}
+   else state("Conversion not verified in cloud. Recovery retained; do not reload.","bad");
+  }catch(e){state("Conversion stopped: "+e.message,"bad")}
+  finally{updateLegacyControl()}
+ };
  function inject(){
   if(!copy||!page()||!frameReady)return;
   const draft=toEditor(page().layers);
@@ -1768,7 +1793,7 @@ function fullDesignerTrialPortal(){
     }
     return false;
    }
-   finally{saving=false;$("save").disabled=!dirty; if(dirty&&!blocked)schedule()}
+   finally{saving=false;$("save").disabled=!dirty;updateLegacyControl();if(dirty&&!blocked)schedule()}
   })();
   return savePromise;
  }
@@ -1782,7 +1807,7 @@ function fullDesignerTrialPortal(){
   }return out;
  }
  function renderEditorialWarnings(){const el=$("editorialWarnings");el.replaceChildren();const findings=editorialFindings(page());const summary=document.createElement("p");summary.textContent=findings.length?findings.length+" possible issues · review only":"No basic editorial warnings in editable text";el.append(summary);for(const f of findings){const item=document.createElement("p");item.className="warning";const word=document.createElement("u");word.textContent=f.word;item.append(document.createTextNode(f.layer+" · "),word,document.createTextNode(" — "+f.note));el.append(item)}}
- function renderNavigation(){const el=$("pageList");el.replaceChildren();$("navigation").hidden=!copy;if(!copy)return;let n=0;for(const p of copy.document.pages){const button=document.createElement("button");button.type="button";button.className=p.id===pageId?"active":"";button.textContent=(p.include!==false?String(++n)+". ":"EXCLUDED · ")+p.name;button.onclick=()=>{$("pages").value=p.id;void $("pages").onchange()};el.append(button)}renderEditorialWarnings()}
+ function renderNavigation(){const el=$("pageList");el.replaceChildren();$("navigation").hidden=!copy;if(!copy)return;let n=0;for(const p of copy.document.pages){const button=document.createElement("button");button.type="button";button.className=p.id===pageId?"active":"";button.textContent=(p.include!==false?String(++n)+". ":"EXCLUDED · ")+p.name;button.onclick=()=>{$("pages").value=p.id;void $("pages").onchange()};el.append(button)}renderEditorialWarnings();updateLegacyControl()}
  function setPages(){
   const sel=$("pages");sel.replaceChildren();
   let exportNo=0;copy.document.pages.forEach(p=>sel.add(new Option((p.include!==false?String(++exportNo)+". ":"EXCLUDED · ")+p.name,p.id)));
@@ -1842,13 +1867,13 @@ function fullDesignerTrialPortal(){
   if(data.cloudIssue&&data.cloudIssue!==copy.issue.id)return;
   if(data.pageId!==pageId)return;
   if(data.type==="tivvy-v3-ready"){frameReady=true;inject();return}
-  if(data.type==="tivvy-cloud-loaded"){loaded=true;state("Original full V3 editor loaded: "+page().name+". Edits will auto-save to cloud.");return}
+  if(data.type==="tivvy-cloud-loaded"){loaded=true;updateLegacyControl();state("Original full V3 editor loaded: "+page().name+". Edits will auto-save to cloud.");return}
   if(data.type==="tivvy-cloud-load-error"){state("Full V3 page load failed: "+data.error,"bad");return}
   if(data.type==="tivvy-cloud-layer-snapshot"){
    if(!loaded)return;
    try{
     const result=fromEditor(JSON.parse(data.snapshot));
-    page().layers=result;serial++;dirty=true;renderEditorialWarnings();const backed=keepLocal();
+    page().layers=result;serial++;dirty=true;updateLegacyControl();renderEditorialWarnings();const backed=keepLocal();
     state(backed?"Local recovery stored · cloud autosave pending…":"Local backup unavailable; cloud autosave pending…",backed?"":"bad");
     schedule();
    }catch(err){blocked=true;dirty=true;keepLocal();state("CLOUD SAVE BLOCKED: "+err.message,"bad")}

@@ -896,7 +896,8 @@ $("legacyBrandBtn").onclick=async()=>{
  const p=pages.find(p=>p.include&&Number(p.masterSource||p.source)===Number(n));
  if(!p||p.legacyBranded){skipped.push(n);continue}
  const original=await read(p);
- if(!Array.isArray(original)||!original.length||!original.some(l=>l.type==='text'&&!l.hidden&&String(l.text||l.richHtml||'').trim())){skipped.push(n+' (no editable content)');continue}
+ if(!Array.isArray(original)||!original.length){skipped.push(n+' (no saved draft)');continue}
+ const needsContent=!original.some(l=>l.type==='text'&&!l.hidden&&String(l.text||l.richHtml||'').trim());
  const oldArt=l=>l.type==='image'&&/^(map background|yellow header|yellow footer|old background|old header|old footer)$/i.test(String(l.name||'').trim());
  const oldTitle=l=>l.type==='text'&&String(l.text||'').trim().toUpperCase()===heading&&Number(l.y)<150;
  const content=original.filter(l=>!oldArt(l)&&!oldTitle(l)).map(l=>({...structuredClone(l),id:newId()}));
@@ -904,7 +905,8 @@ $("legacyBrandBtn").onclick=async()=>{
  const layers=[...art,...bottom].map((l,i)=>({...structuredClone(l),id:newId(),z:i,locked:true,base:false}));
  content.sort((a,b)=>(Number(a.z)||0)-(Number(b.z)||0)).forEach((l,i)=>{l.z=100+i;layers.push(l)});
  layers.push({...structuredClone(title),id:newId(),name:'WHITE HEADING',text:heading,richHtml:null,z:1000,locked:false});
- staged.push({p,copy:{...p,id:newId(),source:null,masterSource:Number(n),legacyBranded:true,include:true},layers});
+ if(needsContent)layers.push({id:newId(),name:'EDITORIAL PLACEHOLDER — REMOVE BEFORE EXPORT',type:'text',text:'CONTENT TO BE ADDED — SEE ORIGINAL PDF',x:20,y:160,w:555,h:40,font:18,weight:'700',color:'#a02020',align:'center',z:1001,locked:false,hidden:false,base:false,scale:100,rotate:0,transparency:0});
+ staged.push({p,copy:{...p,id:newId(),source:null,masterSource:Number(n),legacyBranded:true,needsContent,include:true},layers});
  }
  if(!staged.length)throw Error('No eligible legacy drafts found. Skipped: '+skipped.join(', '));
  if(!confirm('Apply shirt branding to '+staged.length+' editorial pages?\nOriginal drafts remain recoverable. Existing text and photos are retained, but may need repositioning.\nSkipped: '+(skipped.join(', ')||'none')))return;

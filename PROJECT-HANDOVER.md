@@ -1,5 +1,9 @@
 # Tivvy Programme Designer — project handover
 
+## 30 November 2026 · 15:40 GMT — assembled master visual verification
+
+- User confirms checkpoint A2 JSON downloaded at 15:30; restore untested. Assembly tool 3ca44e44ce8961a97b023980b45a4f6ca7351999 executed successfully in browser; screenshot confirms continuation at export 13 and following positions shifted. Cover and honours initially displayed old reference PDF; explicit EDIT LAYERS screenshots confirm both current designs intact (Dan Koita cover and 20-layer honours). Commit e170434ad30d2dc3f8bdc4493eaccff3f25a1ff7 defaults assembled pages to editable view while retaining original reference button, corrects issue and cover labels. Browser QA pending. Legacy branding not yet applied; preserve adverts and opposition family. Current task assembly/branding; no cloud migration yet.
+
 ## 30 November 2026 · 15:26 GMT — On This Day text fit
 
 - User screenshot confirmed history V1 branding, but first/fourth paragraphs clipped. Commit df2fe55f965787c21b6f0f49cdd977ceb11f3e2d increases paragraph height to 69 and pitch to 72, moves source credit to y601, creates separate HISTORY TRIAL V2; no content or original artwork changed. Browser QA pending. Historic photo deferred to cloud/preflight; assembly remains current task; latest edition not cloud-saved and cross-device recovery not yet tested.

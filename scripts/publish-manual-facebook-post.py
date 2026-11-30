@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 # Only confirmed fixtures may be published; avoid arbitrary file paths.
-ALLOWED_MATCH_DATES = {"2026-11-23", "2026-11-28"}
+ALLOWED_MATCH_DATES = {"2026-11-23", "2026-11-28", "2026-12-05"}
 REQUIRED_AUTHOR = "nickabull"
 
 
@@ -21,6 +21,9 @@ def main():
     user = (issue.get("user") or {}).get("login", "")
     if user.lower() != REQUIRED_AUTHOR:
         print("Ignoring unauthorised issue author", file=sys.stderr)
+        return
+    if issue.get("number") in {22, 23}:
+        print("Ignoring retired test issue")
         return
     title_match = re.fullmatch(r"\[TIVVY FB\] (\d{4}-\d{2}-\d{2})", str(issue.get("title", "")).strip())
     if not title_match or title_match.group(1) not in ALLOWED_MATCH_DATES:

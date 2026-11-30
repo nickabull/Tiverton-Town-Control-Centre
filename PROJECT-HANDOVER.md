@@ -1,5 +1,9 @@
 # Tivvy Programme Designer — project handover
 
+## 30 November 2026 · 16:13 GMT — cloud migration inventory
+
+- Legacy branding commits 47fc23425b365c19609b1ba0a25668972f1ed41e and 769db6f4c39ff75c171563393aa7daf4a8e68027 promoted incomplete placeholders; user rejected. Recovery commit 876ae543142edc66b8c444d7ef8709f79c4e967c restored original page content and retained excluded branded drafts. User confirmed recovery at 15:56 and visually accepted programme at 16:01; legacy pages remain reference-only, require native rebuild. Checkpoint B saved 16:02, 1,553,638,891 bytes. Cloud-first sequence agreed. Existing importer limited to 550 MB; no new edition uploaded. Shell commit 7e2f6c30e17790c1b0ceabadfa29fa6d7baf0bb5 adds read-only page-wise SHA256 inventory and metadata estimate, including trash and 54 original references. Browser QA and syntax validation pending; inventory is not an uploader. Worker unchanged; current workflow automatically deploys main Worker changes, so require explicit guarded deployment before future Worker edits. Cloud migration, full native recovery, cross-device QA pending.
+
 ## 30 November 2026 · 15:40 GMT — assembled master visual verification
 
 - User confirms checkpoint A2 JSON downloaded at 15:30; restore untested. Assembly tool 3ca44e44ce8961a97b023980b45a4f6ca7351999 executed successfully in browser; screenshot confirms continuation at export 13 and following positions shifted. Cover and honours initially displayed old reference PDF; explicit EDIT LAYERS screenshots confirm both current designs intact (Dan Koita cover and 20-layer honours). Commit e170434ad30d2dc3f8bdc4493eaccff3f25a1ff7 defaults assembled pages to editable view while retaining original reference button, corrects issue and cover labels. Browser QA pending. Legacy branding not yet applied; preserve adverts and opposition family. Current task assembly/branding; no cloud migration yet.

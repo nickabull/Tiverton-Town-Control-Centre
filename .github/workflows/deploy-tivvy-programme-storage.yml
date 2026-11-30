@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Manual diagnostic dry-run or explicit deploy; code pushes deploy automatically"
+        description: "Manual diagnostic dry-run or explicit deploy; pushes deploy only with explicit opt-in"
         required: true
         type: choice
         default: dry-run
@@ -130,7 +130,7 @@ jobs:
       - name: Build and inspect only, no deployment
         run: npx wrangler deploy --config wrangler.programme.generated.json --dry-run --outdir /tmp/tivvy-programme-compiled
       - name: Deploy programme storage on scoped main push or explicit manual deploy
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'deploy')
+        if: (github.event_name == 'push' && vars.TIVVY_PROGRAMME_AUTO_DEPLOY == 'true') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'deploy')
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.TIVVY_PROGRAMME_CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -141,7 +141,7 @@ jobs:
           echo "Deployment submitted only for tivvy-programme-v3-storage."
           echo "Worker deployed; following smoke check tests unauthenticated access without credentials."
       - name: Verify Access-protected API is not anonymously accessible
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'deploy')
+        if: (github.event_name == 'push' && vars.TIVVY_PROGRAMME_AUTO_DEPLOY == 'true') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'deploy')
         shell: bash
         run: |
           set -euo pipefail

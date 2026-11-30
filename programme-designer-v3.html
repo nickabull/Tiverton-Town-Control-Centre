@@ -792,7 +792,7 @@ async function buildAutoShirtTrials(matchTablesOnly=false,todayOnly=false,around
      const label=p=>{
       let v=esc(p.name);
       if(p.captain)v+=' '+mark('CAPT',ink.capt);
-      for(const g of p.goalMinutes||[]){const penalty=(m.officialIncidents||[]).some(e=>e.player===p.name&&String(e.minute)===String(g)&&/penalty/i.test(String(e.eventType)+' '+String(e.detail||'')));v+=' '+mark((penalty?'PEN ':'GOAL ')+g+'′',penalty?ink.pen:ink.goal)}
+      for(const g of p.goalMinutes||[]){const penalty=(p.officialGoalEvents||[]).some(e=>String(e.minute)===String(g)&&e.type==='penalty')||(m.officialIncidents||[]).some(e=>e.player===p.name&&String(e.minute)===String(g)&&/penalty/i.test(String(e.eventType)+' '+String(e.detail||'')));v+=' '+mark((penalty?'PEN ':'GOAL ')+g+'′',penalty?ink.pen:ink.goal)}
       if(p.onMinute)v+=' '+mark('▲'+p.onMinute+'′',ink.on);
       if(p.offMinute)v+=' '+mark('▼'+p.offMinute+'′',ink.off);
       for(const c of p.cards||[]){const red=/red/i.test(String(c.type||c.cardType||c.card||c.color||''));v+=' '+mark('■'+(c.minute||'')+'′',red?ink.red:ink.yellow)}

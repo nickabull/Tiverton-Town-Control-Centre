@@ -1,5 +1,9 @@
 # Tivvy Programme Designer — project handover
 
+## 30 November 2026 · 15:26 GMT — On This Day text fit
+
+- User screenshot confirmed history V1 branding, but first/fourth paragraphs clipped. Commit df2fe55f965787c21b6f0f49cdd977ceb11f3e2d increases paragraph height to 69 and pitch to 72, moves source credit to y601, creates separate HISTORY TRIAL V2; no content or original artwork changed. Browser QA pending. Historic photo deferred to cloud/preflight; assembly remains current task; latest edition not cloud-saved and cross-device recovery not yet tested.
+
 ## 30 November 2026 · 15:13 GMT — historical page assembly
 
 - User approved Next Away Trip V2 header/layout at 15:11; stadium photo deferred to Thursday preflight. On This Day selected 5 Dec 1998 Calne Town 1–7 Tiverton, attendance 90, scorers Everett 2, Varley 2, Pears, Saunders, Nancekivell; source https://tivvyarchive.co.uk/season.php?year=1998. Dedicated excluded native editable history trial committed 15c991fd64fabbc7e4d12fa9ab41fce51c8de4ff; no original page overwritten. Browser QA and archive photo outstanding; repeatable date lookup not yet implemented. Continue assembly only, no cloud migration yet.

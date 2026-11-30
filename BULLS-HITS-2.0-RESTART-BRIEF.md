@@ -118,3 +118,9 @@ This brief preserves substantive decisions and actionable state from the availab
 
 - Played Rivendell's built-in 10-second test tone, cart `999999`, on Main Log Output 1 / Airlite channel 4 from 20:31:50 to 20:32:00. The Rivendell log showed normal completion without an ALSA playback error in that window.
 - With both faders down, channel ON buttons off, CUE on 4 only, and channel GAIN at 1 o’clock, the operator heard the tone without clicks and saw no LEDs light on the CUE meter. The library showed three test-tone carts. Working gain still needs a check with a representative programme cart after import.
+
+### 30 November 2026 — 20:37 GMT — First recovered programme cart
+
+- Restored only **The Jacksons — Blame It on the Boogie** from the mounted recovery USB stick. SHA-256 matched between the original WAV, named USB copy and Pi staging copy. The source contained stereo 48 kHz MPEG Layer II audio in a WAV container. Imported with Rivendell 4.4.1 `rdimport` into the bench TEMP group using original cart `010002` and cut `010002_001`, with title and artist set, normalization and autotrim off. The staging copy was removed after verification.
+- Tested the same opening in Manual with separate 30-second passes and a 700 ms fade. Card 1 / Airlite 4 started at 20:36:11 and unloaded at 20:36:42. Card 2 / Airlite 5 started at 20:37:03 and unloaded at 20:37:34. Rivendell logged no ALSA playback errors in either window. The bench log was re-cued in Manual afterward.
+- The operator heard both channels in CUE and reported the lowest LED just flashing on each with gains at 1 o’clock. Audible click results for these programme passes are pending.

@@ -577,8 +577,8 @@ function cloudImportPortal(){
  <p id="identity" role="status">Verifying administrator access…</p>
  <section><h2>0. Check cloud storage safely</h2><p class="note">Creates a disposable issue, verifies one tiny PNG in R2 byte-for-byte and checks D1 versioned recovery. It never touches your real programme.</p><button id="storageTest" disabled>RUN DISPOSABLE STORAGE TEST</button><pre id="testResult">Not tested in this browser session.</pre></section>
  <section>
- <h2>1. Choose the full local backup</h2>
- <p>In Programme Designer, use BACKUP JSON first. Choose that downloaded complete issue backup here. The smaller readiness report cannot be migrated.</p>
+ <h2>1. Choose the compact migration package or full local backup</h2>
+ <p>In Programme Designer, use BACKUP JSON first. Choose that downloaded complete issue backup here. The compact migration package is supported; the smaller readiness report cannot be migrated.</p>
  <input id="source" type="file" accept=".json,application/json">
  <p><button id="inspect" disabled>ANALYSE BACKUP — NO UPLOAD</button></p>
  <pre id="report">No backup selected.</pre>
@@ -659,7 +659,35 @@ function cloudImportPortal(){
    try{
      const file=$("source").files[0];if(!file)throw Error("Select a full issue JSON backup");
      if(file.size>550000000)throw Error("Backup exceeds this browser migration tool's 550 MB inspection limit");
-     const content=JSON.parse(await file.text());
+     let content=JSON.parse(await file.text());
+     if(content.format==="tivvy-v3-compact-migration-v1"){
+       const pkg=content,assets=pkg.assets;
+       if(!assets||!Array.isArray(pkg.pages)||!Array.isArray(pkg.trash)||!Array.isArray(pkg.referencePages)||pkg.referencePages.length!==54)throw Error("Invalid compact migration package");
+       for(const [key,uri] of Object.entries(assets)){
+         if(typeof uri!=="string")throw Error("Invalid original asset");
+         const decoded=decode(uri);
+         if(!decoded||!allowed.has(decoded.mime)||decoded.data.length>limit||key!==decoded.mime+":"+await sha(decoded.data))throw Error("Compact original verification failed");
+       }
+       const used=new Set();
+       function expand(v){
+         if(v&&typeof v==="object"&&!Array.isArray(v)&&typeof v.v3CloudAsset==="string"){
+           const key=v.mime_type+":"+v.sha256,uri=assets[key];if(typeof uri!=="string")throw Error("Missing original asset "+key);used.add(key);return uri;
+         }
+         if(Array.isArray(v))return v.map(expand);
+         if(v&&typeof v==="object")return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,expand(x)]));
+         return v;
+       }
+       const layerData={},strip=p=>{const {layers,...meta}=p;layerData[p.id]=expand(layers);return meta};
+       const pages=pkg.pages.map(strip),trash=pkg.trash.map(strip);
+       if(pages.filter(p=>p.include).length!==55)throw Error("Expected 55 production pages");
+       const refs=pkg.referencePages.map((ref,i)=>{
+         if(ref.page!==i+1)throw Error("Invalid reference order");
+         const key="image/jpeg:"+ref.sha256,uri=assets[key];if(typeof uri!=="string")throw Error("Missing reference "+ref.page);
+         used.add(key);return {...ref,original:uri};
+       });
+       if(used.size!==Object.keys(assets).length)throw Error("Unreferenced compact original");
+       content={format:"tivvy-v3-draft-v2",pages,trash,active:pkg.active,activity:pkg.activity,layerData,referencePages:refs,issue:pkg.issue,compact:true};
+     }
      if(content.format!=="tivvy-v3-draft-v2"||!Array.isArray(content.pages)||!content.layerData)
        throw Error("This is not a full Tivvy V3 issue BACKUP JSON");
      if(content.pages.length<1||content.pages.length>300)throw Error("Invalid page count");
@@ -669,8 +697,7 @@ function cloudImportPortal(){
        seenIds.add(page.id);
        const layers=content.layerData[page.id]||[];
        if(!Array.isArray(layers))throw Error("Invalid layers on "+page.name);
-       targets.push({id:page.id,name:String(page.name||"Untitled"),include:page.include,source:page.source,
-         mode:page.mode,layers});
+       targets.push({...page,name:String(page.name||"Untitled"),layers});
        visit(layers,(value,path)=>occurrences.push({value,page:page.name,path}));
      }
      for(const page of content.trash||[]){
@@ -678,9 +705,10 @@ function cloudImportPortal(){
        seenIds.add(page.id);
        const layers=content.layerData[page.id]||[];
        if(!Array.isArray(layers))throw Error("Invalid recovered layers on "+page.name);
-       trashTargets.push({id:page.id,name:String(page.name||"Untitled"),include:false,deletedAt:page.deletedAt,source:page.source,mode:page.mode,layers});
+       trashTargets.push({...page,name:String(page.name||"Untitled"),layers});
        visit(layers,(value,path)=>occurrences.push({value,page:"RECOVERY: "+page.name,path}));
      }
+     if(content.referencePages)visit(content.referencePages,(value,path)=>occurrences.push({value,page:"PDF REFERENCE",path}));
      const types={},unique=new Map(),encountered=occurrences.length;
      for(let i=0;i<occurrences.length;i++){
        const item=occurrences[i],m=/^data:([^;,]+)(;base64)?,/i.exec(item.value);
@@ -711,7 +739,7 @@ function cloudImportPortal(){
            sourceActivity:content.activity||[],sourceActivePage:content.active||null,
            source:"tivvy-v3-browser-backup",migrationState:"ARCHIVAL_COPY_NOT_EDITOR_READY",
            migratedAt:new Date().toISOString(),sourcePageCount:targets.length,
-           assetCount:unique.size,referencePdfArtIncluded:false};
+           assetCount:unique.size,referencePdfArtIncluded:!!content.referencePages,referencePages:content.referencePages?replaceUrls(content.referencePages,placeholders):[]};
          const bytes=encoder.encode(JSON.stringify({expected_version:1,document:candidate,summary:"Verified lossless artwork migration to archival cloud copy"})).byteLength;
          if(bytes>2900000)problems.push("Cloud metadata would need "+bytes+" bytes (3MB limit); no upload permitted");
        }catch(e){problems.push("Cannot prepare reversible asset references: "+e.message)}
@@ -773,7 +801,7 @@ function cloudImportPortal(){
        sourceActivity:prepared.content.activity||[], sourceActivePage:prepared.content.active||null,
        source:"tivvy-v3-browser-backup",migrationState:"ARCHIVAL_COPY_NOT_EDITOR_READY",
        migratedAt:new Date().toISOString(),sourcePageCount:prepared.targets.length,
-       assetCount:hashed.size,referencePdfArtIncluded:false};
+       assetCount:hashed.size,referencePdfArtIncluded:!!prepared.content.referencePages,referencePages:prepared.content.referencePages?replaceUrls(prepared.content.referencePages,assetMap):[],sourceIssue:prepared.content.issue||null};
      const json=JSON.stringify({expected_version:1,document:doc,summary:"Verified lossless artwork migration to archival cloud copy"});
      if(encoder.encode(json).length>3000000)throw Error("Cloud layout exceeds 3MB limit, staging issue remains incomplete");
      const saved=await api(root,{method:"PUT",headers:{"content-type":"application/json"},body:json});
@@ -782,7 +810,7 @@ function cloudImportPortal(){
        throw Error("Final cloud snapshot read-back mismatch");
      $("progress").textContent="ARCHIVAL CLOUD COPY VERIFIED · "+doc.pages.length+" pages · "+hashed.size+" distinct originals · "+job;
      $("progress").className="good";
-     line("Cloud staging now version 2. Browser original untouched. Reference PDF source library still not migrated.");
+     line("Cloud staging now version 2. Browser original untouched. Original PDF references included: "+doc.referencePages.length);
    }catch(e){fail(e);line("Any cloud staging issue remains marked incomplete until a version-2 save succeeds.")}
    finally{busy=false;$("inspect").disabled=false;$("migrate").disabled=!prepared||prepared.problems.length>0}
  }
@@ -834,7 +862,7 @@ function cloudImportPortal(){
     }
     for(const value of Object.values(node))collect(value);
    }
-   collect(doc.pages);collect(doc.trash||[]);
+   collect(doc.pages);collect(doc.trash||[]);collect(doc.referencePages||[]);
    const urls=new Map();let processed=0;
    for(const [assetId,record] of records){
     const response=await fetch("/api/issues/"+encodeURIComponent(id)+"/assets/"+encodeURIComponent(assetId),{credentials:"same-origin",cache:"no-store"});
@@ -848,19 +876,23 @@ function cloudImportPortal(){
     processed++;status.textContent="Restored and verified "+processed+"/"+records.size+" distinct originals…";
     await new Promise(done=>setTimeout(done,0));
    }
-   const active=doc.pages.map(p=>({id:p.id,name:p.name,include:p.include,source:p.source,mode:p.mode}));
-   const trash=(doc.trash||[]).map(p=>({id:p.id,name:p.name,include:false,source:p.source,mode:p.mode,deletedAt:p.deletedAt}));
-   const layerData={};
-   for(const page of [...doc.pages,...(doc.trash||[])])layerData[page.id]=hydrate(page.layers,urls);
-   const portable={format:"tivvy-v3-draft-v2",created:new Date().toISOString(),issue:"Recovered cloud archival copy",
-     pages:active,trash,active:doc.sourceActivePage||active[0]?.id||null,layerData,activity:doc.sourceActivity||[],
-     storage:"Restored from verified R2 + D1 archival cloud copy; PDF reference images NOT included"};
-   const json=JSON.stringify(portable);
-   const blob=new Blob([json],{type:"application/json"});
+   const strip=p=>{const {layers,...meta}=p;return meta};
+   const active=doc.pages.map(strip);
+   const trash=(doc.trash||[]).map(strip);
+   const portable={format:"tivvy-v3-draft-v2",created:new Date().toISOString(),issue:doc.sourceIssue||"Recovered cloud archival copy",
+     pages:active,trash,active:doc.sourceActivePage||active[0]?.id||null,activity:doc.sourceActivity||[],
+     storage:"Restored from verified R2 + D1 archival cloud copy"};
+   const parts=[new Blob([JSON.stringify(portable).slice(0,-1)+',"layerData":{'])];
+   let count=0;
+   for(const page of [...doc.pages,...(doc.trash||[])])parts.push(new Blob([(count++?",":"")+JSON.stringify(page.id)+":"+JSON.stringify(hydrate(page.layers,urls))]));
+   parts.push(new Blob(["}"]));
+   if(doc.referencePdfArtIncluded)parts.push(new Blob([',"referencePages":'+JSON.stringify(hydrate(doc.referencePages,urls))]));
+   parts.push(new Blob(["}"]));
+   const blob=new Blob(parts,{type:"application/json"});
    const link=document.createElement("a");link.href=URL.createObjectURL(blob);
    link.download="tivvy-cloud-recovered-"+id+".json";link.click();
    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
-   status.textContent="PORTABLE BACKUP GENERATED · "+active.length+" pages · "+records.size+" original assets verified · "+(blob.size/1000000).toFixed(1)+" MB. Downloaded locally. Original browser drafts unchanged. PDF reference art not included.";
+   status.textContent="PORTABLE BACKUP GENERATED · "+active.length+" pages · "+records.size+" original assets verified · "+(blob.size/1000000).toFixed(1)+" MB. Downloaded locally. Original browser drafts unchanged. PDF reference art: "+(doc.referencePages||[]).length+" stored separately in recovered JSON.";
   }catch(e){status.textContent="RECOVERY NOT COMPLETE: "+e.message+". Original browser drafts unchanged."}
   finally{busy=false;btn.disabled=false}
  });

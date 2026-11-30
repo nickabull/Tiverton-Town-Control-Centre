@@ -4,7 +4,7 @@
   "status": "FullTime",
   "verified": true,
   "source": "Southern League public API through Tivvy Live collector",
-  "sourceCheckedAt": "2026-11-25T23:56:28.849Z",
+  "sourceCheckedAt": "2026-11-30T21:22:16.048Z",
   "sourceMatchUrl": "https://www.southern-football-league.co.uk/match/6a5a1aacce9ef452b61f42e5",
   "competition": "SLD1S",
   "home": "Swindon Supermarine",
@@ -166,7 +166,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Mason Winter",
@@ -179,7 +180,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Corey Koerner",
@@ -192,7 +194,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Louie Slough",
@@ -205,7 +208,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Matt Wood",
@@ -218,7 +222,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Asa Hall",
@@ -231,7 +236,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Dan Koita",
@@ -244,7 +250,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Louis Jagger Cane",
@@ -257,7 +264,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Jacob Wellington",
@@ -270,7 +278,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Aaron Wellington",
@@ -283,7 +292,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Ryan Keates",
@@ -296,7 +306,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     }
   ],
   "substitutes": [
@@ -311,7 +322,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Finn Roberts",
@@ -324,7 +336,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Aiden Horne",
@@ -339,10 +352,11 @@
       "used": true,
       "cards": [
         {
-          "type": "yellow",
+          "type": "first_yellow_card",
           "minute": "70"
         }
-      ]
+      ],
+      "officialGoalEvents": []
     },
     {
       "name": "Evander Grubb",
@@ -357,10 +371,11 @@
       "used": true,
       "cards": [
         {
-          "type": "yellow",
+          "type": "first_yellow_card",
           "minute": "74"
         }
-      ]
+      ],
+      "officialGoalEvents": []
     }
   ],
   "editorialReview": {

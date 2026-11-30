@@ -4,7 +4,7 @@
   "status": "FullTime",
   "verified": true,
   "source": "Southern League public API through Tivvy Live collector",
-  "sourceCheckedAt": "2026-11-25T23:56:27.633Z",
+  "sourceCheckedAt": "2026-11-30T21:22:13.815Z",
   "sourceMatchUrl": "https://www.southern-football-league.co.uk/match/6a5a1cc3ce9ef452b61f44e0",
   "competition": "SLD1S",
   "home": "Tiverton Town",
@@ -217,7 +217,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Mason Winter",
@@ -230,7 +231,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Corey Koerner",
@@ -245,10 +247,11 @@
       "used": true,
       "cards": [
         {
-          "type": "yellow",
+          "type": "first_yellow_card",
           "minute": "26"
         }
-      ]
+      ],
+      "officialGoalEvents": []
     },
     {
       "name": "Louie Slough",
@@ -261,7 +264,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Matt Wood",
@@ -274,7 +278,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Josh Bissett",
@@ -287,7 +292,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Asa Hall",
@@ -300,7 +306,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Dan Koita",
@@ -315,7 +322,13 @@
       ],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": [
+        {
+          "minute": "40",
+          "type": "normal"
+        }
+      ]
     },
     {
       "name": "Louis Jagger Cane",
@@ -331,7 +344,17 @@
       ],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": [
+        {
+          "minute": "16",
+          "type": "normal"
+        },
+        {
+          "minute": "35",
+          "type": "normal"
+        }
+      ]
     },
     {
       "name": "Toby Stephens",
@@ -344,7 +367,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Aaron Wellington",
@@ -357,7 +381,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     }
   ],
   "substitutes": [
@@ -372,7 +397,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Finn Roberts",
@@ -385,7 +411,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Evander Grubb",
@@ -398,7 +425,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Aiden Horne",
@@ -411,7 +439,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Ryan Keates",
@@ -424,7 +453,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     }
   ],
   "editorialReview": {

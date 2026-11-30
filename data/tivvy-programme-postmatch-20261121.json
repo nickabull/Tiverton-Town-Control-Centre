@@ -4,7 +4,7 @@
   "status": "FullTime",
   "verified": true,
   "source": "Southern League public API through Tivvy Live collector",
-  "sourceCheckedAt": "2026-11-25T23:56:28.398Z",
+  "sourceCheckedAt": "2026-11-30T21:22:14.988Z",
   "sourceMatchUrl": "https://www.southern-football-league.co.uk/match/6a5a1cc3ce9ef452b61f4508",
   "competition": "SLD1S",
   "home": "Melksham Town",
@@ -196,7 +196,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Mason Winter",
@@ -209,7 +210,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Corey Koerner",
@@ -222,7 +224,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Louie Slough",
@@ -235,7 +238,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Matt Wood",
@@ -248,7 +252,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Asa Hall",
@@ -265,12 +270,18 @@
       "used": true,
       "cards": [
         {
-          "type": "yellow",
+          "type": "first_yellow_card",
           "minute": "50"
         }
       ],
       "penaltyMinutes": [
         "64"
+      ],
+      "officialGoalEvents": [
+        {
+          "minute": "64",
+          "type": "penalty"
+        }
       ]
     },
     {
@@ -284,7 +295,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Louis Jagger Cane",
@@ -299,7 +311,13 @@
       ],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": [
+        {
+          "minute": "5",
+          "type": "normal"
+        }
+      ]
     },
     {
       "name": "Jacob Wellington",
@@ -314,10 +332,11 @@
       "used": true,
       "cards": [
         {
-          "type": "yellow",
+          "type": "first_yellow_card",
           "minute": "33"
         }
-      ]
+      ],
+      "officialGoalEvents": []
     },
     {
       "name": "Evander Grubb",
@@ -332,7 +351,13 @@
       ],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": [
+        {
+          "minute": "28",
+          "type": "normal"
+        }
+      ]
     },
     {
       "name": "Aaron Wellington",
@@ -345,7 +370,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     }
   ],
   "substitutes": [
@@ -360,7 +386,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Toby Stephens",
@@ -373,7 +400,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Ryan Keates",
@@ -386,7 +414,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     }
   ],
   "editorialReview": {

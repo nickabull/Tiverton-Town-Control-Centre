@@ -4,7 +4,7 @@
   "status": "FullTime",
   "verified": true,
   "source": "Southern League public API through Tivvy Live collector",
-  "sourceCheckedAt": "2026-11-25T23:56:26.008Z",
+  "sourceCheckedAt": "2026-11-30T21:22:11.833Z",
   "sourceMatchUrl": "https://www.southern-football-league.co.uk/match/6a5a1cc3ce9ef452b61f44b6",
   "competition": "SLD1S",
   "home": "Paulton Rovers",
@@ -135,7 +135,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Mason Winter",
@@ -148,7 +149,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Corey Koerner",
@@ -161,7 +163,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Louie Slough",
@@ -174,7 +177,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Matt Wood",
@@ -187,7 +191,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Josh Bissett",
@@ -200,7 +205,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Asa Hall",
@@ -218,6 +224,12 @@
       "cards": [],
       "penaltyMinutes": [
         "39"
+      ],
+      "officialGoalEvents": [
+        {
+          "minute": "39",
+          "type": "penalty"
+        }
       ]
     },
     {
@@ -231,7 +243,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Jacob Wellington",
@@ -244,7 +257,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Jack Kennell",
@@ -257,7 +271,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Aaron Wellington",
@@ -270,7 +285,8 @@
       "goalMinutes": [],
       "sub": false,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     }
   ],
   "substitutes": [
@@ -285,7 +301,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Finn Roberts",
@@ -298,7 +315,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": false,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Toby Stephens",
@@ -311,7 +329,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Evander Grubb",
@@ -324,7 +343,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": true,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     },
     {
       "name": "Ryan Keates",
@@ -337,7 +357,8 @@
       "goalMinutes": [],
       "sub": true,
       "used": false,
-      "cards": []
+      "cards": [],
+      "officialGoalEvents": []
     }
   ],
   "editorialReview": {

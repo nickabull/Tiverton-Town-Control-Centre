@@ -691,11 +691,15 @@ async function buildAutoShirtTrials(matchTablesOnly=false){
   const rec=xs=>xs.reduce((a,m)=>{const [g,h]=m.result.split('-').map(Number);a.p++;a.gf+=g;a.ga+=h;a[g>h?'w':g===h?'d':'l']++;return a},{p:0,w:0,d:0,l:0,gf:0,ga:0});
   const all=rec(fs);if(!row||['p','w','d','l','gf','ga'].some(k=>Number(row[k])!==all[k]))throw Error('Tivvy player feed and league table disagree');
   const when=new Date(report.latestResult+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).toUpperCase();
+  if(matchTablesOnly){targets.splice(0,targets.length,...Array.from({length:Math.ceil(fs.length/6)},(_,i)=>[10+i,'THE LEAGUE SO FAR']));}
+  const isMatchPage=n=>matchTablesOnly||n>=10&&n<=12;
   for(const [n,heading] of targets){
-   const old=pages.find(p=>p.source===n);
-   const existing=pages.find(p=>p.trialFor===n||p.name.startsWith('PAGE '+n+' · SHIRT'));
+   const continuation=matchTablesOnly&&n>12;
+   const old=pages.find(p=>p.source===(continuation?12:n));
+   const existing=pages.find(p=>continuation?p.matchContinuation===n-12:p.trialFor===n||p.name.startsWith('PAGE '+n+' · SHIRT'));
+   if(matchTablesOnly&&pages.some(p=>p.include&&(continuation?p.matchContinuation===n-12:p.trialFor===n))){skipped.push(n);continue}
    if(!old||(existing&&(existing.include||(!matchTablesOnly&&n!==20)))){skipped.push(n);continue}
-   const id=newId(),layers=[...art,...(n>=10&&n<=12?[]:bottom)].map(l=>({...structuredClone(l),id:newId(),locked:true,base:false}));
+   const id=newId(),layers=[...art,...(isMatchPage(n)?[]:bottom)].map(l=>({...structuredClone(l),id:newId(),locked:true,base:false}));
    layers.push({...structuredClone(title),id:newId(),text:heading,richHtml:null,name:'WHITE HEADING',z:160});
    layers.push({...structuredClone(sub),id:newId(),text:'SOUTHERN LEAGUE DIVISION ONE SOUTH · UP TO '+when,richHtml:null,name:'DATA DATE',z:160});
    if(n===20){
@@ -727,8 +731,8 @@ async function buildAutoShirtTrials(matchTablesOnly=false){
     layers.push(panel('FIXTURE COLUMNS',15,500,565,19,'#111111'));
     [['DATE',20,125],['OPPOSITION',150,230],['H/A',380,39],['COMPETITION',420,155]].forEach(([v,x,w])=>layers.push({...txt('COLUMN '+v,v,x,500,w,18,11,'#ffffff'),align:v==='H/A'?'center':'left'}));
     upcoming.slice(0,10).forEach((m,i)=>{const y=520+i*20,crest=crestNames[key(m.opposition)];layers.push(panel('FIXTURE ROW '+i,15,y,565,20,i%2?'#ffd200':'#fff6d8'),{...txt('FIXTURE DATE '+i,new Date(m.date+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}),20,y,125,19,11),align:'left'},{...txt('FIXTURE OPPONENT '+i,m.opposition,174,y,204,19,12),align:'left'},txt('FIXTURE VENUE '+i,m.homeAway,380,y,39,19,12),{...txt('FIXTURE COMP '+i,m.competition==='SLD1S'?'Southern League Division One South':m.competition,420,y,158,19,10),align:'left'});if(crest)layers.push({id:newId(),name:'FIXTURE CREST '+i,type:'image',src:crestRoot+crest+'.png',x:151,y:y+2,w:16,h:16,z:151,fit:'contain',scale:100,rotate:0,transparency:0,locked:false,hidden:false,base:false});});
-   }else if(n>=10&&n<=12){
-    const subset=fs.slice((n-10)*7,(n-9)*7);
+   }else if(isMatchPage(n)){
+    const subset=fs.slice((n-10)*6,(n-9)*6);
     const panel=(name,x,y,w,h,fill)=>({...textLayer(name,'',x,y,w,h,10),type:'shape',fill,z:110});
     const cell=(name,value,x,y,w,h,font,align='center',color='#111111')=>({...textLayer(name,value,x,y,w,h,font),align,color});
     const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -737,11 +741,11 @@ async function buildAutoShirtTrials(matchTablesOnly=false){
     const root='https://raw.githubusercontent.com/nickabull/Tiverton-Town-Get-Player-Info/main/assets/locked-crests/';
     const aliases={hungerford:'hungerfordtown',dorchester:'dorchestertown',swindonsm:'swindonsupermarine',portlandutd:'portlandunited',bidefordafc:'bideford',slimbridgeafc:'slimbridge',hartpuryfc:'hartpury',weymouthfc:'weymouth',sportingclubinkberrow:'scinkberrow'};
     const cols=[['DATE',15,48],['OPPONENT',63,126],['SCORE',189,57],['MATCH DETAILS',246,334]];
-    for(const [label,x,w] of cols){layers.push(panel(label+' HEADER',x,161,w-1,29,'#111111'),cell(label,label,x,163,w-1,25,15,'center','#ffffff'))}
-    const h=88;
+    for(const [label,x,w] of cols){layers.push(panel(label+' HEADER',x,184,w-1,28,'#111111'),cell(label,label,x,186,w-1,24,15,'center','#ffffff'))}
+    const h=99;
     subset.forEach((m,k)=>{
      const [gf,ga]=m.result.split('-').map(Number),outcome=gf>ga?'W':gf===ga?'D':'L',away=m.venue==='A';
-     const y=191+k*h,fill=k%2?'#fff6d8':'#ffd200';
+     const y=213+k*h,fill=k%2?'#fff6d8':'#ffd200';
      for(const [label,x,w] of cols)layers.push(panel('ROW '+k+' '+label,x,y,w-1,h-1,fill));
      layers.push(cell('DATE '+k,m.date.slice(8)+'/'+m.date.slice(5,7),15,y+31,48,32,17));
      const key=String(m.opponent).toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -782,11 +786,12 @@ async function buildAutoShirtTrials(matchTablesOnly=false){
     layers.push(textLayer('EDITORIAL REVIEW','RESULTS VERIFIED · MATCH REPORTS AND PHOTO CREDITS PENDING',20,700,555,30,12));
    }
    await putTrialDraft(db,PREFIX+id,JSON.stringify(layers));
-   const trial={id,name:'PAGE '+n+' · SHIRT DESIGN TRIAL'+(matchTablesOnly?' · TABLE TRIAL':existing?' · V3':''),source:null,mode:'editable',include:false,trialFor:n};
-   pages.splice(pages.indexOf(old)+1,0,trial);made.push(n);record('shirt-trial-created','Excluded trial; content bindings pending',id);persist();
+   const trial={id,name:continuation?'LEAGUE SO FAR · CONTINUATION '+(n-12)+' · TABLE TRIAL V2':'PAGE '+n+' · SHIRT DESIGN TRIAL'+(matchTablesOnly?' · TABLE TRIAL V2':existing?' · V3':''),source:null,mode:'editable',include:false,...(continuation?{matchContinuation:n-12}:{trialFor:n})};
+   const insertAfter=continuation?Math.max(pages.indexOf(old),...pages.map((p,i)=>p.trialFor===12||p.matchContinuation?i:-1)):pages.indexOf(old);
+   pages.splice(insertAfter+1,0,trial);made.push(n);record('shirt-trial-created','Excluded trial; content bindings pending',id);persist();
   }
   render();alert('Created excluded trials: '+made.join(', ')+'. Existing trials skipped: '+skipped.join(', ')+'. Page 20 statistics, player leaders and fixture list populated; photo and venue review pending. No original pages replaced.');
-  const next=matchTablesOnly?pages.find(p=>p.trialFor===10&&p.name.endsWith('TABLE TRIAL')):pages.filter(p=>p.trialFor===20).find(p=>/V3$/.test(p.name))||pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
+  const next=matchTablesOnly?pages.find(p=>p.trialFor===10&&p.name.endsWith('TABLE TRIAL V2')):pages.filter(p=>p.trialFor===20).find(p=>/V3$/.test(p.name))||pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
  }catch(e){alert('Trial creation stopped: '+e.message)}finally{if(db)db.close();btn.disabled=false}
 }
 $("trialP06Btn").onclick=makePage6ShirtTrial;

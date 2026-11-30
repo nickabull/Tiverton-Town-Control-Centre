@@ -676,7 +676,7 @@ async function buildAutoShirtTrials(){
   const title=master.find(l=>l.type==='text'&&/white title/i.test(l.name||''));
   const sub=master.find(l=>l.type==='text'&&/table date/i.test(l.name||''));
   if(!art.some(l=>/shirt background/i.test(l.name||''))||!bottom.length||!title||!sub)throw Error('Approved artwork or named title/subtitle layers missing; no changes made');
-  const targets=[[20,'TIVVY AT A GLANCE'],[4,'TODAY IN 60 SECONDS'],[10,'THE LEAGUE SO FAR'],[11,'THE LEAGUE SO FAR'],[12,'THE LEAGUE SO FAR'],[16,'AROUND THE LEAGUE'],[38,'ON THIS DAY'],[53,'NEXT AWAY TRIP'],[54,'MATCHDAY SQUADS']];
+  const targets=[[20,'TIVVY AT A GLANCE'],[4,'TODAY IN 60 SECONDS'],[10,'THE LEAGUE SO FAR'],[11,'THE LEAGUE SO FAR'],[12,'THE LEAGUE SO FAR'],[16,'AROUND THE LEAGUE']];
   const made=[],skipped=[];
   const textLayer=(name,text,x,y,w,h,font)=>({id:newId(),name,type:'text',text,x,y,w,h,font,weight:'700',color:'#111111',align:'left',z:150,locked:false,hidden:false,transparency:0,scale:100,rotate:0,base:false});
   const get=async url=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('Feed HTTP '+r.status);return r.text()};
@@ -706,8 +706,32 @@ async function buildAutoShirtTrials(){
     [['FORM',form],['HOME RECORD','W '+home.w+'  D '+home.d+'  L '+home.l+'\nF '+home.gf+'  A '+home.ga],['AWAY RECORD','W '+away.w+'  D '+away.d+'  L '+away.l+'\nF '+away.gf+'  A '+away.ga]].forEach(([label,value],i)=>{const x=15+i*190;layers.push({...textLayer(label,label,x,255,185,25,14),align:'center'},{...textLayer(label+' VALUE',value,x,285,185,65,19),align:'center'})});
     layers.push(textLayer('PLAYER LEADERS — REVIEW','PLAYER LEADERS · DATA AND PHOTOS TO BE VERIFIED',20,365,555,40,16));
     layers.push(textLayer('NEXT FIXTURES — REVIEW','NEXT FIXTURES · VERIFIED FIXTURE BINDING PENDING',20,455,555,40,16));
-   }else{
-    layers.push(textLayer('CONTENT STATUS — NOT FOR EXPORT','CONTENT BINDING PENDING · TRIAL ONLY',20,190,555,70,20));
+   }else if(n>=10&&n<=12){
+    const subset=fs.slice((n-10)*7,(n-9)*7);
+    subset.forEach((m,i)=>{
+     const [gf,ga]=m.result.split('-').map(Number),outcome=gf>ga?'W':gf===ga?'D':'L',score=m.venue==='A'?ga+'–'+gf:gf+'–'+ga;
+     const y=174+i*79;
+     layers.push(textLayer('MATCH '+(i+1),m.date.split('-').reverse().slice(0,2).join('/')+'  ·  '+m.opponent.toUpperCase()+' ('+m.venue+')  ·  '+score+' '+outcome,18,y,559,22,15));
+     const label=p=>p.name+(p.captain?' CAPT':'')+(p.goalMinutes?.length?' GOAL '+p.goalMinutes.join(','):'')+(p.onMinute?' ▲'+p.onMinute:'')+(p.offMinute?' ▼'+p.offMinute:'')+(p.cards||[]).map(c=>' '+String(c.type).toUpperCase()+' '+c.minute).join('');
+     const starters=(m.starterDetails||[]).map(label).join(' · ');
+     const subs=(m.subDetails||[]).filter(p=>p.used!==false&&(p.used||p.onMinute)).map(label).join(' · ');
+     const unused=(m.subDetails||[]).filter(p=>p.used===false).map(p=>p.name).join(' · ');
+     layers.push({...textLayer('MATCH DETAILS '+(i+1),starters+'\nSUBS: '+subs+(unused?'\nUNUSED: '+unused:''),18,y+23,559,55,10),weight:'400'});
+    });
+   }else if(n===4){
+    const opp=d.leagueTable.find(x=>/swindon/i.test(x.team));
+    if(!opp)throw Error('Swindon standings missing');
+    const formFor=name=>(d.results||[]).filter(m=>m.home===name||m.away===name).sort((a,b)=>a.date.localeCompare(b.date)).slice(-5).map(m=>{const [h,a]=m.score.split('-').map(Number),g=m.home===name?h:a,o=m.home===name?a:h;return g>o?'W':g===o?'D':'L'}).join('  ');
+    layers.push(textLayer('THE STORY','TIVERTON TOWN v SWINDON SUPERMARINE',20,180,555,35,24));
+    layers.push(textLayer('MATCH DETAILS','SATURDAY 5 DECEMBER 2026 · 3PM · LADYSMEAD',20,220,555,28,16));
+    layers.push(textLayer('STORY BODY','Tivvy welcome second-placed Swindon Supermarine after the Hartpury postponement. The sides last met on 23 November, when Supermarine won 1–0.',20,260,555,100,19));
+    layers.push(textLayer('OUR FORM','OUR FORM\n'+formFor(row.team)+'\n'+row.pos+' · '+row.pts+' POINTS · '+row.p+' PLAYED',20,380,270,110,20));
+    layers.push(textLayer('VISITORS FORM','THE VISITORS\n'+formFor(opp.team)+'\n'+opp.pos+' · '+opp.pts+' POINTS · '+opp.p+' PLAYED',305,380,270,110,20));
+    layers.push(textLayer('LAST MEETING','LAST MEETING · 23 NOVEMBER 2026\nSWINDON SUPERMARINE 1–0 TIVERTON TOWN',20,530,555,90,20));
+   }else if(n===16){
+    const latest=(d.results||[]).filter(m=>m.date===report.latestResult);
+    latest.forEach((m,i)=>{const x=20+(i%2)*285,y=180+Math.floor(i/2)*170;layers.push(textLayer('RESULT '+(i+1),m.home.toUpperCase()+' '+m.score+' '+m.away.toUpperCase(),x,y,270,70,18));});
+    layers.push(textLayer('EDITORIAL REVIEW','RESULTS VERIFIED · MATCH REPORTS AND PHOTO CREDITS PENDING',20,700,555,30,12));
    }
    await putTrialDraft(db,PREFIX+id,JSON.stringify(layers));
    const trial={id,name:'PAGE '+n+' · SHIRT DESIGN TRIAL',source:null,mode:'editable',include:false,trialFor:n};

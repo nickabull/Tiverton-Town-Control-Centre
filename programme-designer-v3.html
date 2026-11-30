@@ -83,7 +83,7 @@ body.nav-collapsed #pageNavigation{display:none}
  <div class="brand"><button class="btn" id="togglePages" title="Collapse or expand programme pages" aria-expanded="true" aria-controls="pageNavigation">☰ PAGES</button> <span>TIVVY <strong>DESIGNER</strong> <small>V3.9.0 · ORIGINAL ARTWORK LIBRARY + AUDIT</small></span></div>
  <div class="headmeta"><span id="counts" class="chip">Loading pages...</span><span id="saveBadge" class="chip draft">LOCAL DRAFT · NO CLOUD SAVE</span>
  <button class="btn" id="backupBtn">BACKUP JSON</button>
- <details class="workspace-menu"><summary class="btn" aria-label="More programme tools">MORE TOOLS ▾</summary><div class="workspace-menu-panel"><button class="btn" id="importBtn">IMPORT 54 PAGES</button><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/reference-migration" target="_blank" rel="noopener noreferrer">REFERENCE ART → CLOUD ↗</a><button class="btn" id="storageBtn">CLOUD STORAGE</button><a class="btn gold" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/full-designer" target="_blank" rel="noopener noreferrer">FULL CLOUD EDITOR TRIAL ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/artwork-library" target="_blank" rel="noopener noreferrer">ARTWORK LIBRARY ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/activity-log" target="_blank" rel="noopener noreferrer">FULL AUDIT ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/source-hub" target="_blank" rel="noopener noreferrer">DATA SOURCES ↗</a><button class="btn" id="detailsBtn">LOCAL DETAILS LOG</button><button class="btn gold" id="swindonSweepBtn" title="Read-only scan of browser programme drafts using sourced Swindon facts. Downloads JSON report; makes no edits.">5 DEC · DRY-RUN SWEEP</button><button class="btn gold" id="swindonTrialBtn" title="Make an excluded separate Page 39 copy and insert Swindon text, preserving artwork and original page">CREATE SWINDON PAGE 39 TRIAL</button><button class="btn gold" id="previewBtn">EXPORT PAGE PREVIEW</button><button class="btn gold" id="trialP14Btn" title="Safely create a non-exporting trial using page 7 artwork and page 14 editable matrix">TRY PAGE 7 LOOK ON PAGE 14</button><button class="btn gold" id="trialP19Btn" title="Create a backed-up, non-exporting league-table trial with the Saturday 14 November standings">TRY PAGE 7 LOOK ON PAGE 19</button><button class="btn gold" id="fixP19Btn" title="Fix the key on the existing league-table trial without touching the original page">FIX PAGE 19 TRIAL KEY</button><button class="btn gold" id="trialP06Btn" title="Copy all page 7 master artwork including black footer to a safe editable Latest News trial">APPLY PAGE 7 LOOK TO PAGE 6</button></div></details>
+ <details class="workspace-menu"><summary class="btn" aria-label="More programme tools">MORE TOOLS ▾</summary><div class="workspace-menu-panel"><button class="btn" id="importBtn">IMPORT 54 PAGES</button><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/reference-migration" target="_blank" rel="noopener noreferrer">REFERENCE ART → CLOUD ↗</a><button class="btn" id="storageBtn">CLOUD STORAGE</button><a class="btn gold" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/full-designer" target="_blank" rel="noopener noreferrer">FULL CLOUD EDITOR TRIAL ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/artwork-library" target="_blank" rel="noopener noreferrer">ARTWORK LIBRARY ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/activity-log" target="_blank" rel="noopener noreferrer">FULL AUDIT ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/source-hub" target="_blank" rel="noopener noreferrer">DATA SOURCES ↗</a><button class="btn" id="detailsBtn">LOCAL DETAILS LOG</button><button class="btn gold" id="swindonSweepBtn" title="Read-only scan of browser programme drafts using sourced Swindon facts. Downloads JSON report; makes no edits.">5 DEC · DRY-RUN SWEEP</button><button class="btn gold" id="swindonTrialBtn" title="Make an excluded separate Page 39 copy and insert Swindon text, preserving artwork and original page">CREATE SWINDON PAGE 39 TRIAL</button><button class="btn gold" id="previewBtn">EXPORT PAGE PREVIEW</button><button class="btn gold" id="trialP14Btn" title="Safely create a non-exporting trial using page 7 artwork and page 14 editable matrix">TRY PAGE 7 LOOK ON PAGE 14</button><button class="btn gold" id="trialP19Btn" title="Create a backed-up, non-exporting league-table trial with the Saturday 14 November standings">TRY PAGE 7 LOOK ON PAGE 19</button><button class="btn gold" id="fixP19Btn" title="Fix the key on the existing league-table trial without touching the original page">FIX PAGE 19 TRIAL KEY</button><button class="btn gold" id="trialP06Btn" title="Copy all page 7 master artwork including black footer to a safe editable Latest News trial">APPLY PAGE 7 LOOK TO PAGE 6</button><button class="btn gold" id="autoShirtTrialsBtn">CREATE REMAINING AUTO PAGE SHIRT TRIALS</button></div></details>
  <input id="importFile" type="file" accept=".zip,application/zip" hidden></div>
 </header>
 <div class="main">
@@ -662,7 +662,63 @@ $("includePage").onclick=()=>toggleInclude(active);$("moveUp").onclick=()=>move(
 $("deletePage").onclick=deletePage;$("restorePage").onclick=restorePage;$("backupBtn").onclick=backup;$("swindonSweepBtn").onclick=swindonDryRunSweep;$("swindonTrialBtn").onclick=createSwindonPage39Trial;
 $("trialP14Btn").onclick=createPage14ShirtTrial;
 $("trialP19Btn").onclick=createPage19StandingsTrial;
+
+async function buildAutoShirtTrials(){
+ const btn=$('autoShirtTrialsBtn');btn.disabled=true;let db=null;
+ try{
+  if(loadedEditorPage&&!await flushEditor())throw Error('Current page save not confirmed');
+  db=await openBackupDb();
+  const read=async p=>{if(!p)return [];const raw=(await getBackup(db,PREFIX+p.id))||localStorage.getItem(PREFIX+p.id);return raw?JSON.parse(raw):[]};
+  const master=await read(pages.find(p=>p.id==='v3-mwjwj1jl-bkkdk6'));
+  const footer=await read(pages.find(p=>p.id==='v3-mwjxb4lj-l9huq5'));
+  const art=master.filter(l=>l.type==='image'&&!l.hidden);
+  const bottom=footer.filter(l=>l.type==='image'&&!l.hidden&&/bottom|footer/i.test(l.name||''));
+  const title=master.find(l=>l.type==='text'&&/white title/i.test(l.name||''));
+  const sub=master.find(l=>l.type==='text'&&/table date/i.test(l.name||''));
+  if(!art.some(l=>/shirt background/i.test(l.name||''))||!bottom.length||!title||!sub)throw Error('Approved artwork or named title/subtitle layers missing; no changes made');
+  const targets=[[20,'TIVVY AT A GLANCE'],[4,'TODAY IN 60 SECONDS'],[10,'THE LEAGUE SO FAR'],[11,'THE LEAGUE SO FAR'],[12,'THE LEAGUE SO FAR'],[16,'AROUND THE LEAGUE'],[38,'ON THIS DAY'],[49,'OPPOSITION PREVIEW'],[53,'NEXT AWAY TRIP'],[54,'MATCHDAY SQUADS']];
+  const made=[],skipped=[];
+  const textLayer=(name,text,x,y,w,h,font)=>({id:newId(),name,type:'text',text,x,y,w,h,font,weight:'700',color:'#111111',align:'left',z:150,locked:false,hidden:false,transparency:0,scale:100,rotate:0,base:false});
+  const get=async url=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('Feed HTTP '+r.status);return r.text()};
+  const base='https://nickabull.github.io/Tiverton-Town-Get-Results/';
+  const [raw,reportRaw]=await Promise.all([get(base+'data.json'),get(base+'verification.json')]);
+  const d=JSON.parse(raw),report=JSON.parse(reportRaw);
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))),b=>b.toString(16).padStart(2,'0')).join('');
+  if(report.status!=='PASS'||report.revision!==hash||report.errors?.length)throw Error('Results revision not verified');
+  const row=d.leagueTable.find(x=>x.team==='Tiverton Town');
+  const player=JSON.parse(await get('https://nickabull.github.io/Tiverton-Town-Get-Player-Info/data.json'));
+  const fs=player.fixtures.filter(x=>/^\d+-\d+$/.test(x.result)).sort((a,b)=>a.date.localeCompare(b.date));
+  const rec=xs=>xs.reduce((a,m)=>{const [g,h]=m.result.split('-').map(Number);a.p++;a.gf+=g;a.ga+=h;a[g>h?'w':g===h?'d':'l']++;return a},{p:0,w:0,d:0,l:0,gf:0,ga:0});
+  const all=rec(fs);if(!row||['p','w','d','l','gf','ga'].some(k=>Number(row[k])!==all[k]))throw Error('Tivvy player feed and league table disagree');
+  const when=new Date(report.latestResult+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).toUpperCase();
+  for(const [n,heading] of targets){
+   const old=pages.find(p=>p.source===n);
+   if(!old||pages.some(p=>p.trialFor===n||p.name.startsWith('PAGE '+n+' · SHIRT'))){skipped.push(n);continue}
+   const id=newId(),layers=[...art,...bottom].map(l=>({...structuredClone(l),id:newId(),locked:true,base:false}));
+   layers.push({...structuredClone(title),id:newId(),text:heading,richHtml:null,name:'WHITE HEADING',z:160});
+   layers.push({...structuredClone(sub),id:newId(),text:'SOUTHERN LEAGUE DIVISION ONE SOUTH · UP TO '+when,richHtml:null,name:'DATA DATE',z:160});
+   if(n===20){
+    const ordinal=row.pos+(row.pos%100>=11&&row.pos%100<=13?'th':({1:'st',2:'nd',3:'rd'}[row.pos%10]||'th'));
+    const vals=[['POSITION',ordinal],['POINTS',row.pts],['PLAYED',row.p],['WON',row.w],['DRAWN',row.d],['LOST',row.l],['GOALS FOR',row.gf],['GOALS AGAINST',row.ga],['GD',row.gd>0?'+'+row.gd:row.gd]];
+    vals.forEach(([label,value],i)=>{const x=15+i*63;layers.push({...textLayer(label,label,x,180,62,22,10),align:'center'},{...textLayer(label+' VALUE',String(value),x,203,62,40,24),align:'center'})});
+    const home=rec(fs.filter(x=>x.venue==='H')),away=rec(fs.filter(x=>x.venue==='A'));
+    const form=fs.slice(-5).map(m=>{const [g,h]=m.result.split('-').map(Number);return g>h?'W':g===h?'D':'L'}).join('  ');
+    [['FORM',form],['HOME RECORD','W '+home.w+'  D '+home.d+'  L '+home.l+'\nF '+home.gf+'  A '+home.ga],['AWAY RECORD','W '+away.w+'  D '+away.d+'  L '+away.l+'\nF '+away.gf+'  A '+away.ga]].forEach(([label,value],i)=>{const x=15+i*190;layers.push({...textLayer(label,label,x,255,185,25,14),align:'center'},{...textLayer(label+' VALUE',value,x,285,185,65,19),align:'center'})});
+    layers.push(textLayer('PLAYER LEADERS — REVIEW','PLAYER LEADERS · DATA AND PHOTOS TO BE VERIFIED',20,365,555,40,16));
+    layers.push(textLayer('NEXT FIXTURES — REVIEW','NEXT FIXTURES · VERIFIED FIXTURE BINDING PENDING',20,455,555,40,16));
+   }else{
+    layers.push(textLayer('CONTENT STATUS — NOT FOR EXPORT','CONTENT BINDING PENDING · TRIAL ONLY',20,190,555,70,20));
+   }
+   await putTrialDraft(db,PREFIX+id,JSON.stringify(layers));
+   const trial={id,name:'PAGE '+n+' · SHIRT DESIGN TRIAL',source:null,mode:'editable',include:false,trialFor:n};
+   pages.splice(pages.indexOf(old)+1,0,trial);made.push(n);record('shirt-trial-created','Excluded trial; content bindings pending',id);persist();
+  }
+  render();alert('Created excluded trials: '+made.join(', ')+'. Existing trials skipped: '+skipped.join(', ')+'. Page 20 core stats populated; remaining content bindings pending. No original pages replaced.');
+  const next=pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
+ }catch(e){alert('Trial creation stopped: '+e.message)}finally{if(db)db.close();btn.disabled=false}
+}
 $("trialP06Btn").onclick=makePage6ShirtTrial;
+$("autoShirtTrialsBtn").onclick=buildAutoShirtTrials;
 $("fixP19Btn").onclick=fixPage19TrialLegend;
 $("previewBtn").onclick=preview;$("closePreview").onclick=()=>$("exportDialog").close();
 $("detailsBtn").onclick=openLog;$("closeDetails").onclick=()=>$("detailsDialog").close();

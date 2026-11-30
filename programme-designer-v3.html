@@ -83,7 +83,7 @@ body.nav-collapsed #pageNavigation{display:none}
  <div class="brand"><button class="btn" id="togglePages" title="Collapse or expand programme pages" aria-expanded="true" aria-controls="pageNavigation">☰ PAGES</button> <span>TIVVY <strong>DESIGNER</strong> <small>V3.9.0 · ORIGINAL ARTWORK LIBRARY + AUDIT</small></span></div>
  <div class="headmeta"><span id="counts" class="chip">Loading pages...</span><span id="saveBadge" class="chip draft">LOCAL DRAFT · NO CLOUD SAVE</span>
  <button class="btn" id="backupBtn">BACKUP JSON</button>
- <details class="workspace-menu"><summary class="btn" aria-label="More programme tools">MORE TOOLS ▾</summary><div class="workspace-menu-panel"><button class="btn" id="importBtn">IMPORT 54 PAGES</button><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/reference-migration" target="_blank" rel="noopener noreferrer">REFERENCE ART → CLOUD ↗</a><button class="btn" id="storageBtn">CLOUD STORAGE</button><a class="btn gold" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/full-designer" target="_blank" rel="noopener noreferrer">FULL CLOUD EDITOR TRIAL ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/artwork-library" target="_blank" rel="noopener noreferrer">ARTWORK LIBRARY ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/activity-log" target="_blank" rel="noopener noreferrer">FULL AUDIT ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/source-hub" target="_blank" rel="noopener noreferrer">DATA SOURCES ↗</a><button class="btn" id="detailsBtn">LOCAL DETAILS LOG</button><button class="btn gold" id="swindonSweepBtn" title="Read-only scan of browser programme drafts using sourced Swindon facts. Downloads JSON report; makes no edits.">5 DEC · DRY-RUN SWEEP</button><button class="btn gold" id="swindonTrialBtn" title="Make an excluded separate Page 39 copy and insert Swindon text, preserving artwork and original page">CREATE SWINDON PAGE 39 TRIAL</button><button class="btn gold" id="previewBtn">EXPORT PAGE PREVIEW</button><button class="btn gold" id="trialP14Btn" title="Safely create a non-exporting trial using page 7 artwork and page 14 editable matrix">TRY PAGE 7 LOOK ON PAGE 14</button><button class="btn gold" id="trialP19Btn" title="Create a backed-up, non-exporting league-table trial with the Saturday 14 November standings">TRY PAGE 7 LOOK ON PAGE 19</button><button class="btn gold" id="fixP19Btn" title="Fix the key on the existing league-table trial without touching the original page">FIX PAGE 19 TRIAL KEY</button><button class="btn gold" id="trialP06Btn" title="Copy all page 7 master artwork including black footer to a safe editable Latest News trial">APPLY PAGE 7 LOOK TO PAGE 6</button><button class="btn gold" id="autoShirtTrialsBtn">CREATE REMAINING AUTO PAGE SHIRT TRIALS</button><button class="btn gold" id="matchTablesBtn">CREATE LEAGUE MATCH TABLE TRIALS 10–12</button><button class="btn gold" id="fixMatchLegendsBtn">SPACE MATCH TABLE KEYS</button><button class="btn gold" id="todayPanelBtn">CREATE TODAY IN 60 SECS TRIAL</button><button class="btn gold" id="aroundEditorialBtn">CREATE AROUND THE LEAGUE TRIAL</button></div></details>
+ <details class="workspace-menu"><summary class="btn" aria-label="More programme tools">MORE TOOLS ▾</summary><div class="workspace-menu-panel"><button class="btn" id="importBtn">IMPORT 54 PAGES</button><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/reference-migration" target="_blank" rel="noopener noreferrer">REFERENCE ART → CLOUD ↗</a><button class="btn" id="storageBtn">CLOUD STORAGE</button><a class="btn gold" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/full-designer" target="_blank" rel="noopener noreferrer">FULL CLOUD EDITOR TRIAL ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/artwork-library" target="_blank" rel="noopener noreferrer">ARTWORK LIBRARY ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/activity-log" target="_blank" rel="noopener noreferrer">FULL AUDIT ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/source-hub" target="_blank" rel="noopener noreferrer">DATA SOURCES ↗</a><button class="btn" id="detailsBtn">LOCAL DETAILS LOG</button><button class="btn gold" id="swindonSweepBtn" title="Read-only scan of browser programme drafts using sourced Swindon facts. Downloads JSON report; makes no edits.">5 DEC · DRY-RUN SWEEP</button><button class="btn gold" id="swindonTrialBtn" title="Make an excluded separate Page 39 copy and insert Swindon text, preserving artwork and original page">CREATE SWINDON PAGE 39 TRIAL</button><button class="btn gold" id="previewBtn">EXPORT PAGE PREVIEW</button><button class="btn gold" id="trialP14Btn" title="Safely create a non-exporting trial using page 7 artwork and page 14 editable matrix">TRY PAGE 7 LOOK ON PAGE 14</button><button class="btn gold" id="trialP19Btn" title="Create a backed-up, non-exporting league-table trial with the Saturday 14 November standings">TRY PAGE 7 LOOK ON PAGE 19</button><button class="btn gold" id="fixP19Btn" title="Fix the key on the existing league-table trial without touching the original page">FIX PAGE 19 TRIAL KEY</button><button class="btn gold" id="trialP06Btn" title="Copy all page 7 master artwork including black footer to a safe editable Latest News trial">APPLY PAGE 7 LOOK TO PAGE 6</button><button class="btn gold" id="autoShirtTrialsBtn">CREATE REMAINING AUTO PAGE SHIRT TRIALS</button><button class="btn gold" id="matchTablesBtn">CREATE LEAGUE MATCH TABLE TRIALS 10–12</button><button class="btn gold" id="fixMatchLegendsBtn">SPACE MATCH TABLE KEYS</button><button class="btn gold" id="todayPanelBtn">CREATE TODAY IN 60 SECS TRIAL</button><button class="btn gold" id="aroundEditorialBtn">CREATE AROUND THE LEAGUE TRIAL</button><button class="btn gold" id="aroundPhotosBtn">INSERT TWO LEAGUE PHOTOS</button><input type="file" id="aroundPhotosInput" accept="image/jpeg" multiple hidden></div></details>
  <input id="importFile" type="file" accept=".zip,application/zip" hidden></div>
 </header>
 <div class="main">
@@ -850,6 +850,41 @@ $("autoShirtTrialsBtn").onclick=()=>buildAutoShirtTrials(false);
 $("matchTablesBtn").onclick=()=>buildAutoShirtTrials(true);
 $("todayPanelBtn").onclick=()=>buildAutoShirtTrials(false,true);
 $("aroundEditorialBtn").onclick=()=>buildAutoShirtTrials(false,false,true);
+$("aroundPhotosBtn").onclick=()=>$("aroundPhotosInput").click();
+$("aroundPhotosInput").onchange=async()=>{
+ const input=$("aroundPhotosInput"),files=Array.from(input.files||[]);input.value="";
+ let db=null;
+ try{
+ const ids=['55677741072_61620655a6_o.jpg','55678862228_7af863a02f_o.jpg'];
+ const selected=ids.map(n=>files.find(f=>f.name===n));
+ if(files.length!==2||selected.some(f=>!f))throw Error('Select both original supplied JPEGs together: '+ids.join(', '));
+ if(loadedEditorPage&&!await flushEditor())throw Error('Current page save not confirmed');
+ const target=pages.find(p=>p.id===active&&p.trialFor===16&&p.name.endsWith('EDITORIAL TRIAL V2'))||pages.filter(p=>p.trialFor===16&&p.name.endsWith('EDITORIAL TRIAL V2')).at(-1);
+ if(!target)throw Error('Open the approved Around the League editorial trial first');
+ db=await openBackupDb();
+ const raw=(await getBackup(db,PREFIX+target.id))||localStorage.getItem(PREFIX+target.id);
+ if(!raw)throw Error('Editorial trial draft missing');
+ const layers=JSON.parse(raw);
+ const credits=['Weymouth v Hungerford, 28 November. Photo: Ian Middlebrook.','Swindon Supermarine v Bideford (archive). Photo: Alex White Photography.'];
+ const images=await Promise.all(selected.map(f=>new Promise((resolve,reject)=>{const rd=new FileReader();rd.onload=()=>resolve(rd.result);rd.onerror=()=>reject(rd.error);rd.readAsDataURL(f)})));
+ if(images.some(x=>!/^data:image\/jpeg;base64,/.test(x)))throw Error('Expected original JPEG data');
+ for(let i=0;i<2;i++){
+ const credit=layers.find(l=>l.name==='PHOTO '+(i+1)+' CREDIT');
+ if(!credit)throw Error('Expected editable caption layer missing');
+ credit.text=credits[i];credit.richHtml=null;credit.x=20+i*285;credit.y=720;credit.w=270;credit.h=22;credit.font=10;credit.align='left';
+ const layer={id:newId(),name:'LEAGUE PHOTO '+(i+1),type:'image',src:images[i],x:20+i*285,y:590,w:270,h:126,z:155,fit:'cover',scale:100,rotate:0,transparency:0,locked:false,hidden:false,base:false};
+ const old=layers.findIndex(l=>l.name===layer.name);
+ if(old>=0)layers[old]=layer;else layers.push(layer);
+ }
+ await putTrialDraft(db,PREFIX+target.id,JSON.stringify(layers));
+ const saved=JSON.parse(await getBackup(db,PREFIX+target.id));
+ if(images.some((src,i)=>saved.find(l=>l.name==='LEAGUE PHOTO '+(i+1))?.src!==src))throw Error('Photo read-back verification failed');
+ record('league-photos-inserted','Two original JPEG data URLs read back unchanged; editable credit layers',target.id);
+ if(active===target.id){loadedEditorPage=null;frame.src='programme-designer-v3-editor.html?page='+encodeURIComponent(active)+'&v=3.9.1&key='+Date.now();}else await openPage(target.id);
+ alert('Two original photographs saved and verified locally. Check crops and credits before approval.');
+ }catch(e){alert(e.message)}finally{if(db)db.close()}
+};
+
 $("fixMatchLegendsBtn").onclick=fixMatchLegends;
 $("fixP19Btn").onclick=fixPage19TrialLegend;
 $("previewBtn").onclick=preview;$("closePreview").onclick=()=>$("exportDialog").close();

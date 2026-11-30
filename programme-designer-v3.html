@@ -836,9 +836,9 @@ async function buildAutoShirtTrials(matchTablesOnly=false,todayOnly=false,around
     const txt=(name,value,x,y,w,h,font,color='#111111',weight='700')=>({...textLayer(name,value,x,y,w,h,font),color,weight});
     const opp=d.leagueTable.find(x=>/bristol manor farm/i.test(x.team));
     const form=opp?'League position '+opp.pos+' · P'+opp.p+' W'+opp.w+' D'+opp.d+' L'+opp.l+' · '+opp.pts+' points.':'Latest league form requires review.';
-    layers.push(panel('FIXTURE BAR',15,145,565,66,'#111111'),txt('OPPONENT','BRISTOL MANOR FARM',82,151,490,25,21,'#ffffff'),txt('DATE AND COMPETITION','Saturday 19 December 2026 · '+(next.kickOff||'Kick-off TBC')+'\nSouthern League Division One South',82,179,490,32,14,'#ffffff','400'),{id:newId(),name:'OPPONENT CREST',type:'image',src:'https://raw.githubusercontent.com/nickabull/Tiverton-Town-Get-Player-Info/main/assets/locked-crests/bristolmanorfarm.png',x:23,y:150,w:52,h:52,z:155,fit:'contain',scale:100,rotate:0,transparency:0,locked:false,hidden:false,base:false});
+    layers.push(panel('FIXTURE BAR',15,145,565,84,'#111111'),txt('OPPONENT','BRISTOL MANOR FARM',82,151,490,25,21,'#ffffff'),txt('DATE AND COMPETITION','Saturday 19 December 2026 · '+(next.kickOff||'Kick-off TBC')+'\nSouthern League Division One South',82,179,490,48,14,'#ffffff','400'),{id:newId(),name:'OPPONENT CREST',type:'image',src:'https://raw.githubusercontent.com/nickabull/Tiverton-Town-Get-Player-Info/main/assets/locked-crests/bristolmanorfarm.png',x:23,y:150,w:52,h:52,z:155,fit:'contain',scale:100,rotate:0,transparency:0,locked:false,hidden:false,base:false});
     const rows=[['THE GROUND','The Creek Community Stadium · Portway, Sea Mills, Bristol, BS9 2EJ'],['ADMISSION','Adults £10 · Concessions £6 · Under 18s and students £4 · Under 5s free. Check eligibility before booking.'],['BY ROAD','M5 towards Bristol, then follow directions to the Portway (A4), Sea Mills. Limited free parking at the ground.'],['BY RAIL','Sea Mills station is approximately five minutes’ walk away. Check connections and Saturday return services.'],['THE FARMY ARMY',form],['BEFORE YOU GO','Reconfirm kick-off, admission and travel with the home club. tickets.bristolmanorfarm.com']];
-    rows.forEach(([label,value],i)=>{const y=212+i*61;layers.push(panel(label+' PANEL',15,y,565,60,i%2?'#ffd200':'#fff6d8'),txt(label,label,23,y+8,127,48,17),txt(label+' BODY',value,156,y+5,416,52,16,'#111111','400'))});
+    rows.forEach(([label,value],i)=>{const y=230+i*61;layers.push(panel(label+' PANEL',15,y,565,60,i%2?'#ffd200':'#fff6d8'),txt(label,label,23,y+8,127,48,17),txt(label+' BODY',value,156,y+5,416,52,16,'#111111','400'))});
     layers.push(txt('GROUND PHOTO CREDIT','',15,723,565,16,10,'#111111','400'));
    }else if(n===16){
     const latest=(d.results||[]).filter(m=>m.date==='2026-11-28');
@@ -850,12 +850,12 @@ async function buildAutoShirtTrials(matchTablesOnly=false,todayOnly=false,around
 
    }
    await putTrialDraft(db,PREFIX+id,JSON.stringify(layers));
-   const trial={id,name:continuation?'LEAGUE SO FAR · CONTINUATION '+(n-12)+' · TABLE TRIAL V2':'PAGE '+n+' · SHIRT DESIGN TRIAL'+(awayOnly?' · AWAY TRIAL V1':aroundOnly?' · EDITORIAL TRIAL V2':todayOnly?' · PANEL TRIAL V3':matchTablesOnly?' · TABLE TRIAL V2':existing?' · V3':''),source:null,mode:'editable',include:false,...(continuation?{matchContinuation:n-12}:{trialFor:n})};
+   const trial={id,name:continuation?'LEAGUE SO FAR · CONTINUATION '+(n-12)+' · TABLE TRIAL V2':'PAGE '+n+' · SHIRT DESIGN TRIAL'+(awayOnly?' · AWAY TRIAL V2':aroundOnly?' · EDITORIAL TRIAL V2':todayOnly?' · PANEL TRIAL V3':matchTablesOnly?' · TABLE TRIAL V2':existing?' · V3':''),source:null,mode:'editable',include:false,...(continuation?{matchContinuation:n-12}:{trialFor:n})};
    const insertAfter=continuation?Math.max(pages.indexOf(old),...pages.map((p,i)=>p.trialFor===12||p.matchContinuation?i:-1)):pages.indexOf(old);
    pages.splice(insertAfter+1,0,trial);made.push(n);record('shirt-trial-created','Excluded trial; content bindings pending',id);persist();
   }
   render();alert('Created excluded trials: '+made.join(', ')+'. Existing trials skipped: '+skipped.join(', ')+'. Page 20 statistics, player leaders and fixture list populated; photo and venue review pending. No original pages replaced.');
-  const next=awayOnly?pages.find(p=>p.trialFor===53&&p.name.endsWith('AWAY TRIAL V1')):aroundOnly?pages.find(p=>p.trialFor===16&&p.name.endsWith('EDITORIAL TRIAL V2')):todayOnly?pages.find(p=>p.trialFor===4&&p.name.endsWith('PANEL TRIAL V3')):matchTablesOnly?pages.find(p=>p.trialFor===10&&p.name.endsWith('TABLE TRIAL V2')):pages.filter(p=>p.trialFor===20).find(p=>/V3$/.test(p.name))||pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
+  const next=awayOnly?pages.find(p=>p.trialFor===53&&p.name.endsWith('AWAY TRIAL V2')):aroundOnly?pages.find(p=>p.trialFor===16&&p.name.endsWith('EDITORIAL TRIAL V2')):todayOnly?pages.find(p=>p.trialFor===4&&p.name.endsWith('PANEL TRIAL V3')):matchTablesOnly?pages.find(p=>p.trialFor===10&&p.name.endsWith('TABLE TRIAL V2')):pages.filter(p=>p.trialFor===20).find(p=>/V3$/.test(p.name))||pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
  }catch(e){alert('Trial creation stopped: '+e.message)}finally{if(db)db.close();btn.disabled=false}
 }
 $("trialP06Btn").onclick=makePage6ShirtTrial;

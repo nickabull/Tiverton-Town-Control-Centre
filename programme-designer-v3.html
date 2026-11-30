@@ -274,15 +274,26 @@ async function backup(){
  let db=null;
  try{
   db=await openBackupDb();
-  const layerData={};
+  // Assemble a compatible JSON document from separate Blob parts. Never join
+  // all artwork into a single JS string (V8 string length limit).
+  const meta={format:'tivvy-v3-draft-v2',created:new Date().toISOString(),
+   issue:'Bishops Cleeve · 2026-11-14',pages,trash,active,activity:log,
+   storage:'IndexedDB/browser only; no cloud backup'};
+  const header=JSON.stringify(meta);
+  const parts=[new Blob([header.slice(0,-1)+',"layerData":{'])];
+  let count=0;
   for(const p of [...pages,...trash]){
    const raw=(await getBackup(db,PREFIX+p.id))||localStorage.getItem(PREFIX+p.id);
-   if(raw){try{layerData[p.id]=JSON.parse(raw)}catch(e){throw Error('Invalid stored draft for '+p.name)}}
+   if(!raw)continue;
+   let parsed;try{parsed=JSON.parse(raw)}catch(e){throw Error('Invalid stored draft for '+p.name)}
+   if(!Array.isArray(parsed))throw Error('Invalid layer array for '+p.name);
+   parts.push(new Blob([(count?',':'')+JSON.stringify(p.id)+':',raw]));
+   count++;
   }
-  download('tivvy-programme-v3-issue14-local-backup.json',JSON.stringify({
-   format:'tivvy-v3-draft-v2',created:new Date().toISOString(),issue:'Bishops Cleeve · 2026-11-14',
-   pages,trash,active,layerData,activity:log,storage:'IndexedDB/browser only; no cloud backup'
-  },null,2),'application/json');
+  parts.push(new Blob(['}}']));
+  const blob=new Blob(parts,{type:'application/json'});
+  download('tivvy-programme-v3-issue14-local-backup.json',blob,'application/json');
+  console.info('Backup assembled',count,'drafts',blob.size,'bytes');
   record('draft-backup','Downloaded IndexedDB and legacy local draft backup',active);
   message('Full programme backup downloaded');
  }catch(e){message('BACKUP FAILED: '+e.message)}finally{db?.close()}

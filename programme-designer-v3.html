@@ -83,7 +83,7 @@ body.nav-collapsed #pageNavigation{display:none}
  <div class="brand"><button class="btn" id="togglePages" title="Collapse or expand programme pages" aria-expanded="true" aria-controls="pageNavigation">☰ PAGES</button> <span>TIVVY <strong>DESIGNER</strong> <small>V3.9.0 · ORIGINAL ARTWORK LIBRARY + AUDIT</small></span></div>
  <div class="headmeta"><span id="counts" class="chip">Loading pages...</span><span id="saveBadge" class="chip draft">LOCAL DRAFT · NO CLOUD SAVE</span>
  <button class="btn" id="backupBtn">BACKUP JSON</button>
- <details class="workspace-menu"><summary class="btn" aria-label="More programme tools">MORE TOOLS ▾</summary><div class="workspace-menu-panel"><button class="btn" id="importBtn">IMPORT 54 PAGES</button><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/reference-migration" target="_blank" rel="noopener noreferrer">REFERENCE ART → CLOUD ↗</a><button class="btn" id="storageBtn">CLOUD STORAGE</button><a class="btn gold" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/full-designer" target="_blank" rel="noopener noreferrer">FULL CLOUD EDITOR TRIAL ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/artwork-library" target="_blank" rel="noopener noreferrer">ARTWORK LIBRARY ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/activity-log" target="_blank" rel="noopener noreferrer">FULL AUDIT ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/source-hub" target="_blank" rel="noopener noreferrer">DATA SOURCES ↗</a><button class="btn" id="detailsBtn">LOCAL DETAILS LOG</button><button class="btn gold" id="swindonSweepBtn" title="Read-only scan of browser programme drafts using sourced Swindon facts. Downloads JSON report; makes no edits.">5 DEC · DRY-RUN SWEEP</button><button class="btn gold" id="swindonTrialBtn" title="Make an excluded separate Page 39 copy and insert Swindon text, preserving artwork and original page">CREATE SWINDON PAGE 39 TRIAL</button><button class="btn gold" id="previewBtn">EXPORT PAGE PREVIEW</button><button class="btn gold" id="trialP14Btn" title="Safely create a non-exporting trial using page 7 artwork and page 14 editable matrix">TRY PAGE 7 LOOK ON PAGE 14</button><button class="btn gold" id="trialP19Btn" title="Create a backed-up, non-exporting league-table trial with the Saturday 14 November standings">TRY PAGE 7 LOOK ON PAGE 19</button><button class="btn gold" id="fixP19Btn" title="Fix the key on the existing league-table trial without touching the original page">FIX PAGE 19 TRIAL KEY</button><button class="btn gold" id="trialP06Btn" title="Copy all page 7 master artwork including black footer to a safe editable Latest News trial">APPLY PAGE 7 LOOK TO PAGE 6</button><button class="btn gold" id="autoShirtTrialsBtn">CREATE REMAINING AUTO PAGE SHIRT TRIALS</button><button class="btn gold" id="matchTablesBtn">CREATE LEAGUE MATCH TABLE TRIALS 10–12</button></div></details>
+ <details class="workspace-menu"><summary class="btn" aria-label="More programme tools">MORE TOOLS ▾</summary><div class="workspace-menu-panel"><button class="btn" id="importBtn">IMPORT 54 PAGES</button><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/reference-migration" target="_blank" rel="noopener noreferrer">REFERENCE ART → CLOUD ↗</a><button class="btn" id="storageBtn">CLOUD STORAGE</button><a class="btn gold" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/full-designer" target="_blank" rel="noopener noreferrer">FULL CLOUD EDITOR TRIAL ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/artwork-library" target="_blank" rel="noopener noreferrer">ARTWORK LIBRARY ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/activity-log" target="_blank" rel="noopener noreferrer">FULL AUDIT ↗</a><a class="btn" href="https://tivvy-programme-v3-storage.nickabull.workers.dev/source-hub" target="_blank" rel="noopener noreferrer">DATA SOURCES ↗</a><button class="btn" id="detailsBtn">LOCAL DETAILS LOG</button><button class="btn gold" id="swindonSweepBtn" title="Read-only scan of browser programme drafts using sourced Swindon facts. Downloads JSON report; makes no edits.">5 DEC · DRY-RUN SWEEP</button><button class="btn gold" id="swindonTrialBtn" title="Make an excluded separate Page 39 copy and insert Swindon text, preserving artwork and original page">CREATE SWINDON PAGE 39 TRIAL</button><button class="btn gold" id="previewBtn">EXPORT PAGE PREVIEW</button><button class="btn gold" id="trialP14Btn" title="Safely create a non-exporting trial using page 7 artwork and page 14 editable matrix">TRY PAGE 7 LOOK ON PAGE 14</button><button class="btn gold" id="trialP19Btn" title="Create a backed-up, non-exporting league-table trial with the Saturday 14 November standings">TRY PAGE 7 LOOK ON PAGE 19</button><button class="btn gold" id="fixP19Btn" title="Fix the key on the existing league-table trial without touching the original page">FIX PAGE 19 TRIAL KEY</button><button class="btn gold" id="trialP06Btn" title="Copy all page 7 master artwork including black footer to a safe editable Latest News trial">APPLY PAGE 7 LOOK TO PAGE 6</button><button class="btn gold" id="autoShirtTrialsBtn">CREATE REMAINING AUTO PAGE SHIRT TRIALS</button><button class="btn gold" id="matchTablesBtn">CREATE LEAGUE MATCH TABLE TRIALS 10–12</button><button class="btn gold" id="fixMatchLegendsBtn">SPACE MATCH TABLE KEYS</button></div></details>
  <input id="importFile" type="file" accept=".zip,application/zip" hidden></div>
 </header>
 <div class="main">
@@ -663,6 +663,31 @@ $("deletePage").onclick=deletePage;$("restorePage").onclick=restorePage;$("backu
 $("trialP14Btn").onclick=createPage14ShirtTrial;
 $("trialP19Btn").onclick=createPage19StandingsTrial;
 
+function spacedMatchLegend(template){
+ const items=[['GOAL = Goal scored','#005BBB',100],['PEN = Penalty scored','#C2185B',103],['CAPT = Captain','#7B1FA2',88],['▲ Sub on','#16833b',65],['▼ Sub off','#d02026',65],['■ Yellow card','#b68a00',80],['■ Red card','#d02026',64]];
+ let x=15;
+ return items.map(([text,color,w],i)=>{const l={...structuredClone(template),id:newId(),name:'EVENT COLOUR KEY '+(i+1),text,color,x,y:814,w,h:24,font:11,align:'center',richHtml:null};x+=w;return l});
+}
+async function fixMatchLegends(){
+ let db=null;try{
+ if(loadedEditorPage&&!await flushEditor())throw Error('Save not confirmed');
+ db=await openBackupDb();
+ const targets=pages.filter(p=>p.name.endsWith('TABLE TRIAL V2')&&(p.matchContinuation||[10,11,12].includes(p.trialFor)));
+ if(!targets.length)throw Error('No V2 match table trials found');
+ let count=0;
+ for(const p of targets){
+ const raw=(await getBackup(db,PREFIX+p.id))||localStorage.getItem(PREFIX+p.id);
+ if(!raw)continue;
+ const ls=JSON.parse(raw),old=ls.find(l=>l.name==='EVENT COLOUR KEY');
+ if(!old)continue;
+ const next=ls.filter(l=>l!==old).concat(spacedMatchLegend(old));
+ await putTrialDraft(db,PREFIX+p.id,JSON.stringify(next));count++;
+ }
+ if(targets.some(p=>p.id===active)){loadedEditorPage=null;frame.src='programme-designer-v3-editor.html?page='+encodeURIComponent(active)+'&v=3.9.1&key='+Date.now();}
+ alert('Spaced event keys updated on '+count+' pages. All other layers retained.');
+ }catch(e){alert(e.message)}finally{if(db)db.close()}
+}
+
 async function buildAutoShirtTrials(matchTablesOnly=false){
  const btn=$('autoShirtTrialsBtn');btn.disabled=true;let db=null;
  try{
@@ -768,8 +793,7 @@ async function buildAutoShirtTrials(matchTablesOnly=false){
      const html=starters+'<br>SUBS: '+subs+(unused?'<br><span style="color:#666666">UNUSED: '+unused+'</span>':'');
      const detail=cell('MATCH DETAILS '+k,'',250,y+3,326,h-6,12,'left');detail.weight='400';detail.richHtml=html;detail.text=html.replace(/<br>/g,'\n').replace(/<[^>]*>/g,'');layers.push(detail);
     });
-    const legend=cell('EVENT COLOUR KEY','GOAL · PEN · CAPT · Sub on · Sub off · Yellow card · Red card',15,814,565,24,11);
-    legend.richHtml=mark('GOAL = Goal scored',ink.goal)+'  '+mark('PEN = Penalty scored',ink.pen)+'  '+mark('CAPT = Captain',ink.capt)+'  '+mark('▲',ink.on)+' Sub on  '+mark('▼',ink.off)+' Sub off  '+mark('■',ink.yellow)+' Yellow card  '+mark('■',ink.red)+' Red card';layers.push(legend);
+    layers.push(...spacedMatchLegend(cell('EVENT COLOUR KEY','',15,814,565,24,11)));
    }else if(n===4){
     const opp=d.leagueTable.find(x=>/swindon/i.test(x.team));
     if(!opp)throw Error('Swindon standings missing');
@@ -797,6 +821,7 @@ async function buildAutoShirtTrials(matchTablesOnly=false){
 $("trialP06Btn").onclick=makePage6ShirtTrial;
 $("autoShirtTrialsBtn").onclick=()=>buildAutoShirtTrials(false);
 $("matchTablesBtn").onclick=()=>buildAutoShirtTrials(true);
+$("fixMatchLegendsBtn").onclick=fixMatchLegends;
 $("fixP19Btn").onclick=fixPage19TrialLegend;
 $("previewBtn").onclick=preview;$("closePreview").onclick=()=>$("exportDialog").close();
 $("detailsBtn").onclick=openLog;$("closeDetails").onclick=()=>$("detailsDialog").close();

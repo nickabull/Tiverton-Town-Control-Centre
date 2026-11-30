@@ -804,16 +804,16 @@ async function buildAutoShirtTrials(matchTablesOnly=false,todayOnly=false){
     const body=(name,value,x,y,w,h,font)=>({...textLayer(name,value,x,y,w,h,font),weight:'400'});
     const ordinal=n=>n+(n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
     const colors={W:'#16833b',D:'#ba6500',L:'#c52229'},fills={W:'#d9ecd9',D:'#ffe2ad',L:'#f3d5d5'};
-    layers.push(panel('THE STORY PANEL',20,145,555,118,'#fff6d8'),textLayer('THE STORY','THE STORY',31,153,530,23,19),body('STORY BODY','Tivvy welcome '+ordinal(opp.pos)+'-placed Swindon Supermarine to Ladysmead after the Hartpury postponement. The sides last met on 23 November, when Supermarine won 1–0. The Yellows will be looking to reverse that result today.',31,180,530,77,18));
+    layers.push(panel('THE STORY PANEL',20,145,555,137,'#fff6d8'),textLayer('THE STORY','THE STORY',31,153,530,23,19),body('STORY BODY','Tivvy welcome '+ordinal(opp.pos)+'-placed Swindon Supermarine to Ladysmead after the Hartpury postponement. The sides last met on 23 November, when Supermarine won 1–0. Tivvy aim to reverse that result today.',31,180,530,96,18));
     const boxes=[['OUR FORM',row],['THE VISITORS',opp],['WATCH FOR',null]];
     boxes.forEach(([label,team],i)=>{
      const x=20+i*187,w=181;
-     layers.push(panel(label+' PANEL',x,275,w,154,'#fff6d8'),textLayer(label,label,x+10,284,w-20,25,18));
+     layers.push(panel(label+' PANEL',x,294,w,171,'#fff6d8'),textLayer(label,label,x+10,303,w-20,25,18));
      if(team){
-      const form=formFor(team.team);form.forEach((v,j)=>{const xx=x+10+j*29;layers.push(panel(label+' BADGE '+j,xx,315,24,23,fills[v]),{...textLayer(label+' FORM '+j,v,xx,315,24,23,16),align:'center',color:colors[v]});});
-      layers.push(body(label+' SUMMARY',ordinal(team.pos)+' in the league with '+team.pts+' points from '+team.p+' matches (W'+team.w+' D'+team.d+' L'+team.l+').',x+10,347,w-20,76,16));
+      const form=formFor(team.team);form.forEach((v,j)=>{const xx=x+10+j*29;layers.push(panel(label+' BADGE '+j,xx,334,24,23,fills[v]),{...textLayer(label+' FORM '+j,v,xx,334,24,23,16),align:'center',color:colors[v]});});
+      layers.push(body(label+' SUMMARY',ordinal(team.pos)+' in the league with '+team.pts+' points from '+team.p+' matches (W'+team.w+' D'+team.d+' L'+team.l+').',x+10,366,w-20,90,16));
      }else{
-      layers.push(panel('WATCH FOR STRAP',x+10,315,w-20,22,'#ffd200'),textLayer('WATCH FOR TOPIC','QUICK REMATCH',x+14,316,w-28,20,14),body('WATCH FOR BODY','Just twelve days separate the two meetings. Can Tivvy turn a narrow away defeat into a home win?',x+10,346,w-20,78,16));
+      layers.push(panel('WATCH FOR STRAP',x+10,334,w-20,22,'#ffd200'),textLayer('WATCH FOR TOPIC','QUICK REMATCH',x+14,335,w-28,20,14),body('WATCH FOR BODY','Just twelve days after the away defeat, can Tivvy turn the tables at Ladysmead?',x+10,365,w-20,92,16));
      }
     });
    }else if(n===16){
@@ -822,12 +822,12 @@ async function buildAutoShirtTrials(matchTablesOnly=false,todayOnly=false){
     layers.push(textLayer('EDITORIAL REVIEW','RESULTS VERIFIED · MATCH REPORTS AND PHOTO CREDITS PENDING',20,700,555,30,12));
    }
    await putTrialDraft(db,PREFIX+id,JSON.stringify(layers));
-   const trial={id,name:continuation?'LEAGUE SO FAR · CONTINUATION '+(n-12)+' · TABLE TRIAL V2':'PAGE '+n+' · SHIRT DESIGN TRIAL'+(todayOnly?' · PANEL TRIAL V2':matchTablesOnly?' · TABLE TRIAL V2':existing?' · V3':''),source:null,mode:'editable',include:false,...(continuation?{matchContinuation:n-12}:{trialFor:n})};
+   const trial={id,name:continuation?'LEAGUE SO FAR · CONTINUATION '+(n-12)+' · TABLE TRIAL V2':'PAGE '+n+' · SHIRT DESIGN TRIAL'+(todayOnly?' · PANEL TRIAL V3':matchTablesOnly?' · TABLE TRIAL V2':existing?' · V3':''),source:null,mode:'editable',include:false,...(continuation?{matchContinuation:n-12}:{trialFor:n})};
    const insertAfter=continuation?Math.max(pages.indexOf(old),...pages.map((p,i)=>p.trialFor===12||p.matchContinuation?i:-1)):pages.indexOf(old);
    pages.splice(insertAfter+1,0,trial);made.push(n);record('shirt-trial-created','Excluded trial; content bindings pending',id);persist();
   }
   render();alert('Created excluded trials: '+made.join(', ')+'. Existing trials skipped: '+skipped.join(', ')+'. Page 20 statistics, player leaders and fixture list populated; photo and venue review pending. No original pages replaced.');
-  const next=todayOnly?pages.find(p=>p.trialFor===4&&p.name.endsWith('PANEL TRIAL V2')):matchTablesOnly?pages.find(p=>p.trialFor===10&&p.name.endsWith('TABLE TRIAL V2')):pages.filter(p=>p.trialFor===20).find(p=>/V3$/.test(p.name))||pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
+  const next=todayOnly?pages.find(p=>p.trialFor===4&&p.name.endsWith('PANEL TRIAL V3')):matchTablesOnly?pages.find(p=>p.trialFor===10&&p.name.endsWith('TABLE TRIAL V2')):pages.filter(p=>p.trialFor===20).find(p=>/V3$/.test(p.name))||pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
  }catch(e){alert('Trial creation stopped: '+e.message)}finally{if(db)db.close();btn.disabled=false}
 }
 $("trialP06Btn").onclick=makePage6ShirtTrial;

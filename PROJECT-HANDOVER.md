@@ -1,5 +1,11 @@
 # Tivvy Programme Designer — project handover
 
+## 30 November 2026 · 10:51 GMT — native Page 19 approved by user
+
+- User screenshot and explicit “100% accept this” confirm new shirt league table trial `v3-mwjwj1jl-bkkdk6` visual QA PASS: 22 clubs, Tiverton ninth P19 W8 D4 L7 GF32 GA26 GD+6 PTS28, date 28 NOVEMBER 2026, corrected Weymouth and Swindon crest paths, editable native table and legend. Results repository deployment run 46399981183 succeeded after Willand/Exmouth date correction; earlier 46398692171 passed 211-result arithmetic reconciliation. Direct API audit and downstream full issue verification remain separate outstanding tasks.
+- Files: `tivvy-results-matrix-layer.js` commit 23f0213ff3c01c0ad7af5aaf3b350435b1b24632; `programme-designer-v3-editor.html` commits 8aaeb804b9f322b6ccc953b417c4be5f5e1778b3, 5e7d0ed9233b763368eec9bcde15d77e48fad62b, 1f90f398c65594c335dcfc5237f8c4a7a29bb4ca, 5d51417944d892183b52a2abfe4472b94206d331; `tivvy-v3-league-table-layer.js` 64ef9c2372bfafaee6b0c4d7cc243be70865a2b1; shell cache version 7f288fb3686243e05508bdbf458180fe0906d863. Browser confirmation provided by user, not independent browser automation. No Worker deployment or cloud save/restore verified.
+- Typography rule approved: uppercase automated statistical date subtitles; editorial prose normal case. New Page 19 accepted as master, but still excluded locally until included in place of old canonical Page 19. Preserve old reference and draft, maintain 54 export pages. Next: Page 14 new shirt matrix refresh and visual proof; then remaining automatic pages and complete PDF export.
+
 ## V3.12 native cloud PDF reference lookup visual blocker & fix — 18 Nov 2026, 14:00 GMT
 
 - User screenshot shows **full V3 CLOUD TRIAL v7**, page chooser entry **7. PAGE 6 · SHIRT LATEST NEWS TRIAL**, native complete V3 visual design with black/yellow textured header and latest-news text, but **VIEW SOURCE PDF PAGE disabled**. Reference images 54/54 have previously passed actual R2 original JPEG SHA-256 upload tests. This is **partial visual QA**: full native page rendering passed; source reference mapping/preview was unavailable.

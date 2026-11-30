@@ -837,8 +837,8 @@ async function buildAutoShirtTrials(matchTablesOnly=false,todayOnly=false,around
       'The result followed a goalless draw at home to Paulton Rovers three days earlier. Tivvy had also beaten Ilfracombe Town 5–0 away in the FA Vase on 28 November.',
       'A week after the Calne victory, Tiverton were back on the road in the FA Vase, winning 2–1 at Deal Town in front of 478 spectators. Nancekivell scored, with an own goal completing the tally.'
     ];
-    paragraphs.forEach((value,i)=>layers.push({...textLayer('HISTORY PARAGRAPH '+(i+1),value,20,309+i*59,555,56,16),weight:'400'}));
-    layers.push({...textLayer('HISTORY SOURCE','Source: Tivvy Archive – 1998/99 season records.',20,552,555,24,13),weight:'400'});
+    paragraphs.forEach((value,i)=>layers.push({...textLayer('HISTORY PARAGRAPH '+(i+1),value,20,309+i*72,555,69,16),weight:'400'}));
+    layers.push({...textLayer('HISTORY SOURCE','Source: Tivvy Archive – 1998/99 season records.',20,601,555,24,13),weight:'400'});
     layers.push({...textLayer('ARCHIVE PHOTO CREDIT','',20,723,555,17,10),weight:'400'});
    }else if(n===53){
     const fd=JSON.parse(await get('https://nickabull.github.io/Tiverton-Town-Get-Player-Info/match-centre-fixtures-2026-27.json'));
@@ -863,12 +863,12 @@ async function buildAutoShirtTrials(matchTablesOnly=false,todayOnly=false,around
 
    }
    await putTrialDraft(db,PREFIX+id,JSON.stringify(layers));
-   const trial={id,name:continuation?'LEAGUE SO FAR · CONTINUATION '+(n-12)+' · TABLE TRIAL V2':'PAGE '+n+' · SHIRT DESIGN TRIAL'+(historyOnly?' · HISTORY TRIAL V1':awayOnly?' · AWAY TRIAL V2':aroundOnly?' · EDITORIAL TRIAL V2':todayOnly?' · PANEL TRIAL V3':matchTablesOnly?' · TABLE TRIAL V2':existing?' · V3':''),source:null,mode:'editable',include:false,...(continuation?{matchContinuation:n-12}:{trialFor:n})};
+   const trial={id,name:continuation?'LEAGUE SO FAR · CONTINUATION '+(n-12)+' · TABLE TRIAL V2':'PAGE '+n+' · SHIRT DESIGN TRIAL'+(historyOnly?' · HISTORY TRIAL V2':awayOnly?' · AWAY TRIAL V2':aroundOnly?' · EDITORIAL TRIAL V2':todayOnly?' · PANEL TRIAL V3':matchTablesOnly?' · TABLE TRIAL V2':existing?' · V3':''),source:null,mode:'editable',include:false,...(continuation?{matchContinuation:n-12}:{trialFor:n})};
    const insertAfter=continuation?Math.max(pages.indexOf(old),...pages.map((p,i)=>p.trialFor===12||p.matchContinuation?i:-1)):pages.indexOf(old);
    pages.splice(insertAfter+1,0,trial);made.push(n);record('shirt-trial-created','Excluded trial; content bindings pending',id);persist();
   }
   render();alert('Created excluded trials: '+made.join(', ')+'. Existing trials skipped: '+skipped.join(', ')+'. Page 20 statistics, player leaders and fixture list populated; photo and venue review pending. No original pages replaced.');
-  const next=historyOnly?pages.find(p=>p.trialFor===38&&p.name.endsWith('HISTORY TRIAL V1')):awayOnly?pages.find(p=>p.trialFor===53&&p.name.endsWith('AWAY TRIAL V2')):aroundOnly?pages.find(p=>p.trialFor===16&&p.name.endsWith('EDITORIAL TRIAL V2')):todayOnly?pages.find(p=>p.trialFor===4&&p.name.endsWith('PANEL TRIAL V3')):matchTablesOnly?pages.find(p=>p.trialFor===10&&p.name.endsWith('TABLE TRIAL V2')):pages.filter(p=>p.trialFor===20).find(p=>/V3$/.test(p.name))||pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
+  const next=historyOnly?pages.find(p=>p.trialFor===38&&p.name.endsWith('HISTORY TRIAL V2')):awayOnly?pages.find(p=>p.trialFor===53&&p.name.endsWith('AWAY TRIAL V2')):aroundOnly?pages.find(p=>p.trialFor===16&&p.name.endsWith('EDITORIAL TRIAL V2')):todayOnly?pages.find(p=>p.trialFor===4&&p.name.endsWith('PANEL TRIAL V3')):matchTablesOnly?pages.find(p=>p.trialFor===10&&p.name.endsWith('TABLE TRIAL V2')):pages.filter(p=>p.trialFor===20).find(p=>/V3$/.test(p.name))||pages.find(p=>p.trialFor===20);if(next)await openPage(next.id);
  }catch(e){alert('Trial creation stopped: '+e.message)}finally{if(db)db.close();btn.disabled=false}
 }
 $("trialP06Btn").onclick=makePage6ShirtTrial;

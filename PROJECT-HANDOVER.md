@@ -1,5 +1,9 @@
 # Tivvy Programme Designer — project handover
 
+## 30 November 2026 · 15:13 GMT — historical page assembly
+
+- User approved Next Away Trip V2 header/layout at 15:11; stadium photo deferred to Thursday preflight. On This Day selected 5 Dec 1998 Calne Town 1–7 Tiverton, attendance 90, scorers Everett 2, Varley 2, Pears, Saunders, Nancekivell; source https://tivvyarchive.co.uk/season.php?year=1998. Dedicated excluded native editable history trial committed 15c991fd64fabbc7e4d12fa9ab41fce51c8de4ff; no original page overwritten. Browser QA and archive photo outstanding; repeatable date lookup not yet implemented. Continue assembly only, no cloud migration yet.
+
 ## 30 November 2026 · 15:08 GMT — assembly checkpoint
 
 - League So Far user approved at 14:17; residual substitution verification deferred to Thursday preflight. Official audit 46434297806 reconciled 19 fixtures, 32 goals, six penalties, 26 cards; player-data commits 84b067be1b064c23466b2ee9692e73071fc45956 and Dorchester screenshot correction 07510701974b5dc1dcf189a56efa076803953863; renderer 8cc88e45bd289dceda807ff8133e3cbd902b3d86. Four browser page grabs and corrected first page received.

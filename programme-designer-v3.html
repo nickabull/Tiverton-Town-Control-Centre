@@ -194,7 +194,7 @@ async function initialize(){
 }
 function render(){
  $("counts").textContent=pages.length+" pages in editor · "+pages.filter(p=>p.include).length+" in export";
- const c=current();$("currentName").textContent=c?c.name:"No page selected";
+ const c=current();const assembled=pages.some(p=>p.include&&p.masterSource);if(assembled){document.querySelector('.navtop .issue').textContent='Tiverton Town v Swindon Supermarine';const cover=pages.find(p=>p.include&&p.masterSource===1);if(cover&&cover.name==='Cover – Louis Smith')cover.name='Cover – Dan Koita';}$("currentName").textContent=c?c.name:"No page selected";
  $("pageSource").textContent=c?(c.source?" · PDF page "+c.source:" · New V3 page")+(c.include?"":" · EXCLUDED"):"";
  $("includePage").textContent=c&&c.include?"EXCLUDE":"INCLUDE";
  const list=$("pageList");list.replaceChildren();
@@ -232,7 +232,7 @@ async function openPage(id){
   const next="programme-designer-v3-editor.html?page="+encodeURIComponent(id)+"&v=3.9.1";
   if(!frame.src.endsWith(next))frame.src=next;
   stopCrop();
-  if(hasReference)setReferenceMode(!!current()?.source && ![6,14].includes(current().source));
+  if(hasReference)setReferenceMode(!!current()?.source && !current()?.masterSource && ![6,14].includes(current().source));
   else if(referenceMode)renderReference();
  }finally{switching=false}
 }
@@ -1107,7 +1107,7 @@ $("editBtn").onclick=()=>setReferenceMode(false);
 openReferenceDb().then(async db=>{
  refDb=db;hasReference=!!(await refGet("page-54"));
  $("artState").textContent=hasReference?"54 original pages available · LOCAL":"Reference not imported";
- if(hasReference&&current()?.source&&!([6,14].includes(current().source)))setReferenceMode(true);
+ if(hasReference&&current()?.source&&!current()?.masterSource&&!([6,14].includes(current().source)))setReferenceMode(true);
 }).catch(()=>{$("artState").textContent="Reference storage unavailable"});
 
 

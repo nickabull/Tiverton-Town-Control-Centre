@@ -2141,17 +2141,17 @@ function referenceMigrationPortal(){
 }
 
 function nativePagePatchPortal(){
- const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tivvy · Three page rebuild</title>
+ const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tivvy · Native page rebuild</title>
  <style>body{background:#17181a;color:#eee;font:16px system-ui,Arial;max-width:840px;margin:40px auto;padding:16px}h1,a{color:#ffda00}section{border:1px solid #555;padding:20px;border-radius:6px;margin:18px 0}button{background:#ffda00;color:#17181a;font-weight:bold;padding:12px;border:0;border-radius:4px;cursor:pointer}button:disabled{opacity:.4}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#f5d270}input{max-width:100%}</style>
- <h1>TIVVY · NATIVE PAGE REBUILD</h1><p>Install the three prepared editable pages: Van Man (25), AS Paving (41), and Matchday Team Sheet (55).</p>
- <section><p><strong>Before importing:</strong> verify the original Designer is saved, download a recovery JSON, then leave it idle. This tool only replaces the three unchanged target page records and retains all other current programme content. The original PDF references and artwork stay intact.</p>
- <input id="file" type="file" accept=".json,application/json"><p><button id="apply" disabled>VERIFY AND INSTALL THREE PAGES</button></p><pre id="status" role="status" aria-live="polite">Choose the prepared page package.</pre></section>
+ <h1>TIVVY · NATIVE PAGE REBUILD</h1><p>Install a prepared native page package: adverts and team sheet (25, 41, 55) or Your Tivvy (31–35).</p>
+ <section><p><strong>Before importing:</strong> verify the original Designer is saved, download a recovery JSON, then leave it idle. This tool only replaces the unchanged target page records and retains all other current programme content. The original PDF references and artwork stay intact.</p>
+ <input id="file" type="file" accept=".json,application/json"><p><button id="apply" disabled>VERIFY AND INSTALL PAGES</button></p><pre id="status" role="status" aria-live="polite">Choose the prepared page package.</pre></section>
  <p><a id="back" href="/full-designer">Return to Designer after verified installation</a></p>
  <script>
  (()=>{"use strict";
  const $=id=>document.getElementById(id),issue="work_d7c03c4817ae42a5b8c09409e831e634",url="/api/issues/"+issue;
- const targets=new Map([[25,"issue-20261114-p24"],[41,"issue-20261114-p40"],[55,"issue-20261114-p54"]]);
- let pack=null,busy=false,verified=false,uploaded=new Map();
+ const profiles=[{targets:new Map([[25,"issue-20261114-p24"],[41,"issue-20261114-p40"],[55,"issue-20261114-p54"]]),assets:7,summary:"Install native advert/photo layouts and team sheet · pages 25, 41, 55"},{targets:new Map([[31,"issue-20261114-p30"],[32,"issue-20261114-p31"],[33,"issue-20261114-p32"],[34,"issue-20261114-p33"],[35,"issue-20261114-p34"]]),assets:20,summary:"Install native Your Tivvy player and sponsor pages · 31–35"}];
+ let pack=null,profile=null,busy=false,verified=false,uploaded=new Map();
  function say(t){$("status").textContent=t}
  function need(ok,msg){if(!ok)throw Error(msg)}
  async function api(path,opts){const r=await fetch(path,{credentials:"same-origin",cache:"no-store",...opts});let j;try{j=await r.json()}catch{throw Error("HTTP "+r.status)}if(!r.ok||!j.ok)throw Error(j.error||"HTTP "+r.status);return j}
@@ -2159,8 +2159,10 @@ function nativePagePatchPortal(){
  function decode(a){return Uint8Array.from(atob(a.base64),c=>c.charCodeAt(0))}
  async function checkPackage(p){
   need(p.schema==="tivvy.native-page-patch.v1"&&p.issueId===issue&&p.sourceVersion===43,"Wrong package or issue");
-  need(Array.isArray(p.pages)&&p.pages.length===3&&new Set(p.pages.map(x=>x.exportPage)).size===3,"Expected exactly three distinct pages");
-  need(p.assets&&Object.keys(p.assets).length===7,"Expected seven artwork assets");
+  need(Array.isArray(p.pages)&&new Set(p.pages.map(x=>x.exportPage)).size===p.pages.length,"Expected distinct target pages");
+  const match=profiles.find(x=>x.targets.size===p.pages.length&&p.pages.every(y=>x.targets.has(y.exportPage)));need(match,"Package page set not authorised");
+  const targets=match.targets;
+  need(p.assets&&Object.keys(p.assets).length===match.assets,"Unexpected artwork asset count");
   for(const a of Object.values(p.assets)){
    need(["image/png","image/jpeg","image/webp"].includes(a.mime)&&typeof a.name==="string"&&a.size>0&&a.size<10000000,"Invalid asset metadata");
    const bytes=decode(a);need(bytes.length===a.size&&await sha(bytes)===a.sha256,"Asset checksum mismatch: "+a.name);
@@ -2172,18 +2174,19 @@ function nativePagePatchPortal(){
    need(Array.isArray(p1.after.layers)&&p1.after.layers.length<=60&&new Set(p1.after.layers.map(l=>l.id)).size===p1.after.layers.length,"Invalid layers");
    for(const l of p1.after.layers){if(l.src?.packageAsset)need(Object.hasOwn(p.assets,l.src.packageAsset),"Unknown packaged asset")}
   }
+  return match;
  }
  function checkTargets(current){
   need(current.issue.id===issue&&current.document.migrationState==="CLOUD_EDIT_TRIAL","Not the intended cloud working copy");
   for(const p of pack.pages){const page=current.document.pages.find(x=>x.id===p.before.id);need(page&&JSON.stringify(page)===JSON.stringify(p.before),"Page "+p.exportPage+" has changed since v43. No changes made to programme; review before importing.")}
  }
- $("file").onchange=async()=>{if(busy)return;pack=null;uploaded.clear();$("apply").disabled=true;
-  try{const f=$("file").files[0];need(f&&f.size<16000000,"Select the supplied JSON package");const p=JSON.parse(await f.text());await checkPackage(p);pack=p;verified=false;say("Package verified: 3 native pages, 7 exact artwork files. Ready to install.");$("apply").disabled=false}catch(e){say("Package rejected: "+e.message)}
+ $("file").onchange=async()=>{if(busy)return;pack=null;profile=null;uploaded.clear();$("apply").disabled=true;
+  try{const f=$("file").files[0];need(f&&f.size<16000000,"Select the supplied JSON package");const p=JSON.parse(await f.text());profile=await checkPackage(p);pack=p;verified=false;say("Package verified: "+p.pages.length+" native pages, "+profile.assets+" checked artwork files. Ready to install.");$("apply").disabled=false}catch(e){say("Package rejected: "+e.message)}
  };
  $("apply").onclick=async()=>{
   if(!pack||busy||verified)return;busy=true;$("apply").disabled=true;$("file").disabled=true;let attempted=false,expected=null,hash=null;
   try{
-   say("Checking latest cloud document and all three original page records...");
+   say("Checking latest cloud document and original target page records...");
    const current=await api(url);checkTargets(current);
    for(const [key,a] of Object.entries(pack.assets)){
     if(uploaded.has(key))continue;
@@ -2201,12 +2204,12 @@ function nativePagePatchPortal(){
    for(const p of pack.pages){const replacement=structuredClone(p.after);for(const l of replacement.layers){if(l.src?.packageAsset)l.src=structuredClone(uploaded.get(l.src.packageAsset))}document.pages[document.pages.findIndex(x=>x.id===p.before.id)]=replacement}
    const serialized=JSON.stringify(document);need(new TextEncoder().encode(serialized).length<2950000,"Document exceeds safe size");
    expected=current.version+1;hash=await sha(new TextEncoder().encode(serialized));
-   say("Saving three pages as one protected revision. Other pages are unchanged.");attempted=true;
-   try{const result=await api(url,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({expected_version:current.version,document,summary:"Install native advert/photo layouts and team sheet · pages 25, 41, 55"})});need(result.version===expected,"Unexpected revision")}
+   say("Saving selected pages as one protected revision. Other pages are unchanged.");attempted=true;
+   try{const result=await api(url,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({expected_version:current.version,document,summary:profile.summary})});need(result.version===expected,"Unexpected revision")}
    catch(e){say("Save response uncertain. Checking the exact stored snapshot before making any further change...")}
    const read=await api(url+"/revision-state?verify_version="+expected);
    need(read.version===expected&&read.sha256===hash,"Saved revision could not be confirmed. Do not repeat the import blindly.");
-   verified=true;say("VERIFIED · CLOUD v"+read.version+" · Pages 25, 41 and 55 installed. Return to Designer and reopen the working copy. Check page 55 and confirm squads/officials before publication.");
+   verified=true;say("VERIFIED · CLOUD v"+read.version+" · Pages "+pack.pages.map(p=>p.exportPage).join(", ")+" installed. Return to Designer and reopen the working copy. Proof the pages before publication.");
    $("back").href="/full-designer?issue="+issue;
   }catch(e){say((attempted?"SAVE NOT VERIFIED: ":"IMPORT STOPPED: ")+e.message+(attempted?" Keep both recovery and package; inspect current cloud revision before retrying.":" Previously registered artwork remains in the library; no programme pages were changed."))}
   finally{busy=false;$("file").disabled=attempted||verified;$("apply").disabled=attempted||verified||!pack}

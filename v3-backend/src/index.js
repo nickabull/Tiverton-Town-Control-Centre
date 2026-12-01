@@ -2140,6 +2140,82 @@ function referenceMigrationPortal(){
  }});
 }
 
+function nativePagePatchPortal(){
+ const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tivvy · Three page rebuild</title>
+ <style>body{background:#17181a;color:#eee;font:16px system-ui,Arial;max-width:840px;margin:40px auto;padding:16px}h1,a{color:#ffda00}section{border:1px solid #555;padding:20px;border-radius:6px;margin:18px 0}button{background:#ffda00;color:#17181a;font-weight:bold;padding:12px;border:0;border-radius:4px;cursor:pointer}button:disabled{opacity:.4}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#f5d270}input{max-width:100%}</style>
+ <h1>TIVVY · NATIVE PAGE REBUILD</h1><p>Install the three prepared editable pages: Van Man (25), AS Paving (41), and Matchday Team Sheet (55).</p>
+ <section><p><strong>Before importing:</strong> verify the original Designer is saved, download a recovery JSON, then leave it idle. This tool only replaces the three unchanged target page records and retains all other current programme content. The original PDF references and artwork stay intact.</p>
+ <input id="file" type="file" accept=".json,application/json"><p><button id="apply" disabled>VERIFY AND INSTALL THREE PAGES</button></p><pre id="status" role="status" aria-live="polite">Choose the prepared page package.</pre></section>
+ <p><a id="back" href="/full-designer">Return to Designer after verified installation</a></p>
+ <script>
+ (()=>{"use strict";
+ const $=id=>document.getElementById(id),issue="work_d7c03c4817ae42a5b8c09409e831e634",url="/api/issues/"+issue;
+ const targets=new Map([[25,"issue-20261114-p24"],[41,"issue-20261114-p40"],[55,"issue-20261114-p54"]]);
+ let pack=null,busy=false,verified=false,uploaded=new Map();
+ function say(t){$("status").textContent=t}
+ function need(ok,msg){if(!ok)throw Error(msg)}
+ async function api(path,opts){const r=await fetch(path,{credentials:"same-origin",cache:"no-store",...opts});let j;try{j=await r.json()}catch{throw Error("HTTP "+r.status)}if(!r.ok||!j.ok)throw Error(j.error||"HTTP "+r.status);return j}
+ async function sha(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("")}
+ function decode(a){return Uint8Array.from(atob(a.base64),c=>c.charCodeAt(0))}
+ async function checkPackage(p){
+  need(p.schema==="tivvy.native-page-patch.v1"&&p.issueId===issue&&p.sourceVersion===43,"Wrong package or issue");
+  need(Array.isArray(p.pages)&&p.pages.length===3&&new Set(p.pages.map(x=>x.exportPage)).size===3,"Expected exactly three distinct pages");
+  need(p.assets&&Object.keys(p.assets).length===7,"Expected seven artwork assets");
+  for(const a of Object.values(p.assets)){
+   need(["image/png","image/jpeg","image/webp"].includes(a.mime)&&typeof a.name==="string"&&a.size>0&&a.size<10000000,"Invalid asset metadata");
+   const bytes=decode(a);need(bytes.length===a.size&&await sha(bytes)===a.sha256,"Asset checksum mismatch: "+a.name);
+  }
+  for(const p1 of p.pages){
+   const id=targets.get(p1.exportPage);need(id&&p1.before?.id===id&&p1.after?.id===id,"Unexpected page ID");
+   need(p1.before.layers?.length===1&&p1.before.layers[0].id==="map"&&p1.before.layers[0].locked===true,"Unexpected original layer content");
+   need(p1.after.name===p1.before.name&&p1.after.include===p1.before.include&&p1.after.source===p1.before.source&&p1.after.masterSource===p1.before.masterSource&&p1.after.mode==="editable","Unexpected page properties");
+   need(Array.isArray(p1.after.layers)&&p1.after.layers.length<=60&&new Set(p1.after.layers.map(l=>l.id)).size===p1.after.layers.length,"Invalid layers");
+   for(const l of p1.after.layers){if(l.src?.packageAsset)need(Object.hasOwn(p.assets,l.src.packageAsset),"Unknown packaged asset")}
+  }
+ }
+ function checkTargets(current){
+  need(current.issue.id===issue&&current.document.migrationState==="CLOUD_EDIT_TRIAL","Not the intended cloud working copy");
+  for(const p of pack.pages){const page=current.document.pages.find(x=>x.id===p.before.id);need(page&&JSON.stringify(page)===JSON.stringify(p.before),"Page "+p.exportPage+" has changed since v43. No changes made to programme; review before importing.")}
+ }
+ $("file").onchange=async()=>{if(busy)return;pack=null;uploaded.clear();$("apply").disabled=true;
+  try{const f=$("file").files[0];need(f&&f.size<16000000,"Select the supplied JSON package");const p=JSON.parse(await f.text());await checkPackage(p);pack=p;verified=false;say("Package verified: 3 native pages, 7 exact artwork files. Ready to install.");$("apply").disabled=false}catch(e){say("Package rejected: "+e.message)}
+ };
+ $("apply").onclick=async()=>{
+  if(!pack||busy||verified)return;busy=true;$("apply").disabled=true;$("file").disabled=true;let attempted=false,expected=null,hash=null;
+  try{
+   say("Checking latest cloud document and all three original page records...");
+   const current=await api(url);checkTargets(current);
+   for(const [key,a] of Object.entries(pack.assets)){
+    if(uploaded.has(key))continue;
+    say("Registering and checking original artwork: "+a.name);
+    const raw=decode(a),blob=new Blob([raw],{type:a.mime});
+    const u=await api("/api/library/assets",{method:"POST",headers:{"content-type":a.mime,"x-file-name":a.name,"x-original-sha256":a.sha256},body:blob});
+    need(u.byte_size===a.size&&/^[0-9a-f-]{36}$/.test(u.id),"Artwork registration not confirmed");
+    const response=await fetch("/api/library/assets/"+u.id+"/original",{credentials:"same-origin",cache:"no-store"});
+    need(response.ok,"Artwork read-back HTTP "+response.status);
+    const returned=new Uint8Array(await response.arrayBuffer());need(returned.length===a.size&&await sha(returned)===a.sha256,"Artwork read-back mismatch");
+    uploaded.set(key,{v3LibraryAsset:u.id,mime_type:a.mime,sha256:a.sha256,size:a.size});
+   }
+   const latest=await api(url+"/revision-state");need(latest.version===current.version,"Cloud changed during asset verification. No pages overwritten; recheck before retrying.");
+   const document=structuredClone(current.document);
+   for(const p of pack.pages){const replacement=structuredClone(p.after);for(const l of replacement.layers){if(l.src?.packageAsset)l.src=structuredClone(uploaded.get(l.src.packageAsset))}document.pages[document.pages.findIndex(x=>x.id===p.before.id)]=replacement}
+   const serialized=JSON.stringify(document);need(new TextEncoder().encode(serialized).length<2950000,"Document exceeds safe size");
+   expected=current.version+1;hash=await sha(new TextEncoder().encode(serialized));
+   say("Saving three pages as one protected revision. Other pages are unchanged.");attempted=true;
+   try{const result=await api(url,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({expected_version:current.version,document,summary:"Install native advert/photo layouts and team sheet · pages 25, 41, 55"})});need(result.version===expected,"Unexpected revision")}
+   catch(e){say("Save response uncertain. Checking the exact stored snapshot before making any further change...")}
+   const read=await api(url+"/revision-state?verify_version="+expected);
+   need(read.version===expected&&read.sha256===hash,"Saved revision could not be confirmed. Do not repeat the import blindly.");
+   verified=true;say("VERIFIED · CLOUD v"+read.version+" · Pages 25, 41 and 55 installed. Return to Designer and reopen the working copy. Check page 55 and confirm squads/officials before publication.");
+   $("back").href="/full-designer?issue="+issue;
+  }catch(e){say((attempted?"SAVE NOT VERIFIED: ":"IMPORT STOPPED: ")+e.message+(attempted?" Keep both recovery and package; inspect current cloud revision before retrying.":" Previously registered artwork remains in the library; no programme pages were changed."))}
+  finally{busy=false;$("file").disabled=attempted||verified;$("apply").disabled=attempted||verified||!pack}
+ };
+ })();
+ <\/script></html>`;
+ return new Response(html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}});
+}
+
 export default {
  async fetch(request,env){
   const url=new URL(request.url),path=url.pathname,method=request.method;
@@ -2160,6 +2236,7 @@ export default {
     if(path==="/cloud-import"&&method==="GET"&&allowed(role,"edit"))return cloudImportPortal();
     if(path==="/cloud-workspace"&&method==="GET"&&allowed(role,"read"))return cloudWorkspacePortal();
     if(path==="/full-designer"&&method==="GET"&&allowed(role,"edit"))return fullDesignerTrialPortal();
+    if(path==="/native-page-rebuild"&&method==="GET"&&allowed(role,"edit"))return nativePagePatchPortal();
     if(path==="/reference-migration"&&method==="GET"&&allowed(role,"edit"))return referenceMigrationPortal();
     if(path==="/full-editor-frame"&&method==="GET"&&allowed(role,"edit"))return originalFullEditorFrame(url,env);
     if(path==="/artwork-library"&&method==="GET"&&allowed(role,"read"))return assetLibraryPortal();

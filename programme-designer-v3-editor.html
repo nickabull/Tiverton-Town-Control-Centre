@@ -304,6 +304,7 @@ const DEFAULT=[
 ];
 const $=id=>document.getElementById(id),paper=$('paper');let layers,selected='heading',zoom=.85,drag=null;
 const multiSelected=new Set();
+const V3_EXPORT_ONLY=new URLSearchParams(location.search).get('exportOnly')==='1'&&new URLSearchParams(location.search).get('cloudTrial')==='1';
 const editorLayout=document.querySelector('.layout');
 const paneKey='tivvy-v3-ui-panels-v1';
 function updateEditorPanels(){
@@ -312,7 +313,7 @@ function updateEditorPanels(){
  $('toggleLayersPanel').textContent=hiddenLayers?'☰ SHOW LAYERS':'☰ LAYERS';
  $('toggleInspectorPanel').setAttribute('aria-pressed',String(!hiddenInspector));
  $('toggleInspectorPanel').textContent=hiddenInspector?'⚙ SHOW INSPECTOR':'⚙ INSPECTOR';
- try{localStorage.setItem(paneKey,JSON.stringify({hiddenLayers,hiddenInspector}))}catch(e){}
+ try{if(!V3_EXPORT_ONLY)localStorage.setItem(paneKey,JSON.stringify({hiddenLayers,hiddenInspector}))}catch(e){}
  requestAnimationFrame(()=>{if(typeof renderResizeOverlay==='function')renderResizeOverlay()});
 }
 $('toggleLayersPanel').onclick=()=>{editorLayout.classList.toggle('hide-layers');updateEditorPanels()};
@@ -509,7 +510,7 @@ function showExactNudgeGuides(){
  }
  displaySnapGuides(hitX,hitY);
 }
-const V3_PAGE_ID=new URLSearchParams(location.search).get('page')||'issue-20261114-p06';
+let V3_PAGE_ID=new URLSearchParams(location.search).get('page')||'issue-20261114-p06';
 // Cloud trial uses this *exact* V3 canvas but a separate per-issue browser namespace.
 // GitHub Pages original editor has no cloudIssue query, so its drafts remain unchanged.
 const V3_CLOUD_TRIAL=new URLSearchParams(location.search).get('cloudTrial')==='1';
@@ -536,7 +537,7 @@ function resetData(){
 }
 let initialDraftError=null,hasInitialDraft=false;
 try{
- const raw=localStorage.getItem(V3_STORE_KEY);
+ const raw=V3_EXPORT_ONLY?null:localStorage.getItem(V3_STORE_KEY);
  hasInitialDraft=raw!==null;
  const data=JSON.parse(raw||'null',v3Revive);
  layers=Array.isArray(data)&&data.length?data:null;
@@ -723,6 +724,7 @@ function historyCounter(){
  $('undo').textContent='↶ UNDO ('+undoStack.length+')';$('redo').textContent='↷ REDO ('+redoStack.length+')';
 }
 function save(key='edit'){
+ if(V3_EXPORT_ONLY)return;
  const next=v3Pack(),now=Date.now();
  if(next!==lastSavedSnapshot){
   if(!restoring){
@@ -790,7 +792,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 historyCounter();
-try{if(!localStorage.getItem(V3_STORE_KEY))localStorage.setItem(V3_STORE_KEY,v3Pack())}catch(e){}
+try{if(!V3_EXPORT_ONLY&&!localStorage.getItem(V3_STORE_KEY))localStorage.setItem(V3_STORE_KEY,v3Pack())}catch(e){}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&gt;','>':'&gt;','"':'&quot;'}[c]))}
 function renderInlineBold(node,raw){
  // Only a deliberately bounded **selection** becomes bold. Never interpret HTML.
@@ -1085,6 +1087,7 @@ async function loadOriginalTrace(){
  finally{traceLoading=false}
 }
 function updateTrace(){
+ if(V3_EXPORT_ONLY)return;
  paper.querySelectorAll('.v3-original-trace').forEach(el=>el.remove());
  paper.querySelectorAll('.artlayer[data-id="map"]').forEach(el=>{el.style.visibility=traceSettings.on&&!!traceURL?'hidden':''});
  if(!traceSettings.on)return;
@@ -1276,7 +1279,7 @@ div.addEventListener('pointermove',e=>{
 });
 div.addEventListener('pointerup',()=>{if(drag?.owner===l.id){const moved=drag.moved;drag=null;clearSnapGuides();if(moved)save('group-drag');refreshPanel();renderResizeOverlay()}});
 div.addEventListener('pointercancel',()=>{drag=null;clearSnapGuides()});
-paper.append(div)}updateTrace();refreshPanel();renderResizeOverlay()}
+paper.append(div)}if(!V3_EXPORT_ONLY){updateTrace();refreshPanel();renderResizeOverlay()}}
 function refreshBulkLayerTools(){
  const n=layers.length,locked=layers.filter(l=>!!l.locked).length,visible=layers.filter(l=>!l.hidden).length;
  $('lockAllLayers').disabled=locked===n;
@@ -1650,6 +1653,18 @@ document.querySelector('.stage').addEventListener('pointerdown',e=>{if(e.target=
 $('paper').addEventListener('pointerdown',e=>{if(e.target===paper)deselectLayers()});
 $('snapEnabled').addEventListener('change',clearSnapGuides);
 (async()=>{
+ if(V3_EXPORT_ONLY){
+  // Read-only renderer uses a deep clone of the pinned cloud snapshot. Never
+  // opens the draft database, saves a snapshot, or refreshes external scores.
+  window.tivvyRenderExportPage=(id,input)=>{
+   if(!Array.isArray(input)||!input.length||input.length>1200)throw Error('Invalid export layers');
+   V3_PAGE_ID=String(id);layers=JSON.parse(JSON.stringify(input),v3Revive);
+   if(layers.some(l=>l.type==='image'&&typeof l.src==='string'&&l.src.startsWith('__v3_builtin_')))throw Error('Missing embedded artwork');
+   selected='';multiSelected.clear();traceSettings.on=false;zoom=1;paper.style.transform='none';
+   paint();return paper;
+  };
+  return;
+ }
  await initializeDraftRecovery();
  if(!V3_CLOUD_TRIAL&&V3_PAGE_ID==='issue-20261114-p14'){
   const activeMatrix=ensureMatrix();updateMatrixSubtitle(activeMatrix.matrixDate);
@@ -1658,7 +1673,7 @@ $('snapEnabled').addEventListener('change',clearSnapGuides);
  window.parent.postMessage({type:'tivvy-v3-ready',pageId:V3_PAGE_ID,layerCount:layers.length},location.origin);
 })();
 
-window.addEventListener('message',event=>{if(event.origin!==location.origin)return;
+window.addEventListener('message',event=>{if(V3_EXPORT_ONLY||event.origin!==location.origin)return;
  if(V3_CLOUD_TRIAL&&event.data?.type==='tivvy-cloud-load'&&event.data.cloudIssue===V3_CLOUD_ISSUE&&event.data.pageId===V3_PAGE_ID){
   const input=event.data.layers;
   if(!Array.isArray(input)||input.length>1000)return;

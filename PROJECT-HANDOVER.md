@@ -1306,3 +1306,8 @@ Outstanding checklist (do not lose between conversations):
 - [ ] Thursday complete automated refresh, final pagination (55 included after preview, print multiple-of-four review), PDF export/proof; verify page selection/ranges and PNG export.
 
 This entry records requests only; no code, issue content or artwork changes. Batch 3 browser import confirmed by user, detailed fit/proof still pending.
+
+
+## 1 December 2026 · 22:30 GMT — rapid-edit cloud save investigation
+
+Batch 4 visible in user screenshot (v320; report, result and crest), but subsequent edits show 'Cloud confirmation unavailable: Storage service error; nothing was confirmed saved. Local recovery retained. Retrying safely in 60 seconds.' User reports this occurs during rapid editing. Cause not established. Prioritise investigation of existing debounce, single-flight save, queued dirty changes, local recovery durability, retry/backoff and server error logs/limits before altering code. Preserve optimistic concurrency and exact revision verification. User advised to download recovery and not reload until green. Stress-test rapid edits and cross-device conflicts before sign-off. No fix deployed in this step.

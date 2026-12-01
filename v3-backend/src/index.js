@@ -1651,7 +1651,12 @@ function fullDesignerTrialPortal(){
  #jumpPage{width:72px;background:#303238;color:white;border:1px solid #666;padding:7px}
  #navigation .jumpRow{display:flex;align-items:center;gap:5px;margin:6px 0}
  #navigation .jumpRow button{width:auto}
- #navigation{scroll-padding-top:90px}
+ #navigation{scroll-padding-top:165px}
+ #navSticky .pageManage{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0}
+ #navSticky .pageManage button{width:auto;padding:6px 3px;font-size:10px;font-weight:700}
+ #pageList .pageItem.floated{opacity:.68;border-style:dashed}
+ #pageList .pageItem.floated.active{opacity:1}
+ #pageCount{font-size:10px;color:#bbb;margin-top:5px}
  #navSticky{position:sticky;top:-10px;z-index:20;background:#202226;padding:8px 0;border-bottom:1px solid #555}
  #artInventory{max-height:85vh;width:min(900px,95vw);overflow:auto;background:#202226;color:white;border:2px solid #ffda00;padding:18px}
  #artInventory::backdrop{background:#000b}
@@ -1687,7 +1692,7 @@ function fullDesignerTrialPortal(){
  <div id="initial"><h2>Your original editing tools, without the old browser storage dependency</h2>
  <p>Open a previously created separate cloud working copy. The full V3 editor will appear unchanged, with its typography, rich text, layer controls, resizing and zoom. Changes are automatically sent to D1 with a read-back confirmation and local browser recovery.</p>
  <p style="margin-top:12px"><strong>Safe trial:</strong> your original GitHub Pages drafts and historical cloud archive are not changed. Reference PDF pages can be imported from the ORIGINAL ZIP using the REFERENCE PAGES link; native preview/tracing only activates after verified import. Brand-new embedded images still require cloud asset registration.</p></div>
- <div id="workspace"><aside id="navigation" hidden><div id="navSticky"><h2>PROGRAMME PAGES</h2><div class="jumpRow"><label for="jumpPage">JUMP TO</label><input id="jumpPage" type="number" min="1" step="1" placeholder="Page" aria-label="Jump to included programme page"><button id="jumpGo">GO</button></div><p style="font-size:10px;color:#bbb;margin-bottom:6px">↑ ↓ on page list · previews show current layers</p></div><div id="pageList"></div><details><summary style="cursor:pointer">Legacy page tools</summary><button id="convertLegacy" class="gold" disabled>USE ORIGINAL PAGE ARTWORK</button><p id="convertHint" style="font-size:11px;margin:6px 0"></p></details><h2>EDITORIAL CHECK · CURRENT PAGE</h2><div id="editorialWarnings" aria-live="polite"></div></aside><iframe id="frame" title="Original full V3 Designer trial" hidden></iframe></div>
+ <div id="workspace"><aside id="navigation" hidden><div id="navSticky"><h2>PROGRAMME PAGES</h2><div class="jumpRow"><label for="jumpPage">JUMP TO</label><input id="jumpPage" type="number" min="1" step="1" placeholder="Page" aria-label="Jump to included programme page"><button id="jumpGo">GO</button></div><div class="pageManage"><button type="button" id="renamePage" disabled>RENAME PAGE</button><button type="button" id="floatPage" disabled>FLOAT PAGE</button></div><p id="pageCount" aria-live="polite"></p><p style="font-size:10px;color:#bbb;margin-bottom:6px">↑ ↓ on page list · previews show current layers</p></div><div id="pageList"></div><details><summary style="cursor:pointer">Legacy page tools</summary><button id="convertLegacy" class="gold" disabled>USE ORIGINAL PAGE ARTWORK</button><p id="convertHint" style="font-size:11px;margin:6px 0"></p></details><h2>EDITORIAL CHECK · CURRENT PAGE</h2><div id="editorialWarnings" aria-live="polite"></div></aside><iframe id="frame" title="Original full V3 Designer trial" hidden></iframe></div>
  <dialog id="artworkDialog"><h2>TIVVY · ADD / REPLACE ARTWORK</h2><p id="artworkTarget"></p><div class="artRow"><button id="artNew" class="gold">UPLOAD NEW ARTWORK</button><button id="artExisting">SEARCH ARTWORK LIBRARY</button></div><section id="artUpload"><label>Original image <input id="artFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label><label>Artwork title<input id="artTitle" maxlength="160"></label><div class="artRow"><label>Category<select id="artCategory"><option>Promotional artwork</option><option>Match photograph</option><option>Player graphic</option><option>Sponsor advert</option><option>Club crest</option><option>Background / branding</option><option>Other</option></select></label><label>Photographer / artwork credit<input id="artCredit" maxlength="160"></label></div><label>Opponent / fixture<input id="artFixture" maxlength="180"></label><label>Description<textarea id="artDescription" maxlength="1200"></textarea></label><label>Search tags (comma separated)<input id="artTags" maxlength="600"></label></section><section id="artSearch" hidden><div class="artRow"><input id="artQuery" placeholder="Search titles, tags, credits…"><button id="artFind">SEARCH</button></div><div id="artworkResults"></div></section><label>Layer name in programme<input id="artLayerName" maxlength="90"></label><label id="artPlacementLabel">Placement<select id="artPlacement"><option value="auto">Automatic · A4 fills page</option><option value="full">Fit to full A4 page</option><option value="standard">Standard image layer</option></select></label><p id="artworkStatus" role="status"></p><div class="artRow"><button id="artInsert" class="gold">VERIFY &amp; INSERT</button><button id="artCancel">CANCEL</button></div></dialog>
  <dialog id="artInventory"><h2 style="color:#ffda00">ARTWORK INVENTORY · CURRENT PROGRAMME</h2><p>Review unique artwork references and suggested names from the pages and layers using them. No metadata or image bytes are changed by this review. Archived artwork needs separate safe library registration.</p><p id="artInventorySummary"></p><div id="artInventoryList"></div><p><button id="inventoryDownload" class="gold">DOWNLOAD METADATA REVIEW</button> <a href="/artwork-library" target="_blank" rel="noopener">Open Artwork Library</a> <button id="inventoryClose">CLOSE</button></p></dialog>
  <script>
@@ -1714,7 +1719,7 @@ function fullDesignerTrialPortal(){
   return inferred>=1&&inferred<=54?inferred:0;
  }
  function renderCloudStatus(){
-  const el=$("cloudStatus");$("backupNow").disabled=!copy;$("reviewArtwork").disabled=!copy;
+  const el=$("cloudStatus");$("backupNow").disabled=!copy;$("reviewArtwork").disabled=!copy;updatePageManagement();
   if(!copy){el.textContent="Cloud not opened";el.style.color="#ffd27d";return}
   const opt=Array.from($("working").options).find(o=>o.value===copy.issue.id);
   if(opt)opt.textContent=copy.issue.title+" · v"+copy.version;
@@ -1933,18 +1938,40 @@ function fullDesignerTrialPortal(){
   if(el.dataset.issue!==copy.issue.id||el.dataset.ids!==ids){
    previewObserver?.disconnect();el.replaceChildren();navButtons.clear();el.dataset.issue=copy.issue.id;el.dataset.ids=ids;
    previewObserver=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){const thumb=entry.target,p=copy?.document.pages.find(x=>x.id===thumb.dataset.page);if(p){thumb.dataset.loaded="yes";renderMini(thumb,p)}previewObserver.unobserve(thumb)}},{root:$("navigation"),rootMargin:"30px"}):null;
-   let n=0;for(const p of copy.document.pages){const button=document.createElement("button");button.type="button";button.className="pageItem";button.dataset.page=p.id;const thumb=document.createElement("span");thumb.className="miniPage";thumb.dataset.page=p.id;const label=document.createElement("span");label.textContent=(p.include!==false?String(++n)+". ":"EXCLUDED · ")+p.name;button.append(thumb,label);button.onclick=()=>void navigatePage(p.id,true);el.append(button);navButtons.set(p.id,button);if(previewObserver)previewObserver.observe(thumb)}
+   let n=0;for(const p of copy.document.pages){const button=document.createElement("button");button.type="button";button.className="pageItem";button.dataset.page=p.id;const thumb=document.createElement("span");thumb.className="miniPage";thumb.dataset.page=p.id;const label=document.createElement("span");label.className="pageLabel";label.textContent=(p.include!==false?String(++n)+". ":"FLOATED · ")+p.name;button.append(thumb,label);button.onclick=()=>void navigatePage(p.id,true);el.append(button);navButtons.set(p.id,button);if(previewObserver)previewObserver.observe(thumb)}
    $("jumpPage").max=String(n);
   }
-  for(const [id,button] of navButtons){button.classList.toggle("active",id===pageId);button.setAttribute("aria-current",id===pageId?"page":"false")}
+  let number=0;for(const p of copy.document.pages){const button=navButtons.get(p.id);if(!button)continue;const included=p.include!==false;button.classList.toggle("active",p.id===pageId);button.classList.toggle("floated",!included);button.setAttribute("aria-current",p.id===pageId?"page":"false");button.querySelector(".pageLabel").textContent=(included?String(++number)+". ":"FLOATED · ")+p.name}
+  $("jumpPage").max=String(number);updatePageManagement();
   const selected=navButtons.get(pageId);selected?.scrollIntoView({block:"nearest"});renderEditorialWarnings();updateLegacyControl();
  }
+ function updatePageManagement(){
+  const p=page(),can=!!p&&!blocked&&!conflictDetected&&!saving&&!artworkBusy;
+  $("renamePage").disabled=!can;$("floatPage").disabled=!can;
+  $("floatPage").textContent=p?.include===false?"INCLUDE IN PDF":"FLOAT PAGE";
+  if(copy){const included=copy.document.pages.filter(x=>x.include!==false).length;$("pageCount").textContent=included+" PDF pages · "+(copy.document.pages.length-included)+" floated"}else $("pageCount").textContent="";
+ }
+ async function changePageProperties(action){
+  const p=page();if(!p||blocked||conflictDetected||saving||artworkBusy||navBusy)return;
+  if(action==="rename"){
+   const input=prompt("Rename page (navigation label only):",p.name);if(input===null)return;
+   const name=input.trim().slice(0,160);if(!name||name===p.name)return;p.name=name;
+  }else if(action==="float"){
+   const including=p.include===false;
+   if(!including&&copy.document.pages.filter(x=>x.include!==false).length<=1){state("Keep at least one page included in the programme.","bad");return}
+   if(!confirm(including?"Include "+p.name+" in the PDF again at its existing position?":"Float "+p.name+"? It stays in the designer, but is excluded from the PDF page sequence."))return;
+   p.include=including;
+  }else return;
+  serial++;dirty=true;keepLocal();setPages();renderNavigation();state("Page properties changed · saving to cloud…");await save(false);
+ }
+ $("renamePage").onclick=()=>void changePageProperties("rename");$("floatPage").onclick=()=>void changePageProperties("float");
  function jumpPage(){const n=Number($("jumpPage").value),included=copy?.document.pages.filter(x=>x.include!==false)||[];if(!Number.isInteger(n)||n<1||n>included.length){state("Enter a programme page from 1 to "+included.length,"bad");return}void navigatePage(included[n-1].id,true)}
  $("jumpGo").onclick=jumpPage;$("jumpPage").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();jumpPage()}});
  $("pageList").addEventListener("keydown",e=>{if(!["ArrowUp","ArrowDown"].includes(e.key))return;const current=e.target.closest(".pageItem");if(!current)return;e.preventDefault();const ids=Array.from(navButtons.keys()),i=ids.indexOf(current.dataset.page),next=ids[i+(e.key==="ArrowUp"?-1:1)];if(next)void navigatePage(next,true)});
  function setPages(){
   const sel=$("pages");sel.replaceChildren();
-  let exportNo=0;copy.document.pages.forEach(p=>sel.add(new Option((p.include!==false?String(++exportNo)+". ":"EXCLUDED · ")+p.name,p.id)));
+  let exportNo=0;copy.document.pages.forEach(p=>sel.add(new Option((p.include!==false?String(++exportNo)+". ":"FLOATED · ")+p.name,p.id)));
+  if(copy.document.pages.some(p=>p.id===pageId))sel.value=pageId;
   sel.disabled=false;
  }
  function openPage(id){

@@ -1586,13 +1586,34 @@ async function originalFullEditorFrame(url,env){
  const upstream="https://raw.githubusercontent.com/nickabull/Tiverton-Town-Control-Centre/main/programme-designer-v3-editor.html";
  let res;try{res=await fetch(upstream,{cf:{cacheTtl:60}})}catch{return failure("Original V3 editor source temporarily unavailable",503)}
  if(!res.ok)return failure("Original V3 editor source not published: HTTP "+res.status,503);
- const html=await res.text();
+ let html=await res.text();
  if(html.length<100000||html.length>2500000||!html.includes("V3_CLOUD_TRIAL")||!html.includes("tivvy-v3-ready"))
   return failure("Full editor source failed integrity markers; refusing fallback renderer",503);
+ // The native editor references these two scripts relative to its original
+ // GitHub Pages URL. The protected Worker serves the HTML on another origin.
+ // Load only these exact repository-owned dependencies, before the editor,
+ // and fail closed if either is unavailable. Never render a partial draft.
+ const dependencies=[
+  {tag:'<script src="tivvy-results-matrix-layer.js?v=3.0.1-verified"></script>',file:"tivvy-results-matrix-layer.js",marker:"window.TivvyMatrix="},
+  {tag:'<script src="tivvy-v3-league-table-layer.js?v=3.6.5"></script>',file:"tivvy-v3-league-table-layer.js",marker:"window.TivvyV3Standings="}
+ ];
+ try{
+  const scripts=await Promise.all(dependencies.map(async d=>{
+   const response=await fetch("https://raw.githubusercontent.com/nickabull/Tiverton-Town-Control-Centre/main/"+d.file,{cf:{cacheTtl:60}});
+   if(!response.ok)throw Error("Renderer dependency unavailable: "+d.file);
+   const code=await response.text();
+   if(code.length<1000||code.length>200000||!code.includes(d.marker)||/<\/script/i.test(code))throw Error("Renderer dependency failed integrity checks: "+d.file);
+   return code;
+  }));
+  for(let i=0;i<dependencies.length;i++){
+   if(html.split(dependencies[i].tag).length!==2)throw Error("Native editor renderer dependency tag changed");
+   html=html.replace(dependencies[i].tag,()=>"<script>"+scripts[i]+"</script>");
+  }
+ }catch(e){return failure(String(e.message||e),503)}
  return new Response(html,{headers:{
   "content-type":"text/html; charset=utf-8","cache-control":"no-store",
   "x-content-type-options":"nosniff","referrer-policy":"no-referrer",
-  "content-security-policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
+  "content-security-policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://raw.githubusercontent.com/nickabull/Tiverton-Town-Get-Player-Info/main/assets/locked-crests/; connect-src 'self' https://nickabull.github.io/Tiverton-Town-Get-Results/; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
  }});
 }
 function fullDesignerTrialPortal(){
@@ -1919,7 +1940,7 @@ function fullDesignerTrialPortal(){
  }
  function openPage(id){
   if(!copy||!copy.document.pages.some(p=>p.id===id))return;
-  pageId=id;frameReady=false;loaded=false;$("pages").value=id;renderNavigation();
+  pageId=id;frameReady=false;loaded=false;$("frame").style.pointerEvents="";$("pages").value=id;renderNavigation();
   const pdfPage=sourcePdfPage(page());
   $("viewReference").disabled=!(pdfPage>=1&&pdfPage<=54&&referencePages.has(pdfPage));$("initial").hidden=true;$("frame").hidden=false;
   $("frame").src="/full-editor-frame?page="+encodeURIComponent(id)+"&cloudTrial=1&cloudIssue="+encodeURIComponent(copy.issue.id);
@@ -1977,7 +1998,7 @@ function fullDesignerTrialPortal(){
   }
   if(data.type==="tivvy-v3-ready"){frameReady=true;inject();return}
   if(data.type==="tivvy-cloud-loaded"){loaded=true;updateLegacyControl();state("Original full V3 editor loaded: "+page().name+". Edits will auto-save to cloud.");return}
-  if(data.type==="tivvy-cloud-load-error"){state("Full V3 page load failed: "+data.error,"bad");return}
+  if(data.type==="tivvy-cloud-load-error"){loaded=false;$("frame").style.pointerEvents="none";state("Full V3 page load failed: "+data.error+". Editing disabled for this page; saved layers retained.","bad");return}
   if(data.type==="tivvy-cloud-layer-snapshot"){
    if(!loaded)return;
    try{

@@ -42,7 +42,7 @@ jobs:
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           const source=fs.readFileSync('src/index.js','utf8');
-          for(const name of ['storagePortal','cloudImportPortal','cloudWorkspacePortal','assetLibraryPortal','activityLogPortal','sourcesHubPortal','fullDesignerTrialPortal','referenceMigrationPortal']){
+          for(const name of ['storagePortal','cloudImportPortal','cloudWorkspacePortal','assetLibraryPortal','activityLogPortal','sourcesHubPortal','fullDesignerTrialPortal','referenceMigrationPortal','nativePagePatchPortal']){
             const start=source.indexOf('function '+name+'()');
             if(start<0)throw Error('Missing protected portal '+name);
             const snippet=source.slice(start,source.indexOf('return new Response(html',start));
@@ -151,7 +151,7 @@ jobs:
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,req,fp,code,msg,headers,newurl):return None
           opener=urllib.request.build_opener(NoRedirect)
-          for route in ("/api/issues","/cloud-vault","/cloud-import","/cloud-workspace","/artwork-library","/activity-log","/source-hub","/api/library/assets","/api/activity","/api/sources/viv","/api/sources/live","/full-designer","/full-editor-frame","/reference-migration","/api/issues/work_missing/reference-pages"):
+          for route in ("/api/issues","/cloud-vault","/cloud-import","/cloud-workspace","/artwork-library","/activity-log","/source-hub","/api/library/assets","/api/activity","/api/sources/viv","/api/sources/live","/full-designer","/full-editor-frame","/reference-migration","/native-page-rebuild","/api/issues/work_missing/reference-pages"):
               req=urllib.request.Request(base+route,headers={"User-Agent":"tivvy-storage-deploy-smoke/1.0"})
               try:
                   resp=opener.open(req,timeout=20)

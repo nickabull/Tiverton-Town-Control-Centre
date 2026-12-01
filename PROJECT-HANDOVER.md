@@ -1289,3 +1289,20 @@ User confirmed prior installer accepted package but stopped on exact page 39 con
 ## 1 December 2026 — Darren preview batch 3
 
 User confirmed history batch installed at 21:25; formatting not signed off, missing white smudge and uneven heading gaps remain. User requests change-case toolbar (sentence, upper, lower, title case with rich text preservation and undo). Recovery revision 308 unsaved false. Darren's Google Doc 190a-CGz0v961RD0vHzyKN8yIf_mI9PvkQNgIOqT-byI retrieved in full from 19:07 email; 18 article paragraphs lightly proofread, 873 words, split 464/409 across existing included p49 and adjacent new native continuation v3-supermarine-preview-cont-20261205. Corrected Ryan byline to Darren (Ryan covered previous fixture), fixture, stale Bishops Cleeve watermark using existing verified Supermarine asset; hid obsolete ground photo, preserved original reference and all paint layers. Local package Tivvy-Darren-Preview-v308.json 41586 bytes, no assets. Simulated insertion verified all unrelated pages unchanged; included count 54 to 55 (print multiple-of-four needs review). Worker commit 2f951afa020cabb4c5795cd816928ab7cb566a8b adds scoped continuation profile, exact before/duplicate ID/optimistic revision/hash guards, checked JS syntax. Deployment runs [{"id":46756197327,"name":"Deploy Tivvy Programme storage (isolated)","status":"in_progress","conclusion":null,"html_url":"https://github.com/nickabull/Tiverton-Town-Control-Centre/actions/runs/46756197327"},{"id":46756195765,"name":"pages build and deployment","status":"in_progress","conclusion":null,"html_url":"https://github.com/nickabull/Tiverton-Town-Control-Centre/actions/runs/46756195765"}]. Actual browser fit/import pending; no direct issue writes. Last Time Out report not located; editorial inbox/master integration, grouping/close X/lexicon, dynamic opponent colours and spacing remain pending.
+
+
+## 1 December 2026 · 22:13 GMT — confirmed preview and consolidated backlog
+
+User confirmed Batch 3 two-page Darren preview worked great at 22:09. Batch 4 source supplied: Swindon Supermarine Report 241126(1).docx, Monday 23 November, 1–0 (Zach Rugman 60). Preserve Darren's historical references to then-forthcoming Hartpury match; light copy edits only. Awaiting latest green recovery; five existing Last Time Out targets, no new pages. Hide obsolete photos unless verified current match replacements available. 
+
+Outstanding checklist (do not lose between conversations):
+- [ ] Batch 4 report import and proof.
+- [ ] Drag-and-drop layer stack, frontmost at top; single-step forward/backward; retain existing extreme-order controls; undo, autosave, preserve lock/visibility/geometry and all artwork.
+- [ ] Change Case toolbar: sentence, uppercase, lowercase, title case, selection or whole box, preserve rich formatting and undo.
+- [ ] Consistent heading/body and paragraph spacing, proposed 6px and 12px heading transitions; review history formatting note.
+- [ ] Restore white smaller smudge and consistent opponent primary/secondary colours using same geometry; verify source assets, never overwrite originals.
+- [ ] Editorial warning panel permanent close X, grouped duplicates, football-specific verified lexicon.
+- [ ] Editorial Inbox and Master Automation: retrieve fixture-specific reports/previews/history/bios, source authorship, staged review, safe continuation pages, per-page refresh, preflight.
+- [ ] Thursday complete automated refresh, final pagination (55 included after preview, print multiple-of-four review), PDF export/proof; verify page selection/ranges and PNG export.
+
+This entry records requests only; no code, issue content or artwork changes. Batch 3 browser import confirmed by user, detailed fit/proof still pending.

@@ -126,8 +126,23 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install Wrangler
-        run: npm install --no-save wrangler@4
+      - name: Install Wrangler and pinned UK spelling dictionary
+        run: npm install --no-save wrangler@4 nspell@2.1.5 dictionary-en-gb@3.0.0
+      - name: Build shared British English lexicon
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import nspell from 'nspell';
+          import dictionary from 'dictionary-en-gb';
+          const spell=nspell(dictionary);
+          const words=[...new Set(Object.keys(spell.data).filter(w=>spell.correct(w)).map(w=>w.toLowerCase()))].sort();
+          const set=new Set(words);
+          for(const w of ['colour','football','solicitors','organisation','playing','matches'])if(!set.has(w))throw Error('Missing British dictionary word: '+w);
+          for(const w of ['solictors','qzxqzxqzx','definately'])if(set.has(w))throw Error('Unexpected spelling: '+w);
+          if(words.length<50000)throw Error('Dictionary incomplete');
+          fs.writeFileSync('src/editorial-lexicon.generated.js','export default '+JSON.stringify(words)+';\n');
+          console.log('Verified expanded UK lexicon: '+words.length+' entries');
+          JS
       - name: Generate isolated config only when required inputs are present
         env:
           CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

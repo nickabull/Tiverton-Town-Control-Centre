@@ -1730,8 +1730,8 @@ function fullDesignerTrialPortal(){
  function referenceUrl(n){const ref=referencePages.get(n);if(!ref)return null;return ref.original?.v3CloudAsset?sourceUrl(ref.original):"/api/issues/"+encodeURIComponent(copy.issue.id)+"/reference-pages/"+n;}
  function page(){return copy?.document.pages.find(x=>x.id===pageId)}
  function defaultMapOnly(layers){return Array.isArray(layers)&&layers.length===1&&layers[0].id==="map"&&layers[0].name==="Map Background"&&layers[0].type==="image"&&layers[0].locked===true&&layers[0].base===true}
- function legacyEligible(p){return !!p&&p.mode==="fixed"&&p.include!==false&&(!p.layers||p.layers.length===0||defaultMapOnly(p.layers))&&!!referenceUrl(sourcePdfPage(p))}
- function updateLegacyControl(){const eligible=legacyEligible(page());$("convertLegacy").disabled=!eligible||!loaded||blocked||saving||dirty;$("convertHint").textContent=eligible?"Fixed reference page: create one editable image layer from its exact archived JPEG.":"Only included fixed pages with no layers or just the locked default Map Background, and a mapped source, are eligible."}
+ function legacyEligible(p){return !!p&&["fixed","hybrid"].includes(p.mode)&&p.include!==false&&(!p.layers||p.layers.length===0||defaultMapOnly(p.layers))&&!!referenceUrl(sourcePdfPage(p))}
+ function updateLegacyControl(){const eligible=legacyEligible(page());$("convertLegacy").disabled=!eligible||!loaded||blocked||saving||dirty;$("convertHint").textContent=eligible?"Fixed or empty hybrid reference page: create one editable image layer from its exact archived JPEG.":"Only included fixed or hybrid pages with no layers or just the locked default Map Background, and a mapped source, are eligible."}
  $("convertLegacy").onclick=async()=>{
   if(!legacyEligible(page())||!loaded||blocked||saving||dirty)return;
   const target=page(),issue=copy.issue.id,version=copy.version,at=serial,n=sourcePdfPage(target),url=referenceUrl(n),ref=referencePages.get(n);

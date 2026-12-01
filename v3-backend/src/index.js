@@ -209,11 +209,20 @@ async function uploadAsset(env,actor,id,request){
   }catch(e){await env.ASSETS.delete(key);throw e}
   return json({ok:true,asset_id:assetId,mime_type:mime,byte_size:object.size},201);
 }
-async function getAsset(env,id,assetId){
+// Cache only immutable ID-addressed original images requested by our own
+// editor as image subresources. Verification/download requests and all
+// mutable document/reference metadata remain no-store.
+function isEditorImageRequest(request){
+ return request.headers.get("sec-fetch-dest")==="image"&&request.headers.get("sec-fetch-site")==="same-origin";
+}
+function artworkReadHeaders(mime,cacheImage=false){
+ return {"content-type":mime,"cache-control":cacheImage&&String(mime).startsWith("image/")?"private, max-age=300, must-revalidate":"private, no-store","vary":"Cookie, Sec-Fetch-Dest, Sec-Fetch-Site","x-content-type-options":"nosniff","content-disposition":"inline"};
+}
+async function getAsset(env,id,assetId,cacheImage=false){
  const asset=await env.DB.prepare("SELECT * FROM programme_assets WHERE id=? AND issue_id=?").bind(assetId,id).first();
  if(!asset)return failure("Asset not found",404);
  const result=await env.ASSETS.get(asset.r2_key);if(!result)return failure("Stored object missing",404);
- return new Response(result.body,{headers:{"content-type":asset.mime_type,"cache-control":"private, no-store","x-content-type-options":"nosniff","content-disposition":"inline"}});
+ return new Response(result.body,{headers:artworkReadHeaders(asset.mime_type,cacheImage)});
 }
 
 
@@ -277,12 +286,12 @@ async function libraryDetail(env,id){
  const item=await env.DB.prepare("SELECT * FROM asset_library WHERE id=?").bind(id).first();
  return item?item:null;
 }
-async function libraryOriginal(env,id){
+async function libraryOriginal(env,id,cacheImage=false){
  const item=await libraryDetail(env,id);
  if(!item||!["active","trash"].includes(item.status))return failure("Artwork unavailable",404);
  const object=await env.ASSETS.get(item.r2_key);
  if(!object)return failure("Original bytes not found",404);
- return new Response(object.body,{headers:{"content-type":item.mime_type,"cache-control":"private, no-store","x-content-type-options":"nosniff","content-disposition":"inline"}});
+ return new Response(object.body,{headers:artworkReadHeaders(item.mime_type,cacheImage&&item.status==="active")});
 }
 async function updateLibraryAsset(env,actor,id,request){
  const item=await libraryDetail(env,id);
@@ -2429,7 +2438,7 @@ export default {
    if(path==="/api/sources/live"&&method==="GET"&&allowed(role,"read"))return existingLiveSources(url);
    const lib=path.match(/^\/api\/library\/assets\/([0-9a-f-]{36})(?:\/(original))?$/);
    if(lib){
-    if(method==="GET"&&lib[2]==="original"&&allowed(role,"read"))return libraryOriginal(env,lib[1]);
+    if(method==="GET"&&lib[2]==="original"&&allowed(role,"read"))return libraryOriginal(env,lib[1],isEditorImageRequest(request));
     if(method==="PATCH"&&!lib[2]&&allowed(role,"edit"))return updateLibraryAsset(env,actor,lib[1],request);
    }
    if(path==="/api/me"&&method==="GET")return json({ok:true,email,role});
@@ -2492,7 +2501,7 @@ export default {
     return uploadAsset(env,actor,id,request);
    }
    const asset=section.match(/^assets\/([0-9a-f-]{36})$/);
-   if(asset&&method==="GET")return getAsset(env,id,asset[1]);
+   if(asset&&method==="GET")return getAsset(env,id,asset[1],isEditorImageRequest(request));
    return failure("Not found",404);
   }catch(e){
    if(e instanceof SyntaxError)return failure("Invalid JSON request",400);

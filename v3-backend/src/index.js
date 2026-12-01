@@ -1612,6 +1612,27 @@ function fullDesignerTrialPortal(){
  #workspace{display:flex;align-items:stretch}#navigation{width:245px;flex:0 0 245px;background:#202226;border-right:1px solid #555;padding:10px;max-height:calc(100vh - 114px);overflow:auto}#navigation[hidden]{display:none}#navigation button{width:100%;text-align:left;margin:2px 0;padding:7px}#navigation button.active{border-color:#ffda00;color:#ffda00}#navigation h2{font-size:13px;color:#ffda00;margin:8px 0}#navigation .warning{color:#ffd27d;font-size:12px}#frame{flex:1;min-width:0;width:100%;height:calc(100vh - 114px);min-height:600px;border:0;display:block}#frame[hidden]{display:none}
  #initial{max-width:800px;margin:70px auto;border:1px solid #56575d;padding:22px;border-radius:7px}
  #initial h2{color:#ffda00}a{color:#ffda00}
+ #pageList .pageItem{display:flex;align-items:center;gap:8px;min-height:70px}
+ .miniPage{width:42px;height:60px;flex:0 0 42px;position:relative;overflow:hidden;background:white;color:#111;border:1px solid #777}
+ .miniCanvas{position:absolute;width:595px;height:842px;transform:scale(.069);transform-origin:top left;overflow:hidden;background:white}
+ .miniCanvas div{position:absolute;overflow:hidden;white-space:pre-wrap}
+ .miniCanvas img{width:100%;height:100%;display:block}
+ .miniNote{font:9px system-ui;color:#555}
+ #jumpPage{width:72px;background:#303238;color:white;border:1px solid #666;padding:7px}
+ #navigation .jumpRow{display:flex;align-items:center;gap:5px;margin:6px 0}
+ #navigation .jumpRow button{width:auto}
+ #artworkDialog{width:min(760px,95vw);max-height:90vh;overflow:auto;background:#202226;color:#fff;border:2px solid #ffda00;border-radius:7px;padding:18px}
+ #artworkDialog::backdrop{background:#000b}
+ #artworkDialog h2{color:#ffda00;margin-top:0}
+ #artworkDialog label{display:block;margin:9px 0;font-weight:600}
+ #artworkDialog input:not([type=file]),#artworkDialog select,#artworkDialog textarea{width:100%;box-sizing:border-box;background:#141517;color:white;border:1px solid #777;padding:8px;margin-top:3px;font:inherit}
+ #artworkDialog textarea{min-height:65px}
+ #artworkDialog .artRow{display:flex;gap:8px;align-items:center}
+ #artworkDialog .artRow>*{flex:1}
+ #artworkResults{max-height:230px;overflow:auto}
+ #artworkResults button{display:block;width:100%;text-align:left;margin:4px 0}
+ #artworkResults button.chosen{border-color:#ffda00;color:#ffda00}
+ #artworkStatus{padding:10px 0;color:#ffd27d;white-space:pre-wrap}
  </style>
  <header><h1>FULL V3 DESIGNER · CLOUD TRIAL</h1><select id="working"><option value="">Choose separate cloud working copy</option></select>
  <button id="open">OPEN</button><select id="pages" disabled><option value="">Choose page</option></select>
@@ -1630,7 +1651,8 @@ function fullDesignerTrialPortal(){
  <div id="initial"><h2>Your original editing tools, without the old browser storage dependency</h2>
  <p>Open a previously created separate cloud working copy. The full V3 editor will appear unchanged, with its typography, rich text, layer controls, resizing and zoom. Changes are automatically sent to D1 with a read-back confirmation and local browser recovery.</p>
  <p style="margin-top:12px"><strong>Safe trial:</strong> your original GitHub Pages drafts and historical cloud archive are not changed. Reference PDF pages can be imported from the ORIGINAL ZIP using the REFERENCE PAGES link; native preview/tracing only activates after verified import. Brand-new embedded images still require cloud asset registration.</p></div>
- <div id="workspace"><aside id="navigation" hidden><h2>PROGRAMME PAGES</h2><button id="convertLegacy" class="gold" disabled>USE ORIGINAL PAGE ARTWORK</button><p id="convertHint" style="font-size:11px;margin:6px 0"></p><div id="pageList"></div><h2>EDITORIAL CHECK · CURRENT PAGE</h2><div id="editorialWarnings" aria-live="polite"></div></aside><iframe id="frame" title="Original full V3 Designer trial" hidden></iframe></div>
+ <div id="workspace"><aside id="navigation" hidden><h2>PROGRAMME PAGES</h2><button id="convertLegacy" class="gold" disabled>USE ORIGINAL PAGE ARTWORK</button><p id="convertHint" style="font-size:11px;margin:6px 0"></p><div class="jumpRow"><label for="jumpPage">JUMP TO</label><input id="jumpPage" type="number" min="1" step="1" placeholder="Page" aria-label="Jump to included programme page"><button id="jumpGo">GO</button></div><p style="font-size:10px;color:#bbb;margin-bottom:6px">↑ ↓ on page list · previews show current layers</p><div id="pageList"></div><h2>EDITORIAL CHECK · CURRENT PAGE</h2><div id="editorialWarnings" aria-live="polite"></div></aside><iframe id="frame" title="Original full V3 Designer trial" hidden></iframe></div>
+ <dialog id="artworkDialog"><h2>TIVVY · ADD / REPLACE ARTWORK</h2><p id="artworkTarget"></p><div class="artRow"><button id="artNew" class="gold">UPLOAD NEW ARTWORK</button><button id="artExisting">SEARCH ARTWORK LIBRARY</button></div><section id="artUpload"><label>Original image <input id="artFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label><label>Artwork title<input id="artTitle" maxlength="160"></label><div class="artRow"><label>Category<select id="artCategory"><option>Promotional artwork</option><option>Match photograph</option><option>Player graphic</option><option>Sponsor advert</option><option>Club crest</option><option>Background / branding</option><option>Other</option></select></label><label>Photographer / artwork credit<input id="artCredit" maxlength="160"></label></div><label>Opponent / fixture<input id="artFixture" maxlength="180"></label><label>Description<textarea id="artDescription" maxlength="1200"></textarea></label><label>Search tags (comma separated)<input id="artTags" maxlength="600"></label></section><section id="artSearch" hidden><div class="artRow"><input id="artQuery" placeholder="Search titles, tags, credits…"><button id="artFind">SEARCH</button></div><div id="artworkResults"></div></section><label>Layer name in programme<input id="artLayerName" maxlength="90"></label><p id="artworkStatus" role="status"></p><div class="artRow"><button id="artInsert" class="gold">VERIFY &amp; INSERT</button><button id="artCancel">CANCEL</button></div></dialog>
  <script>
  (()=>{"use strict";
  const $=id=>document.getElementById(id);
@@ -1639,6 +1661,8 @@ function fullDesignerTrialPortal(){
  let conflictDetected=false,remoteVersion=null,checkRunning=false;
  let pendingSave=null,retryDelay=2000,connectionWarning="",lastVerifiedAt="",conversionPageId="";
  const originalAssetRefs=new Map(),referencePages=new Map();
+ let artworkContext=null,artworkBusy=false,artworkMode="new",chosenArtwork=null,verifiedUpload=null,artworkSearchSerial=0,navBusy=false,previewObserver=null;
+ const navButtons=new Map();
  function sourcePdfPage(p){
   if(!p)return 0;
   if(p.matchContinuation)return 0;
@@ -1700,6 +1724,7 @@ function fullDesignerTrialPortal(){
   const data={type:"TIVVY_V3_CONFLICT_RECOVERY",exported_at:new Date().toISOString(),
    cloud_issue:copy.issue.id,expected_version:copy.version,observed_remote_version:remoteVersion,
    page_id:pageId,unsaved_changes:dirty,document:copy.document};
+  if(blocked||dirty){try{const raw=$("frame").contentWindow.v3Pack();if(typeof raw==="string")data.native_page_recovery=JSON.parse(raw)}catch{}}
   const blob=new Blob([JSON.stringify(data)],{type:"application/json"});
   const link=document.createElement("a"),url=URL.createObjectURL(blob);
   link.href=url;link.download="tivvy-unsaved-conflict-"+copy.issue.id+"-"+Date.now()+".json";
@@ -1846,7 +1871,40 @@ function fullDesignerTrialPortal(){
   }return out;
  }
  function renderEditorialWarnings(){const el=$("editorialWarnings");el.replaceChildren();const findings=editorialFindings(page());const summary=document.createElement("p");summary.textContent=findings.length?findings.length+" possible issues · review only":"No basic editorial warnings in editable text";el.append(summary);for(const f of findings){const item=document.createElement("p");item.className="warning";const word=document.createElement("u");word.textContent=f.word;item.append(document.createTextNode(f.layer+" · "),word,document.createTextNode(" — "+f.note));el.append(item)}}
- function renderNavigation(){const el=$("pageList");el.replaceChildren();$("navigation").hidden=!copy;if(!copy)return;let n=0;for(const p of copy.document.pages){const button=document.createElement("button");button.type="button";button.className=p.id===pageId?"active":"";button.textContent=(p.include!==false?String(++n)+". ":"EXCLUDED · ")+p.name;button.onclick=()=>{$("pages").value=p.id;void $("pages").onchange()};el.append(button)}renderEditorialWarnings();updateLegacyControl()}
+ function renderMini(el,p){
+  el.replaceChildren();const layers=(p.layers||[]).filter(l=>!l.hidden);
+  const reference=referenceUrl(sourcePdfPage(p));
+  if((!layers.length||defaultMapOnly(layers))&&reference){const im=document.createElement("img");im.src=reference;im.alt="Original PDF reference";im.style.cssText="width:100%;height:100%;object-fit:contain";el.append(im);el.title="Original PDF reference (not yet rebuilt)";return}
+  const canvas=document.createElement("div");canvas.className="miniCanvas";el.append(canvas);el.title="Current layer preview; complex tables and rich text are approximate";
+  for(const l of [...layers].sort((a,b)=>(Number(a.z)||0)-(Number(b.z)||0))){
+   const item=document.createElement("div");Object.assign(item.style,{left:(Number(l.x)||0)+"px",top:(Number(l.y)||0)+"px",width:Math.max(0,Number(l.w)||0)+"px",height:Math.max(0,Number(l.h)||0)+"px",zIndex:String(Number(l.z)||0),opacity:String(1-(Number(l.transparency)||0)/100),transform:"rotate("+(Number(l.rotate)||0)+"deg) scale("+((Number(l.scale)||100)/100)+")"});
+   if(l.type==="image"){const src=sourceUrl(l.src);if(typeof src==="string"&&src.startsWith("/api/")){const im=document.createElement("img");im.src=src;im.alt="";im.style.objectFit=["fill","contain","cover"].includes(l.fit)?l.fit:"contain";item.append(im)}}
+   else if(l.type==="shape"){item.style.background=l.fill||"#ffda00"}
+   else if(l.type==="text"){item.textContent=String(l.text||"");Object.assign(item.style,{fontFamily:"Antonio,Impact,Arial Narrow,sans-serif",fontSize:((Number(l.font)||18)*1.12)+"px",fontWeight:String(l.weight||400),color:l.color||"#111",textAlign:l.align||"left",lineHeight:String((Number(l.lineHeightPct)||117)/100),letterSpacing:(Number(l.letterSpacing)||0)+"px"})}
+   else{item.textContent=l.name||"Data layer";item.style.cssText+=";background:#f0e5a0;border:2px solid #777;color:#111;font:700 22px Arial;text-align:center"}
+   canvas.append(item);
+  }
+ }
+ function refreshMini(id){const button=navButtons.get(id),p=copy?.document.pages.find(x=>x.id===id);if(!button||!p)return;const el=button.querySelector(".miniPage");if(el?.dataset.loaded==="yes")renderMini(el,p)}
+ async function navigatePage(id,focus=false){
+  if(navBusy||artworkBusy||$("artworkDialog").open||!copy||id===pageId)return;
+  navBusy=true;try{$("pages").value=id;await $("pages").onchange();if(pageId===id){const btn=navButtons.get(id);btn?.scrollIntoView({block:"nearest"});if(focus)btn?.focus({preventScroll:true})}}finally{navBusy=false}
+ }
+ function renderNavigation(){
+  const el=$("pageList");$("navigation").hidden=!copy;if(!copy)return;
+  const ids=copy.document.pages.map(p=>p.id).join("|");
+  if(el.dataset.issue!==copy.issue.id||el.dataset.ids!==ids){
+   previewObserver?.disconnect();el.replaceChildren();navButtons.clear();el.dataset.issue=copy.issue.id;el.dataset.ids=ids;
+   previewObserver=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){const thumb=entry.target,p=copy?.document.pages.find(x=>x.id===thumb.dataset.page);if(p){thumb.dataset.loaded="yes";renderMini(thumb,p)}previewObserver.unobserve(thumb)}},{root:$("navigation"),rootMargin:"30px"}):null;
+   let n=0;for(const p of copy.document.pages){const button=document.createElement("button");button.type="button";button.className="pageItem";button.dataset.page=p.id;const thumb=document.createElement("span");thumb.className="miniPage";thumb.dataset.page=p.id;const label=document.createElement("span");label.textContent=(p.include!==false?String(++n)+". ":"EXCLUDED · ")+p.name;button.append(thumb,label);button.onclick=()=>void navigatePage(p.id,true);el.append(button);navButtons.set(p.id,button);if(previewObserver)previewObserver.observe(thumb)}
+   $("jumpPage").max=String(n);
+  }
+  for(const [id,button] of navButtons){button.classList.toggle("active",id===pageId);button.setAttribute("aria-current",id===pageId?"page":"false")}
+  const selected=navButtons.get(pageId);selected?.scrollIntoView({block:"nearest"});renderEditorialWarnings();updateLegacyControl();
+ }
+ function jumpPage(){const n=Number($("jumpPage").value),included=copy?.document.pages.filter(x=>x.include!==false)||[];if(!Number.isInteger(n)||n<1||n>included.length){state("Enter a programme page from 1 to "+included.length,"bad");return}void navigatePage(included[n-1].id,true)}
+ $("jumpGo").onclick=jumpPage;$("jumpPage").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();jumpPage()}});
+ $("pageList").addEventListener("keydown",e=>{if(!["ArrowUp","ArrowDown"].includes(e.key))return;const current=e.target.closest(".pageItem");if(!current)return;e.preventDefault();const ids=Array.from(navButtons.keys()),i=ids.indexOf(current.dataset.page),next=ids[i+(e.key==="ArrowUp"?-1:1)];if(next)void navigatePage(next,true)});
  function setPages(){
   const sel=$("pages");sel.replaceChildren();
   let exportNo=0;copy.document.pages.forEach(p=>sel.add(new Option((p.include!==false?String(++exportNo)+". ":"EXCLUDED · ")+p.name,p.id)));
@@ -1866,7 +1924,7 @@ function fullDesignerTrialPortal(){
   if(!WORK.test(id))throw Error("Only separate work_ trials can use this editor");
   const obj=await api(API+encodeURIComponent(id));
   if(obj.document.migrationState!=="CLOUD_EDIT_TRIAL")throw Error("The selected issue is not an independent cloud trial");
-  copy=obj;dirty=false;blocked=false;serial=0;pendingSave=null;retryDelay=2000;connectionWarning="";lastVerifiedAt=new Date().toLocaleTimeString("en-GB");conversionPageId="";$("frame").style.pointerEvents="";clearConflict();originalAssetRefs.clear();
+  $("pageList").dataset.issue="";copy=obj;dirty=false;blocked=false;serial=0;pendingSave=null;retryDelay=2000;connectionWarning="";lastVerifiedAt=new Date().toLocaleTimeString("en-GB");conversionPageId="";$("frame").style.pointerEvents="";clearConflict();originalAssetRefs.clear();
   referencePages.clear();
   for(const ref of copy.document.referencePages||[])if(ref.original?.v3CloudAsset)referencePages.set(Number(ref.page),ref);
   try{
@@ -1904,6 +1962,12 @@ function fullDesignerTrialPortal(){
   const data=e.data||{};
   if(data.cloudIssue&&data.cloudIssue!==copy.issue.id)return;
   if(data.pageId!==pageId)return;
+  if(data.type==="tivvy-cloud-artwork-picker"){openArtwork(data);return}
+  if(data.type==="tivvy-cloud-artwork-reference"){
+   const ref=data.asset;
+   if(ref&&/^[0-9a-f-]{36}$/.test(ref.v3LibraryAsset)&&typeof data.layerId==="string")originalAssetRefs.set(pageId+"|"+data.layerId,structuredClone(ref));
+   return
+  }
   if(data.type==="tivvy-v3-ready"){frameReady=true;inject();return}
   if(data.type==="tivvy-cloud-loaded"){loaded=true;updateLegacyControl();state("Original full V3 editor loaded: "+page().name+". Edits will auto-save to cloud.");return}
   if(data.type==="tivvy-cloud-load-error"){state("Full V3 page load failed: "+data.error,"bad");return}
@@ -1912,12 +1976,78 @@ function fullDesignerTrialPortal(){
    try{
     const result=fromEditor(JSON.parse(data.snapshot));
     if(JSON.stringify(page().layers||[])===JSON.stringify(result))return;
-    page().layers=result;serial++;dirty=true;updateLegacyControl();renderEditorialWarnings();const backed=keepLocal();
+    page().layers=result;serial++;dirty=true;refreshMini(pageId);updateLegacyControl();renderEditorialWarnings();const backed=keepLocal();
     state(backed?"Local recovery stored · cloud autosave pending…":"Local backup unavailable; cloud autosave pending…",backed?"":"bad");
     schedule();
    }catch(err){blocked=true;dirty=true;keepLocal();state("CLOUD SAVE BLOCKED: "+err.message,"bad")}
   }
  });
+ function artSay(message){$("artworkStatus").textContent=message}
+ function artMode(mode){
+  if(artworkBusy)return;artworkMode=mode;chosenArtwork=null;verifiedUpload=null;$("artUpload").hidden=mode!=="new";$("artSearch").hidden=mode!=="existing";$("artNew").classList.toggle("gold",mode==="new");$("artExisting").classList.toggle("gold",mode==="existing");artSay("");
+  if(mode==="existing")void searchArtwork()
+ }
+ async function searchArtwork(){
+  const token=++artworkSearchSerial;artSay("Searching protected library…");
+  try{const result=await api("/api/library/assets?q="+encodeURIComponent($("artQuery").value.trim()));if(token!==artworkSearchSerial||!$("artworkDialog").open||artworkMode!=="existing")return;
+   const el=$("artworkResults");el.replaceChildren();chosenArtwork=null;
+   for(const item of result.items||[]){if(!String(item.mime_type).startsWith("image/"))continue;const button=document.createElement("button");button.type="button";button.textContent=(item.title||item.original_filename)+" · "+(item.category||"Uncategorised")+(item.credit?" · "+item.credit:"");button.onclick=()=>{chosenArtwork=item;for(const b of el.querySelectorAll("button"))b.classList.toggle("chosen",b===button);if(!artworkContext.replaceId)$("artLayerName").value=item.title||item.original_filename;artSay("Selected "+(item.title||item.original_filename))};el.append(button)}
+   artSay(el.childElementCount+" matching images");
+  }catch(e){if(token===artworkSearchSerial)artSay("Library search unavailable: "+e.message)}
+ }
+ function openArtwork(data){
+  if(!loaded||blocked||conflictDetected||saving||artworkBusy){state("Artwork picker unavailable until current save is verified.","bad");return}
+  const replacement=data.replaceId?page().layers?.find(l=>l.id===data.replaceId):null;
+  if(data.replaceId&&(!replacement||replacement.type!=="image"||replacement.locked)){state("Select one unlocked image layer to replace.","bad");return}
+  artworkContext={issue:copy.issue.id,page:pageId,replaceId:replacement?.id||"",serial};
+  $("artworkTarget").textContent=(replacement?"Replace "+replacement.name+" on ":"Insert new artwork on ")+page().name;
+  for(const id of ["artTitle","artCredit","artFixture","artDescription","artTags","artQuery","artFile"])$(id).value="";
+  $("artLayerName").value=replacement?.name||"";$("artworkResults").replaceChildren();artMode("new");$("artworkDialog").showModal();
+ }
+ $("artNew").onclick=()=>artMode("new");$("artExisting").onclick=()=>artMode("existing");$("artFind").onclick=()=>void searchArtwork();
+ $("artQuery").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();void searchArtwork()}});
+ $("artFile").onchange=()=>{verifiedUpload=null;const f=$("artFile").files[0];if(f){const title=f.name.replace(/\\.[^.]+$/,"");if(!$("artTitle").value)$("artTitle").value=title;if(!$("artLayerName").value)$("artLayerName").value=title;artSay("Original file selected · "+f.size.toLocaleString()+" bytes")}};
+ $("artCancel").onclick=()=>{if(!artworkBusy)$("artworkDialog").close()};
+ $("artworkDialog").addEventListener("cancel",e=>{if(artworkBusy)e.preventDefault()});
+ async function hashBytes(raw){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)),x=>x.toString(16).padStart(2,"0")).join("")}
+ $("artInsert").onclick=async()=>{
+  if(artworkBusy||!artworkContext)return;const ctx=artworkContext;artworkBusy=true;
+  for(const id of ["artInsert","artCancel","artNew","artExisting","artFind","artFile"])$(id).disabled=true;
+  try{
+   if(copy.issue.id!==ctx.issue||pageId!==ctx.page||blocked||conflictDetected)throw Error("The page or cloud revision has changed");
+   if(dirty&&!await save(false))throw Error("Current edits must be verified before inserting artwork");
+   let ref;
+   if(artworkMode==="new"){
+    const f=$("artFile").files[0],title=$("artTitle").value.trim();if(!f||!title)throw Error("Choose an original image and enter its title");
+    if(!["image/png","image/jpeg","image/webp","image/gif","image/avif"].includes(f.type)||f.size<1||f.size>95000000)throw Error("Unsupported image or file over 95 MB");
+    const hash=await hashBytes(await f.arrayBuffer());
+    if(!verifiedUpload||verifiedUpload.sha256!==hash){
+     artSay("Uploading original bytes…");const u=await api("/api/library/assets",{method:"POST",headers:{"content-type":f.type,"x-file-name":f.name,"x-original-sha256":hash},body:f});
+     if(u.byte_size!==f.size||!/^[0-9a-f-]{36}$/.test(u.id))throw Error("Original upload not confirmed");
+     const response=await fetch("/api/library/assets/"+u.id+"/original",{credentials:"same-origin",cache:"no-store"});
+     if(!response.ok)throw Error("Original read-back HTTP "+response.status);
+     const bytes=await response.arrayBuffer();if(bytes.byteLength!==f.size||await hashBytes(bytes)!==hash)throw Error("Original artwork checksum mismatch");
+     verifiedUpload={v3LibraryAsset:u.id,mime_type:f.type,sha256:hash,size:f.size};
+    }
+    const fixture=$("artFixture").value.trim(),tags=$("artTags").value.split(",").map(x=>x.trim()).filter(Boolean);
+    if(fixture)tags.push(fixture.slice(0,50));
+    artSay("Saving artwork metadata…");await api("/api/library/assets/"+verifiedUpload.v3LibraryAsset,{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({action:"metadata",title,category:$("artCategory").value,credit:$("artCredit").value.trim(),description:($("artDescription").value.trim()+(fixture?"\\nFixture: "+fixture:"")).trim(),tags})});
+    ref=verifiedUpload;
+   }else{
+    const item=chosenArtwork;if(!item)throw Error("Select an image from the library");
+    artSay("Verifying original library image…");const response=await fetch("/api/library/assets/"+item.id+"/original",{credentials:"same-origin",cache:"no-store"});if(!response.ok)throw Error("Original image unavailable");
+    const raw=await response.arrayBuffer(),hash=await hashBytes(raw);if(raw.byteLength!==item.byte_size||(item.sha256&&hash!==item.sha256))throw Error("Stored original failed verification");
+    ref={v3LibraryAsset:item.id,mime_type:item.mime_type,sha256:hash,size:raw.byteLength};
+   }
+   if(copy.issue.id!==ctx.issue||pageId!==ctx.page||serial!==ctx.serial||blocked||conflictDetected||saving||dirty)throw Error("Page changed during artwork registration; original remains in library. Reopen picker.");
+   if(!await checkRemote())throw Error("Latest cloud revision could not be confirmed");
+   if(copy.issue.id!==ctx.issue||pageId!==ctx.page||serial!==ctx.serial||dirty||blocked||saving)throw Error("Page changed before insertion");
+   const name=$("artLayerName").value.trim()||$("artTitle").value.trim()||chosenArtwork?.title||"Artwork";
+   $("frame").contentWindow.postMessage({type:"tivvy-cloud-artwork-insert",cloudIssue:ctx.issue,pageId:ctx.page,replaceId:ctx.replaceId,asset:ref,layerName:name},location.origin);
+   $("artworkDialog").close();state("Original artwork verified · inserting native layer…");
+  }catch(e){artSay("Artwork not inserted: "+e.message+". Any registered original remains in the library.")}
+  finally{artworkBusy=false;for(const id of ["artInsert","artCancel","artNew","artExisting","artFind","artFile"])$(id).disabled=false}
+ };
  $("open").onclick=async()=>{try{if(dirty&&!await save(false))return;await loadWork($("working").value)}catch(e){state("Cannot open working copy: "+e.message,"bad")}};
  $("pages").onchange=async()=>{
   const target=$("pages").value;

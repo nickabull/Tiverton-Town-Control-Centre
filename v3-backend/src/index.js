@@ -1841,7 +1841,7 @@ function fullDesignerTrialPortal(){
     if(read.version!==expected||read.sha256!==p.hash){showConflict(read.version,"Cloud revision checksum did not match this tab's pending snapshot.");return false}
     copy.version=read.version;copy.issue=read.issue;pendingSave=null;connectionWarning="";retryDelay=2000;lastVerifiedAt=new Date().toLocaleTimeString("en-GB");
     if(p.at===serial){
-     copy.document=p.requested;dirty=false;try{localStorage.removeItem(storageKey())}catch{}
+     copy.document=p.requested;dirty=false;try{localStorage.removeItem(storageKey())}catch{};refreshMini(pageId)
      if(conversionPageId===pageId){reopen=pageId;conversionPageId=""}
      state("CLOUD AUTOSAVED & VERIFIED · v"+read.version+" · "+lastVerifiedAt,"good");return true;
     }
@@ -1976,7 +1976,7 @@ function fullDesignerTrialPortal(){
    try{
     const result=fromEditor(JSON.parse(data.snapshot));
     if(JSON.stringify(page().layers||[])===JSON.stringify(result))return;
-    page().layers=result;serial++;dirty=true;refreshMini(pageId);updateLegacyControl();renderEditorialWarnings();const backed=keepLocal();
+    page().layers=result;serial++;dirty=true;updateLegacyControl();renderEditorialWarnings();const backed=keepLocal();
     state(backed?"Local recovery stored · cloud autosave pending…":"Local backup unavailable; cloud autosave pending…",backed?"":"bad");
     schedule();
    }catch(err){blocked=true;dirty=true;keepLocal();state("CLOUD SAVE BLOCKED: "+err.message,"bad")}

@@ -1679,7 +1679,7 @@ function fullDesignerTrialPortal(){
  <button id="open">OPEN</button><select id="pages" disabled><option value="">Choose page</option></select>
  <button id="save" class="gold" disabled>SAVE CLOUD REVISION</button>
  <span id="cloudStatus" role="status" style="font-weight:700;color:#ffd27d">Cloud not opened</span><button id="backupNow" disabled>DOWNLOAD RECOVERY JSON</button><button id="refresh" disabled>RELOAD CLOUD COPY</button><button id="check" disabled>CHECK FOR OTHER EDITS</button>
- <button id="reviewArtwork" disabled>ARTWORK INVENTORY</button><a id="referenceMigrationLink" href="/reference-migration">REFERENCE PAGES</a>
+ <button id="downloadProgramme" class="gold" disabled>DOWNLOAD PROGRAMME</button><button id="reviewArtwork" disabled>ARTWORK INVENTORY</button><a id="referenceMigrationLink" href="/reference-migration">REFERENCE PAGES</a>
  <button id="viewReference" disabled>VIEW SOURCE PDF PAGE</button>
  <a href="/cloud-workspace">Previous cloud trial</a></header>
  <div id="state" role="status">Verifying cloud access and listing working copies…</div>
@@ -1719,7 +1719,7 @@ function fullDesignerTrialPortal(){
   return inferred>=1&&inferred<=54?inferred:0;
  }
  function renderCloudStatus(){
-  const el=$("cloudStatus");$("backupNow").disabled=!copy;$("reviewArtwork").disabled=!copy;updatePageManagement();
+  const el=$("cloudStatus");$("backupNow").disabled=!copy;$("reviewArtwork").disabled=!copy;$("downloadProgramme").disabled=!copy||dirty||saving||blocked||conflictDetected||!!pendingSave||!!connectionWarning;updatePageManagement();
   if(!copy){el.textContent="Cloud not opened";el.style.color="#ffd27d";return}
   const opt=Array.from($("working").options).find(o=>o.value===copy.issue.id);
   if(opt)opt.textContent=copy.issue.title+" · v"+copy.version;
@@ -2146,6 +2146,7 @@ function fullDesignerTrialPortal(){
   if(!referencePages.has(pdfPage)){state("Original PDF reference not migrated for page "+pdfPage,"bad");return}
   window.open(referenceUrl(pdfPage),"_blank","noopener,noreferrer");
  };
+ $("downloadProgramme").onclick=()=>{if(!copy||dirty||saving||blocked||conflictDetected||pendingSave||connectionWarning)return;window.open("/programme-export?issue="+encodeURIComponent(copy.issue.id)+"&version="+copy.version+"&page="+encodeURIComponent(pageId),"_blank","noopener,noreferrer")};
  $("check").onclick=async()=>{if(await checkRemote())state("No newer cloud revision found · current copy v"+copy.version,"good")};
  $("save").onclick=async()=>{
   if(conflictDetected){state("Conflict active. Export your unsaved copy and reload only after reviewing it.","bad");return}
@@ -2430,6 +2431,112 @@ function nativePagePatchPortal(){
  return new Response(html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}});
 }
 
+function programmeExportPortal(){
+ const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tivvy · Download programme</title>
+ <style>*{box-sizing:border-box}body{background:#18191b;color:#eee;font:15px system-ui,Arial;max-width:780px;margin:35px auto;padding:18px}h1,h2,a{color:#ffda00}section{padding:20px;background:#222428;border:1px solid #555;border-radius:6px;margin:18px 0}label{display:block;margin:10px 0}select,input,button{font:inherit;color:#eee;background:#303238;border:1px solid #777;border-radius:4px;padding:10px}input[type=text]{width:100%}button{cursor:pointer}button.gold{background:#ffda00;color:#111;font-weight:700;border-color:#ffda00}button:disabled{opacity:.45;cursor:default}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row label{margin:0}#status{white-space:pre-wrap;line-height:1.5;color:#ffd27d}#selection{color:#ddd;line-height:1.5}#preview{max-height:240px;overflow:auto;font-size:12px;line-height:1.5}.offscreen{position:fixed;left:-20000px;top:0;width:1200px;height:1300px;border:0;pointer-events:none}progress{width:100%}[hidden]{display:none!important}</style>
+ <h1>TIVVY · DOWNLOAD PROGRAMME</h1><p id="revision">Loading verified cloud revision…</p>
+ <section><label>File type <select id="format"><option value="pdf">PDF — native text / print</option><option value="png">PNG — individual images / ZIP</option></select></label>
+ <label id="qualityRow" hidden>PNG resolution <select id="quality"><option value="150">Digital · 150 dpi</option><option value="300">High resolution · 300 dpi</option></select></label>
+ <h2>Select pages</h2><div class="row"><label><input name="scope" type="radio" value="all" checked> All included</label><label><input name="scope" type="radio" value="current" id="currentRadio"> Current page</label><label><input name="scope" type="radio" value="custom"> Custom</label></div>
+ <label id="rangeRow" hidden>Page numbers or ranges, e.g. 1, 3, 5-8<input id="range" type="text" placeholder="1-5, 10, 12-14" maxlength="500"></label><p id="selection"></p><details><summary>Selected pages</summary><div id="preview"></div></details>
+ <p style="font-size:12px;color:#bbb">Floated pages are excluded. All numbers refer to the included PDF sequence. Export uses the saved revision; no artwork, edits or live scores are changed.</p>
+ <div class="row"><button id="prepare" class="gold" disabled>PREPARE EXPORT</button><button id="cancel" disabled>CANCEL</button><button id="print" class="gold" hidden>SAVE AS PDF</button><button id="download" class="gold" hidden>DOWNLOAD PNG</button></div><progress id="progress" hidden></progress><p id="status" role="status"></p></section>
+ <p id="note">PDF uses your browser’s Save as PDF dialog, A4 portrait, no margins and background graphics. PNG uses the native rendered layout; multiple pages are packaged as a ZIP. Proof the export before publication.</p><p><a href="/full-designer">Return to Designer</a></p>
+ <iframe id="renderer" class="offscreen" title="Read-only native page renderer"></iframe><iframe id="printFrame" class="offscreen" title="Prepared PDF pages"></iframe>
+ <script>
+ (()=>{"use strict";
+ const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),issue=params.get("issue")||"",version=Number(params.get("version")),current=params.get("page")||"";
+ let doc=null,included=[],busy=false,cancelled=false,prepared=null,activeURL="",fontPromise=null,renderReady=false;
+ const imageData=new Map(),MAX_BYTES=500000000;let cachedBytes=0;
+ function say(x){$("status").textContent=x}
+ function need(ok,msg){if(!ok)throw Error(msg)}
+ async function api(path){const r=await fetch(path,{credentials:"same-origin",cache:"no-store"});let j;try{j=await r.json()}catch{throw Error("HTTP "+r.status)}if(!r.ok||!j.ok)throw Error(j.error||"HTTP "+r.status);return j}
+ function scope(){return document.querySelector('input[name="scope"]:checked').value}
+ function selected(){
+  if(scope()==="all")return included.slice();
+  if(scope()==="current"){const p=included.find(x=>x.page.id===current);need(p,"The current page is floated or not included");return [p]}
+  const raw=$("range").value.trim();need(raw,"Enter a page number or range");
+  const set=new Set();for(const part of raw.split(",")){const m=part.trim().match(/^(\\d+)(?:\\s*[-–]\\s*(\\d+))?$/);need(m,"Invalid page selection: "+part);const first=Number(m[1]),last=Number(m[2]||m[1]);need(Number.isSafeInteger(first)&&Number.isSafeInteger(last)&&first>=1&&last>=first&&last<=included.length,"Use page numbers 1–"+included.length);for(let i=first;i<=last;i++)set.add(i)}
+  need(set.size,"No pages selected");return included.filter(x=>set.has(x.number))
+ }
+ function dispose(){prepared=null;$("print").hidden=true;$("download").hidden=true;if(activeURL){URL.revokeObjectURL(activeURL);activeURL=""}}
+ function update(){if(busy)return;dispose();$("rangeRow").hidden=scope()!=="custom";$("qualityRow").hidden=$("format").value!=="png";$("preview").replaceChildren();
+  try{const list=selected();$("selection").textContent=list.length+" page(s) selected · "+(doc.pages.length-included.length)+" floated records excluded";for(const p of list){const line=document.createElement("div");line.textContent=p.number+". "+p.page.name;$("preview").append(line)}$("prepare").disabled=!doc||!list.length;say("")}catch(e){$("selection").textContent=e.message;$("prepare").disabled=true}
+ }
+ function sourceURL(ref){if(typeof ref==="string")return ref;if(ref?.v3LibraryAsset)return "/api/library/assets/"+encodeURIComponent(ref.v3LibraryAsset)+"/original";if(ref?.v3CloudAsset)return "/api/issues/"+encodeURIComponent(doc.assetSourceIssueId||doc.derivedFromArchive||issue)+"/assets/"+encodeURIComponent(ref.v3CloudAsset);throw Error("Unknown artwork reference")}
+ function exportLayers(p){const visible=(p.layers||[]).filter(l=>!l.hidden);need(visible.length&&visible.some(l=>l.id!=="map"),"No visible content beyond the default background; review this page in Designer");return structuredClone(p.layers).map(l=>{if(l.type==="image")l.src=sourceURL(l.src);return l})}
+ function timed(p,ms,msg){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(msg)),ms)})]).finally(()=>clearTimeout(timer))}
+ async function loadRenderer(p){if(renderReady)return;const frame=$("renderer");await timed(new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=()=>reject(Error("Renderer unavailable"));frame.src="/full-editor-frame?cloudTrial=1&exportOnly=1&cloudIssue="+encodeURIComponent(issue)+"&page="+encodeURIComponent(p.id)}),45000,"Renderer load timed out");need(typeof frame.contentWindow.tivvyRenderExportPage==="function","Native read-only renderer not available; check latest deployment");renderReady=true}
+ async function waitImages(root){const images=[...root.querySelectorAll("img")].filter(x=>x.getClientRects().length&&getComputedStyleFor(x).visibility!=="hidden");await timed(Promise.all(images.map(async im=>{try{await im.decode()}catch{throw Error("Artwork failed to load: "+(im.alt||im.getAttribute("src")||"image").slice(0,100))}need(im.naturalWidth>0,"Blank image: "+im.alt)})),60000,"Artwork decoding timed out")}
+ function getComputedStyleFor(node){return node.ownerDocument.defaultView.getComputedStyle(node)}
+ function blobData(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)})}
+ async function imageURL(src){
+  if(src.startsWith("data:"))return src;
+  if(imageData.has(src))return imageData.get(src).data;
+  const url=new URL(src,location.href);need(url.origin===location.origin||url.href.startsWith("https://raw.githubusercontent.com/nickabull/Tiverton-Town-Get-Player-Info/main/assets/locked-crests/")||url.protocol==="blob:","Unexpected image source");
+  const res=await timed(fetch(url.href,{credentials:url.origin===location.origin?"same-origin":"omit"}),45000,"Artwork request timed out");need(res.ok,"Cannot embed artwork: HTTP "+res.status);const blob=await res.blob();need(blob.type.startsWith("image/"),"Artwork response is not an image");const data=await blobData(blob);
+  if(blob.size<=16000000){while(cachedBytes+blob.size>64000000&&imageData.size){const key=imageData.keys().next().value;cachedBytes-=imageData.get(key).size;imageData.delete(key)}imageData.set(src,{data,size:blob.size});cachedBytes+=blob.size}
+  return data
+ }
+ async function fontCSS(){
+  if(!fontPromise)fontPromise=(async()=>{const url="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&display=swap";const res=await timed(fetch(url),20000,"Antonio stylesheet timed out");need(res.ok,"Antonio font stylesheet unavailable");let css=await res.text();const links=[...new Set([...css.matchAll(/url\\((['"]?)(https:\\/\\/fonts\\.gstatic\\.com\\/[^)'"]+)\\1\\)/g)].map(m=>m[2]))];need(links.length,"Antonio font file URLs missing");for(const link of links){const r=await timed(fetch(link),20000,"Antonio font download timed out");need(r.ok,"Antonio font download failed");const blob=await r.blob();const data=await blobData(blob);css=css.split(link).join(data)}return css})();
+  return fontPromise
+ }
+ async function clonePage(p){
+  await loadRenderer(p.page);const win=$("renderer").contentWindow,root=win.tivvyRenderExportPage(p.page.id,exportLayers(p.page));
+  await timed(win.document.fonts.ready,25000,"Native fonts timed out");
+  need([...win.document.fonts].some(f=>f.family.replace(/['"]/g,"")==="Antonio"&&f.status==="loaded"),"Antonio font not loaded; refusing fallback typography");
+  await waitImages(root);
+  const clone=root.cloneNode(true);clone.removeAttribute("id");clone.style.transform="none";clone.style.position="absolute";clone.style.left="0";clone.style.top="0";
+  for(const n of clone.querySelectorAll("[hidden],.v3-original-trace,.snap-guide,.v3-resize-overlay,.v2-resize,.mx-handle"))n.remove();
+  for(const n of clone.querySelectorAll(".active"))n.classList.remove("active");
+  for(const n of clone.querySelectorAll("[contenteditable]"))n.removeAttribute("contenteditable");
+  const originalInputs=[...root.querySelectorAll('input[type="color"]')];const cloneInputs=[...clone.querySelectorAll('input[type="color"]')];
+  for(let i=0;i<cloneInputs.length;i++){const el=cloneInputs[i],sw=clone.ownerDocument.createElement("span");sw.className=el.className;sw.style.cssText=el.style.cssText;sw.style.backgroundColor=el.value||originalInputs[i]?.value||"#fff";sw.style.display="inline-block";el.replaceWith(sw)}
+  const imgs=[...clone.querySelectorAll("img")];for(const im of imgs){if(im.style.display==="none"){im.remove();continue}const raw=im.getAttribute("src")||"";need(raw,"Artwork source missing");const key=new URL(raw,win.location.href).href;const cached=imageData.get(key);im.src=cached?cached.data:await imageURL(key)}
+  const styles=[...win.document.querySelectorAll("style")].map(x=>x.textContent).join("\\n");
+  return {clone,styles}
+ }
+ const printCSS="@page{size:A4 portrait;margin:0}html,body{margin:0!important;padding:0!important;background:white!important;color:#111!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}#printPages{margin:0;padding:0}.exportSheet{position:relative;width:210mm;height:297mm;overflow:hidden;break-after:page;page-break-after:always;background:white}.exportSheet:last-child{break-after:auto;page-break-after:auto}#printPages .paper{position:absolute!important;left:0!important;top:0!important;width:595px!important;height:842px!important;transform:scale(1.33391,1.33316)!important;transform-origin:top left!important;box-shadow:none!important}#printPages .artlayer{outline:none!important}#printPages .mx-handle{display:none!important}";
+ function preparePrintDoc(css,fonts){const d=$("printFrame").contentDocument;d.open();d.write("<!doctype html><html><head><meta charset=utf-8><title>Tivvy programme</title></head><body><main id=printPages></main></body></html>");d.close();const style=d.createElement("style");style.textContent=fonts+"\\n"+css+"\\n"+printCSS;d.head.append(style);return d}
+ async function renderPNG(clone,css,fonts,dpi){
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("width","595");svg.setAttribute("height","842");svg.setAttribute("viewBox","0 0 595 842");
+  const foreign=document.createElementNS(svg.namespaceURI,"foreignObject");foreign.setAttribute("width","595");foreign.setAttribute("height","842");const wrap=document.createElementNS("http://www.w3.org/1999/xhtml","div");wrap.setAttribute("style","width:595px;height:842px;position:relative;overflow:hidden;background:white;color:#111");const style=document.createElementNS("http://www.w3.org/1999/xhtml","style");style.textContent=fonts+"\\n"+css+"\\n.paper{transform:none!important;left:0!important;top:0!important;box-shadow:none!important}.artlayer{outline:none!important}.mx-handle{display:none!important}";wrap.append(style,document.importNode(clone,true));foreign.append(wrap);svg.append(foreign);
+  const svgData=await blobData(new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml;charset=utf-8"}));const im=new Image();im.src=svgData;await timed(im.decode(),45000,"PNG renderer timed out");
+  const canvas=document.createElement("canvas");canvas.width=Math.round(210/25.4*dpi);canvas.height=Math.round(297/25.4*dpi);const ctx=canvas.getContext("2d");ctx.fillStyle="white";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);
+  const blob=await new Promise((resolve,reject)=>{try{canvas.toBlob(b=>b?resolve(b):reject(Error("PNG encoding failed")),"image/png")}catch(e){reject(e)}});canvas.width=canvas.height=1;return blob
+ }
+ const crcTable=Uint32Array.from({length:256},(_,n)=>{let c=n;for(let i=0;i<8;i++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;return c>>>0});
+ function crc32(bytes){let c=0xffffffff;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+ async function zipStore(files){let offset=0,centralSize=0;const chunks=[],central=[];
+  for(const f of files){const name=new TextEncoder().encode(f.name),raw=new Uint8Array(await f.blob.arrayBuffer()),crc=crc32(raw);const local=new Uint8Array(30+name.length),l=new DataView(local.buffer);l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x800,true);l.setUint32(14,crc,true);l.setUint32(18,raw.length,true);l.setUint32(22,raw.length,true);l.setUint16(26,name.length,true);local.set(name,30);chunks.push(local,f.blob);
+   const c=new Uint8Array(46+name.length),v=new DataView(c.buffer);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,0x800,true);v.setUint32(16,crc,true);v.setUint32(20,raw.length,true);v.setUint32(24,raw.length,true);v.setUint16(28,name.length,true);v.setUint32(42,offset,true);c.set(name,46);central.push(c);centralSize+=c.length;offset+=local.length+raw.length
+  }
+  const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,centralSize,true);v.setUint32(16,offset,true);return new Blob([...chunks,...central,end],{type:"application/zip"})
+ }
+ function toggleBusy(value){busy=value;$("prepare").disabled=value;$("cancel").disabled=!value;for(const el of document.querySelectorAll('input,select'))el.disabled=value;if(!value)$("currentRadio").disabled=!included.some(x=>x.page.id===current)}
+ $("prepare").onclick=async()=>{if(busy)return;dispose();let list;try{list=selected()}catch(e){say(e.message);return}const format=$("format").value,dpi=Number($("quality").value);cancelled=false;toggleBusy(true);$("progress").hidden=false;$("progress").max=list.length;$("progress").value=0;
+  try{say("Loading original Antonio typography…");const fonts=await fontCSS();let printDoc=null,printStyle=null,files=[],total=0;
+   for(let i=0;i<list.length;i++){need(!cancelled,"Export cancelled");const p=list[i];say("Rendering "+(i+1)+" / "+list.length+" · page "+p.number+" · "+p.page.name);try{const result=await clonePage(p);need(!cancelled,"Export cancelled");
+    if(format==="pdf"){if(!printDoc){printDoc=preparePrintDoc(result.styles,fonts);printStyle=result.styles}else if(result.styles!==printStyle){const style=printDoc.createElement("style");style.textContent=result.styles+"\\n"+printCSS;printDoc.head.append(style);printStyle=result.styles}const sheet=printDoc.createElement("section");sheet.className="exportSheet";sheet.append(printDoc.importNode(result.clone,true));printDoc.getElementById("printPages").append(sheet)}
+    else{const blob=await renderPNG(result.clone,result.styles,fonts,dpi);total+=blob.size;need(total<=MAX_BYTES,"PNG batch exceeds 500 MB; choose a smaller range");files.push({name:"Tivvy-v"+version+"-page-"+String(p.number).padStart(2,"0")+".png",blob})}
+   }catch(e){throw Error("Page "+p.number+" ("+p.page.name+"): "+e.message)}$("progress").value=i+1}
+   need(!cancelled,"Export cancelled");
+   if(format==="pdf"){await timed(printDoc.fonts.ready,30000,"Print fonts timed out");await waitImages(printDoc.getElementById("printPages"));need(printDoc.querySelectorAll(".exportSheet").length===list.length,"Print page count mismatch");prepared={format,count:list.length};$("print").hidden=false;say("Ready: "+list.length+" A4 pages from verified v"+version+". Click SAVE AS PDF, choose Save as PDF and enable background graphics.")}
+   else{const blob=files.length===1?files[0].blob:await zipStore(files);prepared={format,blob,name:files.length===1?files[0].name:"Tivvy-v"+version+"-PNG-"+files.length+"-pages.zip"};$("download").textContent=files.length===1?"DOWNLOAD PNG":"DOWNLOAD PNG ZIP";$("download").hidden=false;say("Ready: "+files.length+" PNG image(s) from verified v"+version+".")}
+  }catch(e){dispose();say("EXPORT STOPPED · "+e.message+". No programme changes made.");$("printFrame").contentDocument?.getElementById("printPages")?.replaceChildren()}
+  finally{toggleBusy(false);$("progress").hidden=true;imageData.clear();cachedBytes=0}
+ };
+ $("cancel").onclick=()=>{cancelled=true;say("Cancelling after current operation…")};
+ $("print").onclick=()=>{if(prepared?.format==="pdf")$("printFrame").contentWindow.print()};
+ $("download").onclick=()=>{if(prepared?.format!=="png")return;if(activeURL)URL.revokeObjectURL(activeURL);activeURL=URL.createObjectURL(prepared.blob);const a=document.createElement("a");a.href=activeURL;a.download=prepared.name;a.click()};
+ for(const el of document.querySelectorAll("input,select"))el.addEventListener(el.id==="range"?"input":"change",update);
+ (async()=>{try{need(/^work_[a-f0-9]{32}$/.test(issue)&&Number.isSafeInteger(version)&&version>0,"Open export from a verified working copy in Designer");const r=await api("/api/issues/"+encodeURIComponent(issue)+"/revisions/"+version);need(r.revision?.version===version&&r.document?.migrationState==="CLOUD_EDIT_TRIAL"&&Array.isArray(r.document.pages),"Invalid saved revision");doc=r.document;included=doc.pages.filter(p=>p.include!==false).map((page,i)=>({page,number:i+1}));need(included.length,"No included pages");$("revision").textContent="Verified cloud revision v"+version+" · "+included.length+" included pages";$("currentRadio").disabled=!included.some(x=>x.page.id===current);update()}catch(e){say("Cannot open export: "+e.message)}})();
+ })();
+ </script></html>`;
+ return new Response(html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://raw.githubusercontent.com/nickabull/Tiverton-Town-Get-Player-Info/main/assets/locked-crests/; frame-src 'self' about:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}});
+}
+
 export default {
  async fetch(request,env){
   const url=new URL(request.url),path=url.pathname,method=request.method;
@@ -2450,6 +2557,7 @@ export default {
     if(path==="/cloud-import"&&method==="GET"&&allowed(role,"edit"))return cloudImportPortal();
     if(path==="/cloud-workspace"&&method==="GET"&&allowed(role,"read"))return cloudWorkspacePortal();
     if(path==="/full-designer"&&method==="GET"&&allowed(role,"edit"))return fullDesignerTrialPortal();
+    if(path==="/programme-export"&&method==="GET"&&allowed(role,"edit"))return programmeExportPortal();
     if(path==="/native-page-rebuild"&&method==="GET"&&allowed(role,"edit"))return nativePagePatchPortal();
     if(path==="/reference-migration"&&method==="GET"&&allowed(role,"edit"))return referenceMigrationPortal();
     if(path==="/full-editor-frame"&&method==="GET"&&allowed(role,"edit"))return originalFullEditorFrame(url,env);

@@ -1279,3 +1279,8 @@ User confirmed batch 1 import successful at 20:59. Agreed dynamic opponent colou
 ## 1 December 2026 · 21:12 GMT — history installer correction
 
 User screenshot confirmed batch 2 rejected before applying, due to original mode validation. Actual package inspected: p39 introduction hybrid before and after; p41/p42 editable before and after. Worker b27db0406d37cee87f85d003c5060d81bd7a990b specifically permits hybrid mode only for history p39, retains editable requirement for other pages and all exact target, artwork, optimistic revision and hash guards. Worker and generated installer syntax passed. Same JSON can be retried once deployment succeeds; browser import not yet verified. No issue content or assets written.
+
+
+## 1 December 2026 · 21:17 GMT — history package rebased
+
+User confirmed prior installer accepted package but stopped on exact page 39 conflict. Recovery v244 unsaved false compared programmatically against v233 package: sole target difference was custom-1794929889736 Blue Paint Smudge locked true to false on p39; p41/p42 unchanged. Rebased exact before records and preserved unlocked paint in after record; new file Tivvy-Supermarine-History-v244.json, no assets. Worker fc8e3cdea38619789103a0ffbc14f507add0cb7c authorizes v244 for history profile only; exact record and other protections retained. Worker and generated installer syntax checked; deploy/browser import pending. No live issue writes performed.

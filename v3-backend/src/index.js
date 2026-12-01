@@ -141,6 +141,48 @@ function detailedDocumentAudit(before,after){
  return changes;
 }
 
+function editorialText(t,rules=[]){
+ const out=[],typos={"teh":"the","recieve":"receive","recieved":"received","recieving":"receiving","seperate":"separate","seperately":"separately","definately":"definitely","occured":"occurred","untill":"until","alot":"a lot","accomodation":"accommodation","acheive":"achieve","beleive":"believe","begining":"beginning","commited":"committed","embarass":"embarrass","enviroment":"environment","goverment":"government","happend":"happened","immediatly":"immediately","independant":"independent","knowlege":"knowledge","maintainance":"maintenance","neccessary":"necessary","noticable":"noticeable","occassion":"occasion","oportunity":"opportunity","oppurtunity":"opportunity","posession":"possession","prefered":"preferred","publically":"publicly","recomend":"recommend","refered":"referred","remeber":"remember","succesful":"successful","tommorow":"tomorrow","truely":"truly","wierd":"weird","writting":"writing","midfeilder":"midfielder","assit":"assist","goalkeepr":"goalkeeper","subsitute":"substitute","substitue":"substitute","attendence":"attendance","penatly":"penalty","solictors":"solicitors","commercail":"commercial"},names={"Louis Slough":"Louie Slough","Lewis Slough":"Louie Slough","Arron Wellington":"Aaron Wellington","Lewis Jagger Cane":"Louis Jagger Cane","Louie Jagger Cane":"Louis Jagger Cane","Josh Bisset":"Josh Bissett","Josh Bissette":"Josh Bissett","Corey Korner":"Corey Koerner","Corey Keorner":"Corey Koerner","Caleb Price Hall":"Caleb Pryce-Hall","Caleb Pryce Hall":"Caleb Pryce-Hall"};
+ for(const r of rules){if(r.kind==="name")names[r.term]=r.replacement}
+ const flag=(m,n,kind)=>{if(!rules.some(r=>r.kind==="accept"&&r.term===m[0]&&r.replacement===kind))out.push({word:m[0],note:n,kind,offset:m.index})};
+ for(const m of t.matchAll(/\b([a-z]{2,})(?:\s+\1)+\b/gi))flag(m,"Repeated word","repeat");
+ for(const m of t.matchAll(/\b[a-z]+\b/gi)){const v=Object.prototype.hasOwnProperty.call(typos,m[0].toLowerCase())?typos[m[0].toLowerCase()]:null;if(v)flag(m,"Possible spelling: "+v,"spelling")}
+ for(const [bad,good] of Object.entries(names)){const re=new RegExp("\\b"+bad.replace(/[.*+?^$(){}|[\]\\]/g,"\\$&")+"\\b","gi");for(const m of t.matchAll(re))flag(m,"Check approved name: "+good,"name")}
+ for(const m of t.matchAll(/ {2,}/g))flag(m,"Extra spaces in text","spacing");
+ for(const m of t.matchAll(/[ \t]+[,;:!?]/g))flag(m,"Space before punctuation","spacing");
+ return out;
+}
+
+async function editorialTables(env){
+ await env.DB.batch([
+ env.DB.prepare("CREATE TABLE IF NOT EXISTS editorial_dictionary (kind TEXT NOT NULL,term TEXT NOT NULL,replacement TEXT NOT NULL,actor TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(kind,term,replacement))"),
+ env.DB.prepare("CREATE TABLE IF NOT EXISTS editorial_overrides (issue_id TEXT NOT NULL,fingerprint TEXT NOT NULL,actor TEXT NOT NULL,reason TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(issue_id,fingerprint))")
+ ]);
+}
+async function editorialRules(env){await editorialTables(env);return (await env.DB.prepare("SELECT kind,term,replacement FROM editorial_dictionary ORDER BY created_at").all()).results}
+async function editorialReview(env,id,version){
+ const issue=await requireIssue(env,id);if(!issue||issue.current_version!==version)return null;
+ const rev=await env.DB.prepare("SELECT snapshot_json FROM issue_revisions WHERE issue_id=? AND version=?").bind(id,version).first();if(!rev)return null;
+ const rules=await editorialRules(env),overrides=new Set((await env.DB.prepare("SELECT fingerprint FROM editorial_overrides WHERE issue_id=?").bind(id).all()).results.map(x=>x.fingerprint));
+ const findings=[];let number=0;
+ for(const p of JSON.parse(rev.snapshot_json).pages){if(p.include===false)continue;number++;for(const l of p.layers||[]){if(l.type!=="text"||l.hidden||typeof l.text!=="string")continue;
+ for(const f of editorialText(l.text,rules)){const raw=JSON.stringify([p.id,l.id,l.text,f.kind,f.word,f.offset,f.note]);const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw));const fingerprint=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");findings.push({...f,fingerprint,overridden:overrides.has(fingerprint),blocking:f.kind!=="spacing",pageId:p.id,pageName:p.name,pageNumber:number,layerId:l.id,layer:l.name||l.id})}}}
+ const current=await requireIssue(env,id);if(current?.current_version!==version)return null;
+ return {ok:true,version,rules,findings,blocking:findings.filter(f=>f.blocking&&!f.overridden).length};
+}
+async function editorialAction(env,actor,id,request){
+ const input=await payload(request,8000);const review=await editorialReview(env,id,Number(input.version));if(!review)return failure("Cloud revision changed; reopen review",409);
+ const f=review.findings.find(x=>x.fingerprint===input.fingerprint);if(!f)return failure("Finding no longer exists",409);
+ const reason=String(input.reason||"").trim().slice(0,500);if(!reason)return failure("A reason is required");
+ if(input.action==="override"){
+ await env.DB.prepare("INSERT OR IGNORE INTO editorial_overrides(issue_id,fingerprint,actor,reason,created_at) VALUES (?,?,?,?,?)").bind(id,f.fingerprint,actor,reason,now()).run();
+ }else if(input.action==="remember"){
+ if(f.kind==="repeat"||f.kind==="spacing")return failure("Only spelling or name wording may be remembered");
+ await env.DB.prepare("INSERT OR IGNORE INTO editorial_dictionary(kind,term,replacement,actor,created_at) VALUES ('accept',?,?,?,?)").bind(f.word,f.kind,actor,now()).run();
+ }else return failure("Unknown editorial action");
+ return json({ok:true});
+}
+
 async function saveIssue(env,actor,issueId,request){
  const input=await payload(request);
  if(!Number.isSafeInteger(input.expected_version)||input.expected_version<1||!validDocument(input.document))return failure("Expected version and valid page document required");
@@ -1679,7 +1721,7 @@ function fullDesignerTrialPortal(){
  <button id="open">OPEN</button><select id="pages" disabled><option value="">Choose page</option></select>
  <button id="save" class="gold" disabled>SAVE CLOUD REVISION</button>
  <span id="cloudStatus" role="status" style="font-weight:700;color:#ffd27d">Cloud not opened</span><button id="backupNow" disabled>DOWNLOAD RECOVERY JSON</button><button id="refresh" disabled>RELOAD CLOUD COPY</button><button id="check" disabled>CHECK FOR OTHER EDITS</button>
- <button id="downloadProgramme" class="gold" disabled>DOWNLOAD PROGRAMME</button><button id="reviewArtwork" disabled>ARTWORK INVENTORY</button><a id="referenceMigrationLink" href="/reference-migration">REFERENCE PAGES</a>
+ <button id="downloadProgramme" class="gold" disabled>DOWNLOAD PROGRAMME</button><button id="proofOpen" disabled>EDITORIAL CHECK</button><button id="reviewArtwork" disabled>ARTWORK INVENTORY</button><a id="referenceMigrationLink" href="/reference-migration">REFERENCE PAGES</a>
  <button id="viewReference" disabled>VIEW SOURCE PDF PAGE</button>
  <a href="/cloud-workspace">Previous cloud trial</a></header>
  <div id="state" role="status">Verifying cloud access and listing working copies…</div>
@@ -1692,7 +1734,8 @@ function fullDesignerTrialPortal(){
  <div id="initial"><h2>Your original editing tools, without the old browser storage dependency</h2>
  <p>Open a previously created separate cloud working copy. The full V3 editor will appear unchanged, with its typography, rich text, layer controls, resizing and zoom. Changes are automatically sent to D1 with a read-back confirmation and local browser recovery.</p>
  <p style="margin-top:12px"><strong>Safe trial:</strong> your original GitHub Pages drafts and historical cloud archive are not changed. Reference PDF pages can be imported from the ORIGINAL ZIP using the REFERENCE PAGES link; native preview/tracing only activates after verified import. Brand-new embedded images still require cloud asset registration.</p></div>
- <div id="workspace"><aside id="navigation" hidden><div id="navSticky"><h2>PROGRAMME PAGES</h2><div class="jumpRow"><label for="jumpPage">JUMP TO</label><input id="jumpPage" type="number" min="1" step="1" placeholder="Page" aria-label="Jump to included programme page"><button id="jumpGo">GO</button></div><div class="pageManage"><button type="button" id="renamePage" disabled>RENAME PAGE</button><button type="button" id="floatPage" disabled>FLOAT PAGE</button></div><p id="pageCount" aria-live="polite"></p><p style="font-size:10px;color:#bbb;margin-bottom:6px">↑ ↓ on page list · previews show current layers</p></div><div id="pageList"></div><details><summary style="cursor:pointer">Legacy page tools</summary><button id="convertLegacy" class="gold" disabled>USE ORIGINAL PAGE ARTWORK</button><p id="convertHint" style="font-size:11px;margin:6px 0"></p></details><h2>EDITORIAL CHECK · CURRENT PAGE</h2><div id="editorialWarnings" aria-live="polite"></div></aside><iframe id="frame" title="Original full V3 Designer trial" hidden></iframe></div>
+ <div id="workspace"><aside id="navigation" hidden><div id="navSticky"><h2>PROGRAMME PAGES</h2><div class="jumpRow"><label for="jumpPage">JUMP TO</label><input id="jumpPage" type="number" min="1" step="1" placeholder="Page" aria-label="Jump to included programme page"><button id="jumpGo">GO</button></div><div class="pageManage"><button type="button" id="renamePage" disabled>RENAME PAGE</button><button type="button" id="floatPage" disabled>FLOAT PAGE</button></div><p id="pageCount" aria-live="polite"></p><p style="font-size:10px;color:#bbb;margin-bottom:6px">↑ ↓ on page list · previews show current layers</p></div><div id="pageList"></div><details><summary style="cursor:pointer">Legacy page tools</summary><button id="convertLegacy" class="gold" disabled>USE ORIGINAL PAGE ARTWORK</button><p id="convertHint" style="font-size:11px;margin:6px 0"></p></details><h2>EDITORIAL CHECK · CURRENT PAGE</h2><label><input type="checkbox" id="proofLines" checked> Red underlines</label><div id="editorialWarnings" aria-live="polite"></div></aside><iframe id="frame" title="Original full V3 Designer trial" hidden></iframe></div>
+ <dialog id="proofDialog" style="max-width:850px;width:90vw;max-height:80vh;overflow:auto"><h2>EDITORIAL HEALTH CHECK · WHOLE PROGRAMME</h2><p id="proofSummary"></p><button id="proofClose">CLOSE</button><div id="proofResults"></div></dialog>
  <dialog id="artworkDialog"><h2>TIVVY · ADD / REPLACE ARTWORK</h2><p id="artworkTarget"></p><div class="artRow"><button id="artNew" class="gold">UPLOAD NEW ARTWORK</button><button id="artExisting">SEARCH ARTWORK LIBRARY</button></div><section id="artUpload"><label>Original image <input id="artFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label><label>Artwork title<input id="artTitle" maxlength="160"></label><div class="artRow"><label>Category<select id="artCategory"><option>Promotional artwork</option><option>Match photograph</option><option>Player graphic</option><option>Sponsor advert</option><option>Club crest</option><option>Background / branding</option><option>Other</option></select></label><label>Photographer / artwork credit<input id="artCredit" maxlength="160"></label></div><label>Opponent / fixture<input id="artFixture" maxlength="180"></label><label>Description<textarea id="artDescription" maxlength="1200"></textarea></label><label>Search tags (comma separated)<input id="artTags" maxlength="600"></label></section><section id="artSearch" hidden><div class="artRow"><input id="artQuery" placeholder="Search titles, tags, credits…"><button id="artFind">SEARCH</button></div><div id="artworkResults"></div></section><label>Layer name in programme<input id="artLayerName" maxlength="90"></label><label id="artPlacementLabel">Placement<select id="artPlacement"><option value="auto">Automatic · A4 fills page</option><option value="full">Fit to full A4 page</option><option value="standard">Standard image layer</option></select></label><p id="artworkStatus" role="status"></p><div class="artRow"><button id="artInsert" class="gold">VERIFY &amp; INSERT</button><button id="artCancel">CANCEL</button></div></dialog>
  <dialog id="artInventory"><h2 style="color:#ffda00">ARTWORK INVENTORY · CURRENT PROGRAMME</h2><p>Review unique artwork references and suggested names from the pages and layers using them. No metadata or image bytes are changed by this review. Archived artwork needs separate safe library registration.</p><p id="artInventorySummary"></p><div id="artInventoryList"></div><p><button id="inventoryDownload" class="gold">DOWNLOAD METADATA REVIEW</button> <a href="/artwork-library" target="_blank" rel="noopener">Open Artwork Library</a> <button id="inventoryClose">CLOSE</button></p></dialog>
  <script>
@@ -1903,16 +1946,37 @@ function fullDesignerTrialPortal(){
   })();
   return savePromise;
  }
- function editorialFindings(p){
-  const out=[];const typo={teh:"the",recieve:"receive",recieved:"received",seperate:"separate",definately:"definitely",occured:"occurred",untill:"until",alot:"a lot",accomodation:"accommodation",acheive:"achieve",beleive:"believe",begining:"beginning",commited:"committed",knowlege:"knowledge",neccessary:"necessary",posession:"possession",recomend:"recommend",succesful:"successful",tommorow:"tomorrow",midfeilder:"midfielder",goalkeepr:"goalkeeper",subsitute:"substitute",attendence:"attendance",penatly:"penalty",solictors:"solicitors",commercail:"commercial"};
-  for(const l of p?.layers||[]){if(l.type!=="text"||l.hidden||typeof l.text!=="string")continue;const t=l.text;const flag=(m,n)=>out.push({layer:l.name||l.id,word:m[0],note:n});
-   for(const m of t.matchAll(/\\b([a-z]{2,})(?:\\s+\\1)+\\b/gi))flag(m,"Repeated word");
-   for(const m of t.matchAll(/\\b[a-z]+\\b/gi)){const v=typo[m[0].toLowerCase()];if(v)flag(m,"Possible spelling: "+v)}
-   for(const m of t.matchAll(/\\bArron\\s+Wellington\\b/gi))flag(m,"Check approved name: Aaron Wellington");
-   for(const m of t.matchAll(/[ \\t]+[,;:!?]/g))flag(m,"Space before punctuation");
-  }return out;
+
+ let proofRules=[],proofReview=null,proofObserver=null,proofFrame=0;
+ function editorialText(t,rules=[]){
+ const out=[],typos={"teh":"the","recieve":"receive","recieved":"received","recieving":"receiving","seperate":"separate","seperately":"separately","definately":"definitely","occured":"occurred","untill":"until","alot":"a lot","accomodation":"accommodation","acheive":"achieve","beleive":"believe","begining":"beginning","commited":"committed","embarass":"embarrass","enviroment":"environment","goverment":"government","happend":"happened","immediatly":"immediately","independant":"independent","knowlege":"knowledge","maintainance":"maintenance","neccessary":"necessary","noticable":"noticeable","occassion":"occasion","oportunity":"opportunity","oppurtunity":"opportunity","posession":"possession","prefered":"preferred","publically":"publicly","recomend":"recommend","refered":"referred","remeber":"remember","succesful":"successful","tommorow":"tomorrow","truely":"truly","wierd":"weird","writting":"writing","midfeilder":"midfielder","assit":"assist","goalkeepr":"goalkeeper","subsitute":"substitute","substitue":"substitute","attendence":"attendance","penatly":"penalty","solictors":"solicitors","commercail":"commercial"},names={"Louis Slough":"Louie Slough","Lewis Slough":"Louie Slough","Arron Wellington":"Aaron Wellington","Lewis Jagger Cane":"Louis Jagger Cane","Louie Jagger Cane":"Louis Jagger Cane","Josh Bisset":"Josh Bissett","Josh Bissette":"Josh Bissett","Corey Korner":"Corey Koerner","Corey Keorner":"Corey Koerner","Caleb Price Hall":"Caleb Pryce-Hall","Caleb Pryce Hall":"Caleb Pryce-Hall"};
+ for(const r of rules){if(r.kind==="name")names[r.term]=r.replacement}
+ const flag=(m,n,kind)=>{if(!rules.some(r=>r.kind==="accept"&&r.term===m[0]&&r.replacement===kind))out.push({word:m[0],note:n,kind,offset:m.index})};
+ for(const m of t.matchAll(/\\b([a-z]{2,})(?:\\s+\\1)+\\b/gi))flag(m,"Repeated word","repeat");
+ for(const m of t.matchAll(/\\b[a-z]+\\b/gi)){const v=Object.prototype.hasOwnProperty.call(typos,m[0].toLowerCase())?typos[m[0].toLowerCase()]:null;if(v)flag(m,"Possible spelling: "+v,"spelling")}
+ for(const [bad,good] of Object.entries(names)){const re=new RegExp("\\\\b"+bad.replace(/[.*+?^$(){}|[\\]\\\\]/g,"\\\\SCANNER")+"\\\\b","gi");for(const m of t.matchAll(re))flag(m,"Check approved name: "+good,"name")}
+ for(const m of t.matchAll(/ {2,}/g))flag(m,"Extra spaces in text","spacing");
+ for(const m of t.matchAll(/[ \\t]+[,;:!?]/g))flag(m,"Space before punctuation","spacing");
+ return out;
+}
+ function editorialFindings(p){const out=[];for(const l of p?.layers||[]){if(l.type!=="text"||l.hidden||typeof l.text!=="string")continue;for(const f of editorialText(l.text,proofRules))out.push({...f,layer:l.name||l.id,layerId:l.id,pageId:p.id})}return out}
+ function activeFinding(f){return !proofReview?.findings.some(x=>x.overridden&&x.pageId===f.pageId&&x.layerId===f.layerId&&x.word===f.word&&x.offset===f.offset&&x.kind===f.kind&&x.note===f.note)||dirty||saving}
+ function paintEditorialHighlights(){
+ if(!loaded)return;try{const win=$("frame").contentWindow,doc=win.document;if(!win.CSS?.highlights||!win.Highlight)return;
+ if(!doc.getElementById("tivvy-editorial-highlight-style")){const style=doc.createElement("style");style.id="tivvy-editorial-highlight-style";style.textContent="::highlight(tivvy-proof){text-decoration:underline wavy #e00020;text-decoration-thickness:1.5px}";doc.head.append(style)}
+ const ranges=[];if($("proofLines").checked)for(const layer of doc.querySelectorAll(".artlayer:not([hidden]) .textbox")){
+ const parent=layer.closest(".artlayer");if(!parent)continue;const walker=doc.createTreeWalker(layer,win.NodeFilter.SHOW_TEXT),nodes=[];let node,t="";
+ while((node=walker.nextNode())){nodes.push({node,start:t.length,end:t.length+node.data.length});t+=node.data}
+ for(const f of editorialText(t,proofRules)){if(f.kind==="spacing"||!activeFinding({...f,pageId,layerId:parent.dataset.id}))continue;const a=nodes.find(x=>x.start<=f.offset&&x.end>f.offset),b=nodes.find(x=>x.start<f.offset+f.word.length&&x.end>=f.offset+f.word.length);if(!a||!b)continue;const range=doc.createRange();range.setStart(a.node,f.offset-a.start);range.setEnd(b.node,f.offset+f.word.length-b.start);ranges.push(range)}
+ }win.CSS.highlights.set("tivvy-proof",new win.Highlight(...ranges))}catch(e){console.warn("Editorial highlights unavailable",e)}
  }
- function renderEditorialWarnings(){const el=$("editorialWarnings");el.replaceChildren();const findings=editorialFindings(page());const summary=document.createElement("p");summary.textContent=findings.length?findings.length+" possible issues · review only":"No basic editorial warnings in editable text";el.append(summary);for(const f of findings){const item=document.createElement("p");item.className="warning";const word=document.createElement("u");word.textContent=f.word;item.append(document.createTextNode(f.layer+" · "),word,document.createTextNode(" — "+f.note));el.append(item)}}
+ function observeEditorial(){try{proofObserver?.disconnect();const paper=$("frame").contentDocument.getElementById("paper");if(!paper)return;proofObserver=new MutationObserver(()=>{cancelAnimationFrame(proofFrame);proofFrame=requestAnimationFrame(paintEditorialHighlights)});proofObserver.observe(paper,{childList:true,subtree:true,characterData:true});paintEditorialHighlights()}catch{}}
+ async function jumpEditorial(f){$("proofDialog").close();if(f.pageId!==pageId)await navigatePage(f.pageId,true);if(f.pageId!==pageId)return;const deadline=Date.now()+12000;while(!loaded&&Date.now()<deadline)await new Promise(r=>setTimeout(r,100));if(!loaded||f.pageId!==pageId)return;try{const el=[...$("frame").contentDocument.querySelectorAll(".artlayer")].find(x=>x.dataset.id===f.layerId);if(el){el.scrollIntoView({block:"center",inline:"center"});el.animate([{outline:"3px solid #e00020"},{outline:"3px solid transparent"}],{duration:2000})}}catch{}}
+ function findingRow(f,whole){const item=document.createElement("p");item.className="warning";const word=document.createElement("u");word.textContent=f.word.trim()||"(spaces)";item.append(document.createTextNode((whole?"Page "+f.pageNumber+" · "+f.pageName+" · ":"")+f.layer+" · "),word,document.createTextNode(" — "+f.note+(f.overridden?" · OVERRIDDEN":"")+" "));const go=document.createElement("button");go.textContent="JUMP TO TEXT";go.onclick=()=>void jumpEditorial(f);item.append(go);
+ if(whole&&!f.overridden)for(const action of ["override",...(f.kind==="name"||f.kind==="spelling"?["remember"]:[])]){const b=document.createElement("button");b.textContent=action==="override"?"OVERRIDE ONCE":"REMEMBER APPROVED WORDING";b.onclick=async()=>{const reason=prompt(action==="remember"?"Approve this exact wording for future editions? Give reason:":"Reason for overriding this occurrence:");if(!reason?.trim())return;try{b.disabled=true;await api(API+encodeURIComponent(copy.issue.id)+"/editorial",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({version:copy.version,fingerprint:f.fingerprint,action,reason})});await reviewEditorial()}catch(e){$("proofSummary").textContent=e.message;b.disabled=false}};item.append(b)}return item}
+ function renderEditorialWarnings(){const el=$("editorialWarnings");el.replaceChildren();const findings=editorialFindings(page()).filter(activeFinding);$("proofOpen").disabled=!copy;const all=(copy?.document.pages||[]).filter(p=>p.include!==false).flatMap(editorialFindings).filter(activeFinding);$("proofOpen").textContent="EDITORIAL CHECK ("+all.length+")";const summary=document.createElement("p");summary.textContent=findings.length?findings.length+" possible issues · review only":"No basic editorial warnings in editable text";el.append(summary);for(const f of findings)el.append(findingRow(f,false));paintEditorialHighlights()}
+ async function reviewEditorial(){const el=$("proofResults");el.replaceChildren();$("proofSummary").textContent="Checking verified cloud revision…";if(!copy||dirty||saving||blocked||conflictDetected){$("proofSummary").textContent="Save and verify your changes before reviewing or overriding findings.";return}try{const id=copy.issue.id,version=copy.version;const data=await api(API+encodeURIComponent(id)+"/editorial?version="+version);if(copy.issue.id!==id||copy.version!==version||dirty||saving)throw Error("Revision changed; reopen review");proofReview=data;proofRules=data.rules;$("proofSummary").textContent=data.blocking+" blocking findings · "+data.findings.length+" total · floated pages and image-only text excluded.";for(const f of data.findings)el.append(findingRow(f,true));renderEditorialWarnings()}catch(e){$("proofSummary").textContent=e.message}}
+ $("proofOpen").onclick=()=>{$("proofDialog").showModal();void reviewEditorial()};$("proofClose").onclick=()=>$("proofDialog").close();$("proofLines").onchange=paintEditorialHighlights;
  function renderMini(el,p){
   el.replaceChildren();const layers=(p.layers||[]).filter(l=>!l.hidden);
   const reference=referenceUrl(sourcePdfPage(p));
@@ -2033,7 +2097,7 @@ function fullDesignerTrialPortal(){
    return
   }
   if(data.type==="tivvy-v3-ready"){frameReady=true;inject();return}
-  if(data.type==="tivvy-cloud-loaded"){loaded=true;updateLegacyControl();state("Original full V3 editor loaded: "+page().name+". Edits will auto-save to cloud.");return}
+  if(data.type==="tivvy-cloud-loaded"){loaded=true;observeEditorial();updateLegacyControl();state("Original full V3 editor loaded: "+page().name+". Edits will auto-save to cloud.");return}
   if(data.type==="tivvy-cloud-load-error"){loaded=false;$("frame").style.pointerEvents="none";state("Full V3 page load failed: "+data.error+". Editing disabled for this page; saved layers retained.","bad");return}
   if(data.type==="tivvy-cloud-layer-snapshot"){
    if(!loaded)return;
@@ -2435,7 +2499,7 @@ function programmeExportPortal(){
  const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tivvy · Download programme</title>
  <style>*{box-sizing:border-box}body{background:#18191b;color:#eee;font:15px system-ui,Arial;max-width:780px;margin:35px auto;padding:18px}h1,h2,a{color:#ffda00}section{padding:20px;background:#222428;border:1px solid #555;border-radius:6px;margin:18px 0}label{display:block;margin:10px 0}select,input,button{font:inherit;color:#eee;background:#303238;border:1px solid #777;border-radius:4px;padding:10px}input[type=text]{width:100%}button{cursor:pointer}button.gold{background:#ffda00;color:#111;font-weight:700;border-color:#ffda00}button:disabled{opacity:.45;cursor:default}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row label{margin:0}#status{white-space:pre-wrap;line-height:1.5;color:#ffd27d}#selection{color:#ddd;line-height:1.5}#preview{max-height:240px;overflow:auto;font-size:12px;line-height:1.5}.offscreen{position:fixed;left:-20000px;top:0;width:1200px;height:1300px;border:0;pointer-events:none}progress{width:100%}[hidden]{display:none!important}</style>
  <h1>TIVVY · DOWNLOAD PROGRAMME</h1><p id="revision">Loading verified cloud revision…</p>
- <section><label>File type <select id="format"><option value="pdf">PDF — native text / print</option><option value="png">PNG — individual images / ZIP</option></select></label>
+ <section><label>Export purpose <select id="purpose"><option value="proof">Proof — editorial checks advisory</option><option value="final">Final programme — blocking findings must be resolved</option></select></label><label>File type <select id="format"><option value="pdf">PDF — native text / print</option><option value="png">PNG — individual images / ZIP</option></select></label>
  <label id="qualityRow" hidden>PNG resolution <select id="quality"><option value="150">Digital · 150 dpi</option><option value="300">High resolution · 300 dpi</option></select></label>
  <h2>Select pages</h2><div class="row"><label><input name="scope" type="radio" value="all" checked> All included</label><label><input name="scope" type="radio" value="current" id="currentRadio"> Current page</label><label><input name="scope" type="radio" value="custom"> Custom</label></div>
  <label id="rangeRow" hidden>Page numbers or ranges, e.g. 1, 3, 5-8<input id="range" type="text" placeholder="1-5, 10, 12-14" maxlength="500"></label><p id="selection"></p><details><summary>Selected pages</summary><div id="preview"></div></details>
@@ -2516,7 +2580,7 @@ function programmeExportPortal(){
  }
  function toggleBusy(value){busy=value;$("prepare").disabled=value;$("cancel").disabled=!value;for(const el of document.querySelectorAll('input,select'))el.disabled=value;if(!value)$("currentRadio").disabled=!included.some(x=>x.page.id===current)}
  $("prepare").onclick=async()=>{if(busy)return;dispose();let list;try{list=selected()}catch(e){say(e.message);return}const format=$("format").value,dpi=Number($("quality").value);cancelled=false;toggleBusy(true);$("progress").hidden=false;$("progress").max=list.length;$("progress").value=0;
-  try{say("Loading native renderer and typography…");const fonts=format==="png"?await fontCSS():"";let printDoc=null,printStyle=null,files=[],total=0,printFontReady=null;
+  try{if($("purpose").value==="final"){need(scope()==="all"&&format==="pdf","Final programme requires all included pages as PDF");const review=await api("/api/issues/"+encodeURIComponent(issue)+"/editorial?version="+version);need(review.blocking===0,review.blocking+" blocking editorial findings. Return to Designer to correct or override them.")}say("Loading native renderer and typography…");const fonts=format==="png"?await fontCSS():"";let printDoc=null,printStyle=null,files=[],total=0,printFontReady=null;
    for(let i=0;i<list.length;i++){need(!cancelled,"Export cancelled");const p=list[i];say("Rendering "+(i+1)+" / "+list.length+" · page "+p.number+" · "+p.page.name);try{const result=await clonePage(p,format==="png");need(!cancelled,"Export cancelled");
     if(format==="pdf"){if(!printDoc){printDoc=preparePrintDoc(result.styles);printStyle=result.styles;printFontReady=timed(new Promise((resolve,reject)=>{const link=printDoc.createElement("link");link.rel="stylesheet";link.href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&display=swap";link.onload=resolve;link.onerror=()=>reject(Error("Print typography unavailable"));printDoc.head.append(link)}),25000,"Print stylesheet timed out");printFontReady.catch(()=>{})}else if(result.styles!==printStyle){const style=printDoc.createElement("style");style.textContent=result.styles+"\\n"+printCSS;printDoc.head.append(style);printStyle=result.styles}const sheet=printDoc.createElement("section");sheet.className="exportSheet";sheet.append(printDoc.importNode(result.clone,true));printDoc.getElementById("printPages").append(sheet)}
     else{const blob=await renderPNG(result.clone,result.styles,fonts,dpi);total+=blob.size;need(total<=MAX_BYTES,"PNG batch exceeds 500 MB; choose a smaller range");files.push({name:"Tivvy-v"+version+"-page-"+String(p.number).padStart(2,"0")+".png",blob})}
@@ -2528,7 +2592,7 @@ function programmeExportPortal(){
   finally{toggleBusy(false);$("progress").hidden=true;imageData.clear();cachedBytes=0}
  };
  $("cancel").onclick=()=>{cancelled=true;say("Cancelling after current operation…")};
- $("print").onclick=()=>{if(prepared?.format==="pdf")$("printFrame").contentWindow.print()};
+ $("print").onclick=async()=>{if(prepared?.format!=="pdf")return;try{if($("purpose").value==="final"){const review=await api("/api/issues/"+encodeURIComponent(issue)+"/editorial?version="+version);need(review.blocking===0,"Blocking findings remain; reopen Designer")} $("printFrame").contentWindow.print()}catch(e){say("FINAL EXPORT BLOCKED · "+e.message)}};
  $("download").onclick=()=>{if(prepared?.format!=="png")return;if(activeURL)URL.revokeObjectURL(activeURL);activeURL=URL.createObjectURL(prepared.blob);const a=document.createElement("a");a.href=activeURL;a.download=prepared.name;a.click()};
  for(const el of document.querySelectorAll("input,select"))el.addEventListener(el.id==="range"?"input":"change",update);
  (async()=>{try{need(/^work_[a-f0-9]{32}$/.test(issue)&&Number.isSafeInteger(version)&&version>0,"Open export from a verified working copy in Designer");const r=await api("/api/issues/"+encodeURIComponent(issue)+"/revisions/"+version);need(r.revision?.version===version&&r.document?.migrationState==="CLOUD_EDIT_TRIAL"&&Array.isArray(r.document.pages),"Invalid saved revision");doc=r.document;included=doc.pages.filter(p=>p.include!==false).map((page,i)=>({page,number:i+1}));need(included.length,"No included pages");$("revision").textContent="Verified cloud revision v"+version+" · "+included.length+" included pages";$("currentRadio").disabled=!included.some(x=>x.page.id===current);update()}catch(e){say("Cannot open export: "+e.message)}})();
@@ -2589,6 +2653,8 @@ export default {
    const m=path.match(/^\/api\/issues\/([A-Za-z0-9_-]{1,90})(?:\/(.*))?$/);if(!m)return failure("Not found",404);
    const id=m[1],section=m[2]||"";
    if(!allowed(role,"read"))return failure("Forbidden",403);
+   if(section==="editorial"&&method==="GET"&&allowed(role,"edit")){const review=await editorialReview(env,id,Number(url.searchParams.get("version")));return review?json(review):failure("Current revision required",409)}
+   if(section==="editorial"&&method==="POST"&&allowed(role,"edit"))return await editorialAction(env,actor,id,request);
    if(section==="reference-pages"&&method==="GET")return listReferencePages(env,id);
    const referencePage=section.match(/^reference-pages\/(\d{1,2})$/);
    if(referencePage){

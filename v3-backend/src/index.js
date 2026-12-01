@@ -1616,7 +1616,7 @@ function fullDesignerTrialPortal(){
  <header><h1>FULL V3 DESIGNER · CLOUD TRIAL</h1><select id="working"><option value="">Choose separate cloud working copy</option></select>
  <button id="open">OPEN</button><select id="pages" disabled><option value="">Choose page</option></select>
  <button id="save" class="gold" disabled>SAVE CLOUD REVISION</button>
- <button id="refresh" disabled>RELOAD CLOUD COPY</button><button id="check" disabled>CHECK FOR OTHER EDITS</button>
+ <span id="cloudStatus" role="status" style="font-weight:700;color:#ffd27d">Cloud not opened</span><button id="backupNow" disabled>DOWNLOAD RECOVERY JSON</button><button id="refresh" disabled>RELOAD CLOUD COPY</button><button id="check" disabled>CHECK FOR OTHER EDITS</button>
  <a id="referenceMigrationLink" href="/reference-migration">REFERENCE PAGES</a>
  <button id="viewReference" disabled>VIEW SOURCE PDF PAGE</button>
  <a href="/cloud-workspace">Previous cloud trial</a></header>
@@ -1637,6 +1637,7 @@ function fullDesignerTrialPortal(){
  const API="/api/issues/",WORK=/^work_[a-f0-9]{32}$/;
  let role="",copy=null,pageId="",frameReady=false,loaded=false,dirty=false,blocked=false,serial=0,timer=null,saving=false,savePromise=null,waiters=[];
  let conflictDetected=false,remoteVersion=null,checkRunning=false;
+ let pendingSave=null,retryDelay=2000,connectionWarning="",lastVerifiedAt="",conversionPageId="";
  const originalAssetRefs=new Map(),referencePages=new Map();
  function sourcePdfPage(p){
   if(!p)return 0;
@@ -1651,9 +1652,29 @@ function fullDesignerTrialPortal(){
   const inferred=found?Number(found[1]):0;
   return inferred>=1&&inferred<=54?inferred:0;
  }
- function state(text,kind=""){const el=$("state");el.textContent=text;el.className=kind}
- async function api(url,opts){const r=await fetch(url,{credentials:"same-origin",cache:"no-store",...opts});let j;try{j=await r.json()}catch{throw Error("Cloud returned HTTP "+r.status)}
-  if(!r.ok||!j.ok)throw Error(j.error||"HTTP "+r.status);return j}
+ function renderCloudStatus(){
+  const el=$("cloudStatus");$("backupNow").disabled=!copy;
+  if(!copy){el.textContent="Cloud not opened";el.style.color="#ffd27d";return}
+  const opt=Array.from($("working").options).find(o=>o.value===copy.issue.id);
+  if(opt)opt.textContent=copy.issue.title+" · v"+copy.version;
+  let label,color;
+  if(conflictDetected){label="CONFLICT · export recovery";color="#ffabab"}
+  else if(blocked){label="SAVE BLOCKED · recovery available";color="#ffabab"}
+  else if(saving){label="SAVING / VERIFYING";color="#ffd27d"}
+  else if(dirty||pendingSave){label=connectionWarning?"LOCAL CHANGES · RETRYING":"UNSAVED CHANGES";color="#ffd27d"}
+  else if(connectionWarning){label="LAST VERIFIED v"+copy.version+" · connection unavailable";color="#ffd27d"}
+  else{label="CLOUD VERIFIED v"+copy.version+(lastVerifiedAt?" · "+lastVerifiedAt:"");color="#95e7a5"}
+  el.textContent=label;el.style.color=color;
+ }
+ function state(text,kind=""){const el=$("state");el.textContent=text;el.className=kind;renderCloudStatus()}
+ async function api(url,opts){
+  const r=await fetch(url,{credentials:"same-origin",cache:"no-store",...opts});let j;
+  try{j=await r.json()}catch{const e=Error("Cloud returned HTTP "+r.status);e.status=r.status;throw e}
+  if(!r.ok||!j.ok){const e=Error(j.error||"HTTP "+r.status);e.status=r.status;throw e}return j
+ }
+ function transient(e){return e instanceof TypeError||[408,425,429,500,502,503,504].includes(e.status)}
+ async function snapshotHash(doc){const raw=new TextEncoder().encode(JSON.stringify(doc));return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)),x=>x.toString(16).padStart(2,"0")).join("")}
+ function revisionState(id,verify){return api(API+encodeURIComponent(id)+"/revision-state"+(verify?"?verify_version="+verify:""))}
  // This tab owns a distinct emergency recovery key, so competing browser
  // tabs cannot silently replace one another's unsaved local draft.
  const tabId=(()=>{let id;try{id=sessionStorage.getItem("tivvy-v3-cloud-tab-id")}catch{}
@@ -1685,14 +1706,14 @@ function fullDesignerTrialPortal(){
   link.click();setTimeout(()=>URL.revokeObjectURL(url),15000);
  }
  async function checkRemote(){
-  if(!copy||saving||checkRunning||conflictDetected)return;
-  checkRunning=true;
+  if(!copy||saving||pendingSave||checkRunning||conflictDetected)return false;
+  checkRunning=true;const active=copy,expected=copy.version;
   try{
-   const latest=await api(API+encodeURIComponent(copy.issue.id));
-   if(latest.version>copy.version){
-    showConflict(latest.version,"Another tab or editor saved a newer version. This tab expected revision "+copy.version+".");
-   }
-  }catch(e){if(dirty)state("Could not verify latest cloud revision: "+e.message+". Local recovery retained; autosave will retry.","bad")}
+   const latest=await revisionState(active.issue.id);
+   if(copy!==active||saving||pendingSave||copy.version!==expected)return false;
+   if(latest.version!==expected){showConflict(latest.version,"The cloud revision differs from this tab's verified revision "+expected+".");return false}
+   connectionWarning="";renderCloudStatus();return true;
+  }catch(e){if(copy===active&&!saving&&!pendingSave&&copy.version===expected){connectionWarning=e.message;state("Cloud revision check unavailable: "+e.message+". Last verified revision retained.","bad")}return false}
   finally{checkRunning=false}
  }
  function keepLocal(){
@@ -1749,9 +1770,10 @@ function fullDesignerTrialPortal(){
    if(copy.issue.id!==issue||copy.version!==version||page()!==target||serial!==at||dirty||blocked||saving||!legacyEligible(target))throw Error("Page or revision changed during verification; try again");
    const src=ref.original?.v3CloudAsset?structuredClone(ref.original):url;
    target.layers=[...(target.layers||[]),{id:"original-advert-"+n,name:"Original PDF artwork · page "+n,type:"image",src,x:0,y:0,w:595,h:842,z:Math.max(0,...(target.layers||[]).map(l=>Number(l.z)||0))+1,locked:false,hidden:false,transparency:0,scale:100,rotate:0,base:false,fit:"fill",strokeWidth:0,strokeColor:"#ffffff"}];
-   target.mode="editable";target.preferReference=false;serial++;dirty=true;keepLocal();
-   if(await save(false)){openPage(target.id);state("Original JPEG verified and editable artwork saved to cloud.","good")}
-   else state("Conversion not verified in cloud. Recovery retained; do not reload.","bad");
+   target.mode="editable";target.preferReference=false;serial++;dirty=true;
+   const layer=target.layers[target.layers.length-1];if(typeof layer.src==="object")originalAssetRefs.set(target.id+"|"+String(layer.id),structuredClone(layer.src));
+   conversionPageId=target.id;loaded=false;$("frame").style.pointerEvents="none";keepLocal();
+   if(!await save(false))state("Conversion awaiting cloud verification. Recovery retained; do not reload.","bad");
   }catch(e){state("Conversion stopped: "+e.message,"bad")}
   finally{updateLegacyControl()}
  };
@@ -1762,39 +1784,55 @@ function fullDesignerTrialPortal(){
   const referenceURL=referenceUrl(pdfPage);
   $("frame").contentWindow.postMessage({type:"tivvy-cloud-load",cloudIssue:copy.issue.id,pageId,layers:draft,referenceURL},location.origin);
  }
- function schedule(){clearTimeout(timer);if(blocked)return;timer=setTimeout(()=>void save(true),1800)}
+ function schedule(delay=1800){clearTimeout(timer);if(blocked||conflictDetected||saving)return;timer=setTimeout(()=>void save(true),delay)}
  async function save(automatic=false){
   clearTimeout(timer);
   if(saving)return savePromise;
-  if(!copy||!dirty||blocked){
-   if(blocked&&conflictDetected)state("SAVE BLOCKED: newer cloud revision. Download unsaved recovery before reloading.","bad");
-   return !blocked;
-  }
+  if(!copy||blocked||conflictDetected)return false;
+  if(!dirty&&!pendingSave)return true;
   saving=true;$("save").disabled=true;
-  const requested=structuredClone(copy.document),previous=copy.version,at=serial,issueId=copy.issue.id,current=pageId;
   state(automatic?"Cloud autosave in progress…":"Saving full V3 layers to cloud…");
   savePromise=(async()=>{
+   let reopen="";
    try{
-    const result=await api(API+encodeURIComponent(issueId),{method:"PUT",headers:{"content-type":"application/json"},
-     body:JSON.stringify({expected_version:previous,document:requested,summary:automatic?"Autosave · original V3 editor":"Manual save · original V3 editor",page_id:current})});
-    if(result.version!==previous+1)throw Error("Unexpected revision number");
-    const read=await api(API+encodeURIComponent(issueId));
-    if(read.version!==result.version||JSON.stringify(read.document)!==JSON.stringify(requested))throw Error("Cloud revision did not read back identically");
-    copy.version=read.version;copy.issue=read.issue;
-    if(at===serial){copy.document=read.document;dirty=false;try{localStorage.removeItem(storageKey())}catch{};state("CLOUD AUTOSAVED & VERIFIED · v"+read.version+" · "+new Date().toLocaleTimeString("en-GB"),"good")}
-    else{dirty=true;keepLocal();state("Cloud v"+read.version+" verified; more recent changes are queued.");}
-    return true;
-   }catch(e){
-    dirty=true;keepLocal();
-    if(/conflict|409|version|stale/i.test(e.message)){
-     let version=null;try{const latest=await api(API+encodeURIComponent(issueId));version=latest.version}catch{}
-     showConflict(version,"The save was refused or its version changed: "+e.message+".");
-    }else{
-     blocked=true;state("CLOUD SAVE NOT VERIFIED: "+e.message+". Local recovery retained. Do not close or reload.","bad");
+    if(!pendingSave){
+     const requested=structuredClone(copy.document);
+     pendingSave={requested,previous:copy.version,at:serial,issueId:copy.issue.id,current:pageId,hash:await snapshotHash(requested),attempted:false};
     }
+    const p=pendingSave,previous=p.previous,expected=previous+1,url=API+encodeURIComponent(p.issueId);
+    let read=null;
+    if(p.attempted){
+     read=await revisionState(p.issueId,expected);
+     if(read.version!==p.previous&&!(read.version===expected&&read.sha256===p.hash)){
+      showConflict(read.version,"An uncertain save could not be matched to this tab's exact pending snapshot.");return false
+     }
+    }
+    if(!read||read.version===p.previous){
+     p.attempted=true;
+     const result=await api(url,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({expected_version:previous,document:p.requested,summary:automatic?"Autosave · original V3 editor":"Manual save · original V3 editor",page_id:p.current})});
+     if(result.version!==expected)throw Error("Unexpected revision number");
+     read=await revisionState(p.issueId,expected);
+    }
+    if(read.version!==expected||read.sha256!==p.hash){showConflict(read.version,"Cloud revision checksum did not match this tab's pending snapshot.");return false}
+    copy.version=read.version;copy.issue=read.issue;pendingSave=null;connectionWarning="";retryDelay=2000;lastVerifiedAt=new Date().toLocaleTimeString("en-GB");
+    if(p.at===serial){
+     copy.document=p.requested;dirty=false;try{localStorage.removeItem(storageKey())}catch{}
+     if(conversionPageId===pageId){reopen=pageId;conversionPageId=""}
+     state("CLOUD AUTOSAVED & VERIFIED · v"+read.version+" · "+lastVerifiedAt,"good");return true;
+    }
+    dirty=true;keepLocal();state("Cloud v"+read.version+" verified; more recent changes are queued.");return false;
+   }catch(e){
+    dirty=true;const backed=keepLocal();connectionWarning=e.message;
+    if(transient(e)||e.status===409){
+     retryDelay=Math.min(60000,retryDelay*2);
+     state("Cloud confirmation unavailable: "+e.message+". "+(backed?"Local recovery retained. ":"Download recovery now. ")+"Retrying safely in "+Math.round(retryDelay/1000)+" seconds.","bad");
+    }else{blocked=true;state("CLOUD SAVE NOT VERIFIED: "+e.message+". Download recovery before any reload.","bad")}
     return false;
+   }finally{
+    saving=false;$("save").disabled=!dirty||conflictDetected;updateLegacyControl();renderCloudStatus();
+    if(reopen){$("frame").style.pointerEvents="";openPage(reopen);state("Original JPEG verified and editable artwork saved to cloud.","good")}
+    if(dirty&&!blocked&&!conflictDetected)schedule(connectionWarning?retryDelay:1800)
    }
-   finally{saving=false;$("save").disabled=!dirty;updateLegacyControl();if(dirty&&!blocked)schedule()}
   })();
   return savePromise;
  }
@@ -1828,7 +1866,7 @@ function fullDesignerTrialPortal(){
   if(!WORK.test(id))throw Error("Only separate work_ trials can use this editor");
   const obj=await api(API+encodeURIComponent(id));
   if(obj.document.migrationState!=="CLOUD_EDIT_TRIAL")throw Error("The selected issue is not an independent cloud trial");
-  copy=obj;dirty=false;blocked=false;serial=0;clearConflict();originalAssetRefs.clear();
+  copy=obj;dirty=false;blocked=false;serial=0;pendingSave=null;retryDelay=2000;connectionWarning="";lastVerifiedAt=new Date().toLocaleTimeString("en-GB");conversionPageId="";$("frame").style.pointerEvents="";clearConflict();originalAssetRefs.clear();
   referencePages.clear();
   for(const ref of copy.document.referencePages||[])if(ref.original?.v3CloudAsset)referencePages.set(Number(ref.page),ref);
   try{
@@ -1857,8 +1895,7 @@ function fullDesignerTrialPortal(){
   if(!["admin","editor"].includes(role))throw Error("Editing rights required");
   const listing=await api("/api/issues");const select=$("working");select.replaceChildren(new Option("Choose separate cloud working copy",""));
   for(const item of listing.issues)if(WORK.test(item.id)){
-   const x=await api(API+encodeURIComponent(item.id));
-   if(x.document.migrationState==="CLOUD_EDIT_TRIAL")select.add(new Option(item.title+" · v"+x.version,item.id));
+   select.add(new Option(item.title+" · v"+item.current_version,item.id));
   }
   state("Protected connection verified · "+role+". Choose a separate working copy.");
  }
@@ -1874,6 +1911,7 @@ function fullDesignerTrialPortal(){
    if(!loaded)return;
    try{
     const result=fromEditor(JSON.parse(data.snapshot));
+    if(JSON.stringify(page().layers||[])===JSON.stringify(result))return;
     page().layers=result;serial++;dirty=true;updateLegacyControl();renderEditorialWarnings();const backed=keepLocal();
     state(backed?"Local recovery stored · cloud autosave pending…":"Local backup unavailable; cloud autosave pending…",backed?"":"bad");
     schedule();
@@ -1897,12 +1935,13 @@ function fullDesignerTrialPortal(){
   if(!referencePages.has(pdfPage)){state("Original PDF reference not migrated for page "+pdfPage,"bad");return}
   window.open(referenceUrl(pdfPage),"_blank","noopener,noreferrer");
  };
- $("check").onclick=async()=>{await checkRemote();if(!conflictDetected)state("No newer cloud revision found · current copy v"+(copy?.version||"?"),"good")};
+ $("check").onclick=async()=>{if(await checkRemote())state("No newer cloud revision found · current copy v"+copy.version,"good")};
  $("save").onclick=async()=>{
   if(conflictDetected){state("Conflict active. Export your unsaved copy and reload only after reviewing it.","bad");return}
+  if(blocked&&!pendingSave){state("Save blocked by an unresolved editing error. Download recovery before reloading.","bad");return}
   blocked=false;await save(false);
  };
- $("exportRecovery").onclick=exportRecovery;
+ $("exportRecovery").onclick=exportRecovery;$("backupNow").onclick=exportRecovery;
  $("discardAndReload").onclick=async()=>{
   if(!copy)return;
   if(!confirm("This discards unsaved edits in THIS CLOUD TRIAL TAB and its recovery cache. Have you downloaded a recovery JSON if you need the changes?"))return;
@@ -1919,7 +1958,7 @@ function fullDesignerTrialPortal(){
    state("Reloaded cloud revision "+latest.version+". Previous unsaved trial changes were discarded on request.","good");
   }catch(e){showConflict(remoteVersion,"Could not reload safely: "+e.message+". Download your recovery before retrying.")}
  };
- setInterval(()=>{void checkRemote()},20000);
+ setInterval(()=>{if(document.visibilityState==="visible")void checkRemote()},30000);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")void checkRemote()});
  window.addEventListener("beforeunload",e=>{if(dirty){keepLocal();e.preventDefault();e.returnValue=""}});
  (async()=>{try{await refreshList();const value=new URLSearchParams(location.search).get("issue");
@@ -2158,10 +2197,22 @@ export default {
     if(method==="GET")return getReferencePage(env,id,pageNumber);
     if(method==="PUT"&&allowed(role,"edit"))return setReferencePage(env,actor,id,pageNumber,request);
    }
-   if(section===""&&method==="GET")return readIssue(env,id);
+   if(section==="revision-state"&&method==="GET"){
+    const issue=await requireIssue(env,id);if(!issue)return failure("Issue not found",404);
+    const version=issue.current_version,verify=url.searchParams.get("verify_version");
+    if(verify!==null&&Number(verify)===version){
+     const stored=await env.DB.prepare("SELECT snapshot_json FROM issue_revisions WHERE issue_id=? AND version=?").bind(id,version).first();
+     if(!stored)return failure("Issue revision unavailable",503);
+     const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(stored.snapshot_json));
+     const sha256=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
+     return json({ok:true,issue,version,sha256});
+    }
+    return json({ok:true,issue,version});
+   }
+   if(section===""&&method==="GET")return await readIssue(env,id);
    if(section===""&&method==="PUT"){
     if(!allowed(role,"edit"))return failure("Forbidden",403);
-    return saveIssue(env,actor,id,request);
+    return await saveIssue(env,actor,id,request);
    }
    if(section==="revisions"&&method==="GET"){
     const data=await env.DB.prepare("SELECT version,summary,actor,created_at FROM issue_revisions WHERE issue_id=? ORDER BY version DESC LIMIT 100").bind(id).all();

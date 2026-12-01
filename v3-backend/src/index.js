@@ -2438,7 +2438,7 @@ function nativePagePatchPortal(){
  <script>
  (()=>{"use strict";
  const $=id=>document.getElementById(id),issue="work_d7c03c4817ae42a5b8c09409e831e634",url="/api/issues/"+issue;
- const profiles=[{targets:new Map([[25,"issue-20261114-p24"],[41,"issue-20261114-p40"],[55,"issue-20261114-p54"]]),assets:7,summary:"Install native advert/photo layouts and team sheet · pages 25, 41, 55"},{targets:new Map([[31,"issue-20261114-p30"],[32,"issue-20261114-p31"],[33,"issue-20261114-p32"],[34,"issue-20261114-p33"],[35,"issue-20261114-p34"]]),assets:20,summary:"Install native Your Tivvy player and sponsor pages · 31–35"},{targets:new Map([[22,"issue-20261114-p21"],[24,"issue-20261114-p23"],[26,"issue-20261114-p25"],[27,"issue-20261114-p26"],[28,"issue-20261114-p27"]]),assets:4,summary:"Install native Last Time Out report templates · original pages 22, 24, 26, 27, 28"},{targets:new Map([[18,"issue-20261114-p17"],[19,"issue-20261114-p18"]]),assets:3,summary:"Install native Southern League editorial pages · original pages 18 and 19"},{targets:new Map([[42,"issue-20261114-p41"],[43,"issue-20261114-p42"],[44,"issue-20261114-p43"],[45,"issue-20261114-p44"],[46,"issue-20261114-p45"],[47,"issue-20261114-p46"],[48,"issue-20261114-p47"],[50,"issue-20261114-p49"]]),assets:4,summary:"Install native opposition history, profiles and preview · original pages 42–48 and 50"}];
+ const profiles=[{targets:new Map([[43,"issue-20261114-p43"],[44,"issue-20261114-p44"],[45,"issue-20261114-p45"],[46,"issue-20261114-p46"],[47,"issue-20261114-p47"]]),assets:0,sourceVersion:233,summary:"Supermarine player profiles · five existing native pages"},{targets:new Map([[25,"issue-20261114-p24"],[41,"issue-20261114-p40"],[55,"issue-20261114-p54"]]),assets:7,summary:"Install native advert/photo layouts and team sheet · pages 25, 41, 55"},{targets:new Map([[31,"issue-20261114-p30"],[32,"issue-20261114-p31"],[33,"issue-20261114-p32"],[34,"issue-20261114-p33"],[35,"issue-20261114-p34"]]),assets:20,summary:"Install native Your Tivvy player and sponsor pages · 31–35"},{targets:new Map([[22,"issue-20261114-p21"],[24,"issue-20261114-p23"],[26,"issue-20261114-p25"],[27,"issue-20261114-p26"],[28,"issue-20261114-p27"]]),assets:4,summary:"Install native Last Time Out report templates · original pages 22, 24, 26, 27, 28"},{targets:new Map([[18,"issue-20261114-p17"],[19,"issue-20261114-p18"]]),assets:3,summary:"Install native Southern League editorial pages · original pages 18 and 19"},{targets:new Map([[42,"issue-20261114-p41"],[43,"issue-20261114-p42"],[44,"issue-20261114-p43"],[45,"issue-20261114-p44"],[46,"issue-20261114-p45"],[47,"issue-20261114-p46"],[48,"issue-20261114-p47"],[50,"issue-20261114-p49"]]),assets:4,summary:"Install native opposition history, profiles and preview · original pages 42–48 and 50"}];
  let pack=null,profile=null,busy=false,verified=false,uploaded=new Map();
  function say(t){$("status").textContent=t}
  function need(ok,msg){if(!ok)throw Error(msg)}
@@ -2446,10 +2446,10 @@ function nativePagePatchPortal(){
  async function sha(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("")}
  function decode(a){return Uint8Array.from(atob(a.base64),c=>c.charCodeAt(0))}
  async function checkPackage(p){
-  need(p.schema==="tivvy.native-page-patch.v1"&&p.issueId===issue&&p.sourceVersion===43,"Wrong package or issue");
+  need(p.schema==="tivvy.native-page-patch.v1"&&p.issueId===issue&&[43,233].includes(p.sourceVersion),"Wrong package or issue");
   need(Array.isArray(p.pages)&&new Set(p.pages.map(x=>x.exportPage)).size===p.pages.length,"Expected distinct target pages");
   const match=profiles.find(x=>x.targets.size===p.pages.length&&p.pages.every(y=>x.targets.has(y.exportPage)));need(match,"Package page set not authorised");
-  const targets=match.targets;
+  need(p.sourceVersion===(match.sourceVersion||43),"Wrong source revision for this page set");const targets=match.targets;
   need(p.assets&&Object.keys(p.assets).length===match.assets,"Unexpected artwork asset count");
   for(const a of Object.values(p.assets)){
    need(["image/png","image/jpeg","image/webp"].includes(a.mime)&&typeof a.name==="string"&&a.size>0&&a.size<10000000,"Invalid asset metadata");
@@ -2457,7 +2457,7 @@ function nativePagePatchPortal(){
   }
   for(const p1 of p.pages){
    const id=targets.get(p1.exportPage);need(id&&p1.before?.id===id&&p1.after?.id===id,"Unexpected page ID");
-   need(p1.before.layers?.length===1&&p1.before.layers[0].id==="map"&&p1.before.layers[0].locked===true,"Unexpected original layer content");
+   if(match.sourceVersion===233){need(p1.before.mode==="editable"&&p1.before.name.startsWith("Opposition Player Profiles"),"Unexpected original profile page");const allowedArt=p1.before.layers.filter(l=>l.type==="image"&&l.name!=="Opposition match photograph");for(const l of allowedArt){const a=p1.after.layers.find(x=>x.id===l.id);need(a&&a.type==="image","Existing artwork layer missing");if(l.name!=="Opposition crest · faded background")need(JSON.stringify(a)===JSON.stringify(l),"Branding artwork changed");else need(a.src?.v3CloudAsset==="315105fd-5ea1-41c2-a9e0-7c44947bdf5d","Unexpected crest")}}else need(p1.before.layers?.length===1&&p1.before.layers[0].id==="map"&&p1.before.layers[0].locked===true,"Unexpected original layer content");
    need(p1.after.name===p1.before.name&&p1.after.include===p1.before.include&&p1.after.source===p1.before.source&&p1.after.masterSource===p1.before.masterSource&&p1.after.mode==="editable","Unexpected page properties");
    need(Array.isArray(p1.after.layers)&&p1.after.layers.length<=60&&new Set(p1.after.layers.map(l=>l.id)).size===p1.after.layers.length,"Invalid layers");
    for(const l of p1.after.layers){if(l.src?.packageAsset)need(Object.hasOwn(p.assets,l.src.packageAsset),"Unknown packaged asset")}
@@ -2466,7 +2466,7 @@ function nativePagePatchPortal(){
  }
  function checkTargets(current){
   need(current.issue.id===issue&&current.document.migrationState==="CLOUD_EDIT_TRIAL","Not the intended cloud working copy");
-  for(const p of pack.pages){const page=current.document.pages.find(x=>x.id===p.before.id);need(page&&JSON.stringify(page)===JSON.stringify(p.before),"Page "+p.exportPage+" has changed since v43. No changes made to programme; review before importing.")}
+  for(const p of pack.pages){const page=current.document.pages.find(x=>x.id===p.before.id);need(page&&JSON.stringify(page)===JSON.stringify(p.before),"Page "+p.exportPage+" has changed since the supplied recovery. No changes made to programme; review before importing.")}
  }
  $("file").onchange=async()=>{if(busy)return;pack=null;profile=null;uploaded.clear();$("apply").disabled=true;
   try{const f=$("file").files[0];need(f&&f.size<16000000,"Select the supplied JSON package");const p=JSON.parse(await f.text());profile=await checkPackage(p);pack=p;verified=false;say("Package verified: "+p.pages.length+" native pages, "+profile.assets+" checked artwork files. Ready to install.");$("apply").disabled=false}catch(e){say("Package rejected: "+e.message)}

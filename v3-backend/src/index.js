@@ -1621,6 +1621,12 @@ function fullDesignerTrialPortal(){
  #jumpPage{width:72px;background:#303238;color:white;border:1px solid #666;padding:7px}
  #navigation .jumpRow{display:flex;align-items:center;gap:5px;margin:6px 0}
  #navigation .jumpRow button{width:auto}
+ #navigation{scroll-padding-top:90px}
+ #navSticky{position:sticky;top:-10px;z-index:20;background:#202226;padding:8px 0;border-bottom:1px solid #555}
+ #artInventory{max-height:85vh;width:min(900px,95vw);overflow:auto;background:#202226;color:white;border:2px solid #ffda00;padding:18px}
+ #artInventory::backdrop{background:#000b}
+ #artInventoryList{max-height:55vh;overflow:auto}
+ #artInventoryList p{padding:8px;border-bottom:1px solid #555;overflow-wrap:anywhere}
  #artworkDialog{width:min(760px,95vw);max-height:90vh;overflow:auto;background:#202226;color:#fff;border:2px solid #ffda00;border-radius:7px;padding:18px}
  #artworkDialog::backdrop{background:#000b}
  #artworkDialog h2{color:#ffda00;margin-top:0}
@@ -1638,7 +1644,7 @@ function fullDesignerTrialPortal(){
  <button id="open">OPEN</button><select id="pages" disabled><option value="">Choose page</option></select>
  <button id="save" class="gold" disabled>SAVE CLOUD REVISION</button>
  <span id="cloudStatus" role="status" style="font-weight:700;color:#ffd27d">Cloud not opened</span><button id="backupNow" disabled>DOWNLOAD RECOVERY JSON</button><button id="refresh" disabled>RELOAD CLOUD COPY</button><button id="check" disabled>CHECK FOR OTHER EDITS</button>
- <a id="referenceMigrationLink" href="/reference-migration">REFERENCE PAGES</a>
+ <button id="reviewArtwork" disabled>ARTWORK INVENTORY</button><a id="referenceMigrationLink" href="/reference-migration">REFERENCE PAGES</a>
  <button id="viewReference" disabled>VIEW SOURCE PDF PAGE</button>
  <a href="/cloud-workspace">Previous cloud trial</a></header>
  <div id="state" role="status">Verifying cloud access and listing working copies…</div>
@@ -1651,8 +1657,9 @@ function fullDesignerTrialPortal(){
  <div id="initial"><h2>Your original editing tools, without the old browser storage dependency</h2>
  <p>Open a previously created separate cloud working copy. The full V3 editor will appear unchanged, with its typography, rich text, layer controls, resizing and zoom. Changes are automatically sent to D1 with a read-back confirmation and local browser recovery.</p>
  <p style="margin-top:12px"><strong>Safe trial:</strong> your original GitHub Pages drafts and historical cloud archive are not changed. Reference PDF pages can be imported from the ORIGINAL ZIP using the REFERENCE PAGES link; native preview/tracing only activates after verified import. Brand-new embedded images still require cloud asset registration.</p></div>
- <div id="workspace"><aside id="navigation" hidden><h2>PROGRAMME PAGES</h2><button id="convertLegacy" class="gold" disabled>USE ORIGINAL PAGE ARTWORK</button><p id="convertHint" style="font-size:11px;margin:6px 0"></p><div class="jumpRow"><label for="jumpPage">JUMP TO</label><input id="jumpPage" type="number" min="1" step="1" placeholder="Page" aria-label="Jump to included programme page"><button id="jumpGo">GO</button></div><p style="font-size:10px;color:#bbb;margin-bottom:6px">↑ ↓ on page list · previews show current layers</p><div id="pageList"></div><h2>EDITORIAL CHECK · CURRENT PAGE</h2><div id="editorialWarnings" aria-live="polite"></div></aside><iframe id="frame" title="Original full V3 Designer trial" hidden></iframe></div>
- <dialog id="artworkDialog"><h2>TIVVY · ADD / REPLACE ARTWORK</h2><p id="artworkTarget"></p><div class="artRow"><button id="artNew" class="gold">UPLOAD NEW ARTWORK</button><button id="artExisting">SEARCH ARTWORK LIBRARY</button></div><section id="artUpload"><label>Original image <input id="artFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label><label>Artwork title<input id="artTitle" maxlength="160"></label><div class="artRow"><label>Category<select id="artCategory"><option>Promotional artwork</option><option>Match photograph</option><option>Player graphic</option><option>Sponsor advert</option><option>Club crest</option><option>Background / branding</option><option>Other</option></select></label><label>Photographer / artwork credit<input id="artCredit" maxlength="160"></label></div><label>Opponent / fixture<input id="artFixture" maxlength="180"></label><label>Description<textarea id="artDescription" maxlength="1200"></textarea></label><label>Search tags (comma separated)<input id="artTags" maxlength="600"></label></section><section id="artSearch" hidden><div class="artRow"><input id="artQuery" placeholder="Search titles, tags, credits…"><button id="artFind">SEARCH</button></div><div id="artworkResults"></div></section><label>Layer name in programme<input id="artLayerName" maxlength="90"></label><p id="artworkStatus" role="status"></p><div class="artRow"><button id="artInsert" class="gold">VERIFY &amp; INSERT</button><button id="artCancel">CANCEL</button></div></dialog>
+ <div id="workspace"><aside id="navigation" hidden><div id="navSticky"><h2>PROGRAMME PAGES</h2><div class="jumpRow"><label for="jumpPage">JUMP TO</label><input id="jumpPage" type="number" min="1" step="1" placeholder="Page" aria-label="Jump to included programme page"><button id="jumpGo">GO</button></div><p style="font-size:10px;color:#bbb;margin-bottom:6px">↑ ↓ on page list · previews show current layers</p></div><div id="pageList"></div><details><summary style="cursor:pointer">Legacy page tools</summary><button id="convertLegacy" class="gold" disabled>USE ORIGINAL PAGE ARTWORK</button><p id="convertHint" style="font-size:11px;margin:6px 0"></p></details><h2>EDITORIAL CHECK · CURRENT PAGE</h2><div id="editorialWarnings" aria-live="polite"></div></aside><iframe id="frame" title="Original full V3 Designer trial" hidden></iframe></div>
+ <dialog id="artworkDialog"><h2>TIVVY · ADD / REPLACE ARTWORK</h2><p id="artworkTarget"></p><div class="artRow"><button id="artNew" class="gold">UPLOAD NEW ARTWORK</button><button id="artExisting">SEARCH ARTWORK LIBRARY</button></div><section id="artUpload"><label>Original image <input id="artFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label><label>Artwork title<input id="artTitle" maxlength="160"></label><div class="artRow"><label>Category<select id="artCategory"><option>Promotional artwork</option><option>Match photograph</option><option>Player graphic</option><option>Sponsor advert</option><option>Club crest</option><option>Background / branding</option><option>Other</option></select></label><label>Photographer / artwork credit<input id="artCredit" maxlength="160"></label></div><label>Opponent / fixture<input id="artFixture" maxlength="180"></label><label>Description<textarea id="artDescription" maxlength="1200"></textarea></label><label>Search tags (comma separated)<input id="artTags" maxlength="600"></label></section><section id="artSearch" hidden><div class="artRow"><input id="artQuery" placeholder="Search titles, tags, credits…"><button id="artFind">SEARCH</button></div><div id="artworkResults"></div></section><label>Layer name in programme<input id="artLayerName" maxlength="90"></label><label id="artPlacementLabel">Placement<select id="artPlacement"><option value="auto">Automatic · A4 fills page</option><option value="full">Fit to full A4 page</option><option value="standard">Standard image layer</option></select></label><p id="artworkStatus" role="status"></p><div class="artRow"><button id="artInsert" class="gold">VERIFY &amp; INSERT</button><button id="artCancel">CANCEL</button></div></dialog>
+ <dialog id="artInventory"><h2 style="color:#ffda00">ARTWORK INVENTORY · CURRENT PROGRAMME</h2><p>Review unique artwork references and suggested names from the pages and layers using them. No metadata or image bytes are changed by this review. Archived artwork needs separate safe library registration.</p><p id="artInventorySummary"></p><div id="artInventoryList"></div><p><button id="inventoryDownload" class="gold">DOWNLOAD METADATA REVIEW</button> <a href="/artwork-library" target="_blank" rel="noopener">Open Artwork Library</a> <button id="inventoryClose">CLOSE</button></p></dialog>
  <script>
  (()=>{"use strict";
  const $=id=>document.getElementById(id);
@@ -1677,7 +1684,7 @@ function fullDesignerTrialPortal(){
   return inferred>=1&&inferred<=54?inferred:0;
  }
  function renderCloudStatus(){
-  const el=$("cloudStatus");$("backupNow").disabled=!copy;
+  const el=$("cloudStatus");$("backupNow").disabled=!copy;$("reviewArtwork").disabled=!copy;
   if(!copy){el.textContent="Cloud not opened";el.style.color="#ffd27d";return}
   const opt=Array.from($("working").options).find(o=>o.value===copy.issue.id);
   if(opt)opt.textContent=copy.issue.title+" · v"+copy.version;
@@ -1982,6 +1989,21 @@ function fullDesignerTrialPortal(){
    }catch(err){blocked=true;dirty=true;keepLocal();state("CLOUD SAVE BLOCKED: "+err.message,"bad")}
   }
  });
+ function artworkInventory(){
+  const assets=new Map();let n=0;
+  for(const p of copy.document.pages){if(p.include===false)continue;n++;
+   for(const l of p.layers||[]){if(l.type!=="image"||!l.src)continue;
+    const ref=l.src,kind=ref.v3LibraryAsset?"Library":ref.v3CloudAsset?"Archived cloud artwork":typeof ref==="string"&&ref.startsWith("__v3_builtin_")?"Built-in branding":"Other reference";
+    const id=ref.v3LibraryAsset||ref.v3CloudAsset||(typeof ref==="string"&&ref.length<200?ref:p.id+"|"+l.id),key=kind+"|"+id;
+    if(!assets.has(key))assets.set(key,{kind,id,suggestedTitle:l.name||p.name,suggestedTags:[],uses:[]});const row=assets.get(key);
+    if(!row.suggestedTags.includes(p.name))row.suggestedTags.push(p.name);row.uses.push({page:n,pageName:p.name,layerName:l.name||"",layerId:l.id});
+   }
+  }
+  return Array.from(assets.values());
+ }
+ $("reviewArtwork").onclick=()=>{if(!copy)return;const rows=artworkInventory();const el=$("artInventoryList");el.replaceChildren();$("artInventorySummary").textContent=rows.length+" unique image references in included pages · "+rows.filter(x=>x.kind==="Library").length+" already in reusable library";for(const row of rows){const p=document.createElement("p");p.textContent=row.suggestedTitle+" · "+row.kind+" · pages "+Array.from(new Set(row.uses.map(x=>x.page))).join(", ");el.append(p)}$("artInventory").showModal()};
+ $("inventoryClose").onclick=()=>$("artInventory").close();
+ $("inventoryDownload").onclick=()=>{if(!copy)return;const blob=new Blob([JSON.stringify({issue:copy.issue.id,version:copy.version,assets:artworkInventory()},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="tivvy-artwork-metadata-review-v"+copy.version+".json";link.click();setTimeout(()=>URL.revokeObjectURL(url),15000)};
  function artSay(message){$("artworkStatus").textContent=message}
  function artMode(mode){
   if(artworkBusy)return;artworkMode=mode;chosenArtwork=null;verifiedUpload=null;$("artUpload").hidden=mode!=="new";$("artSearch").hidden=mode!=="existing";$("artNew").classList.toggle("gold",mode==="new");$("artExisting").classList.toggle("gold",mode==="existing");artSay("");
@@ -2002,7 +2024,7 @@ function fullDesignerTrialPortal(){
   artworkContext={issue:copy.issue.id,page:pageId,replaceId:replacement?.id||"",serial};
   $("artworkTarget").textContent=(replacement?"Replace "+replacement.name+" on ":"Insert new artwork on ")+page().name;
   for(const id of ["artTitle","artCredit","artFixture","artDescription","artTags","artQuery","artFile"])$(id).value="";
-  $("artLayerName").value=replacement?.name||"";$("artworkResults").replaceChildren();artMode("new");$("artworkDialog").showModal();
+  $("artPlacementLabel").hidden=!!replacement;$("artPlacement").value="auto";$("artLayerName").value=replacement?.name||"";$("artworkResults").replaceChildren();artMode("new");$("artworkDialog").showModal();
  }
  $("artNew").onclick=()=>artMode("new");$("artExisting").onclick=()=>artMode("existing");$("artFind").onclick=()=>void searchArtwork();
  $("artQuery").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();void searchArtwork()}});
@@ -2016,10 +2038,11 @@ function fullDesignerTrialPortal(){
   try{
    if(copy.issue.id!==ctx.issue||pageId!==ctx.page||blocked||conflictDetected)throw Error("The page or cloud revision has changed");
    if(dirty&&!await save(false))throw Error("Current edits must be verified before inserting artwork");
-   let ref;
+   let ref,imageWidth=0,imageHeight=0;
    if(artworkMode==="new"){
     const f=$("artFile").files[0],title=$("artTitle").value.trim();if(!f||!title)throw Error("Choose an original image and enter its title");
     if(!["image/png","image/jpeg","image/webp","image/gif","image/avif"].includes(f.type)||f.size<1||f.size>95000000)throw Error("Unsupported image or file over 95 MB");
+    const bitmap=await createImageBitmap(f);imageWidth=bitmap.width;imageHeight=bitmap.height;bitmap.close();
     const hash=await hashBytes(await f.arrayBuffer());
     if(!verifiedUpload||verifiedUpload.sha256!==hash){
      artSay("Uploading original bytes…");const u=await api("/api/library/assets",{method:"POST",headers:{"content-type":f.type,"x-file-name":f.name,"x-original-sha256":hash},body:f});
@@ -2037,13 +2060,14 @@ function fullDesignerTrialPortal(){
     const item=chosenArtwork;if(!item)throw Error("Select an image from the library");
     artSay("Verifying original library image…");const response=await fetch("/api/library/assets/"+item.id+"/original",{credentials:"same-origin",cache:"no-store"});if(!response.ok)throw Error("Original image unavailable");
     const raw=await response.arrayBuffer(),hash=await hashBytes(raw);if(raw.byteLength!==item.byte_size||(item.sha256&&hash!==item.sha256))throw Error("Stored original failed verification");
+    const bitmap=await createImageBitmap(new Blob([raw],{type:item.mime_type}));imageWidth=bitmap.width;imageHeight=bitmap.height;bitmap.close();
     ref={v3LibraryAsset:item.id,mime_type:item.mime_type,sha256:hash,size:raw.byteLength};
    }
    if(copy.issue.id!==ctx.issue||pageId!==ctx.page||serial!==ctx.serial||blocked||conflictDetected||saving||dirty)throw Error("Page changed during artwork registration; original remains in library. Reopen picker.");
    if(!await checkRemote())throw Error("Latest cloud revision could not be confirmed");
    if(copy.issue.id!==ctx.issue||pageId!==ctx.page||serial!==ctx.serial||dirty||blocked||saving)throw Error("Page changed before insertion");
    const name=$("artLayerName").value.trim()||$("artTitle").value.trim()||chosenArtwork?.title||"Artwork";
-   $("frame").contentWindow.postMessage({type:"tivvy-cloud-artwork-insert",cloudIssue:ctx.issue,pageId:ctx.page,replaceId:ctx.replaceId,asset:ref,layerName:name},location.origin);
+   $("frame").contentWindow.postMessage({type:"tivvy-cloud-artwork-insert",cloudIssue:ctx.issue,pageId:ctx.page,replaceId:ctx.replaceId,asset:ref,layerName:name,imageWidth,imageHeight,placement:$("artPlacement").value},location.origin);
    $("artworkDialog").close();state("Original artwork verified · inserting native layer…");
   }catch(e){artSay("Artwork not inserted: "+e.message+". Any registered original remains in the library.")}
   finally{artworkBusy=false;for(const id of ["artInsert","artCancel","artNew","artExisting","artFind","artFile"])$(id).disabled=false}

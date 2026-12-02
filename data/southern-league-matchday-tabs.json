@@ -1,70 +1,20 @@
 {
-  "date": "2026-12-01",
-  "checkedAt": "2026-12-01T07:30:51.032Z",
+  "date": "2026-12-02",
+  "checkedAt": "2026-12-02T14:19:05.379Z",
   "source": "Southern League public match API",
   "status": "ok",
   "matches": [
     {
-      "id": "6a5a1b0ece9ef452b61f432f",
-      "home": "Hadley",
-      "away": "Thame United",
-      "kickoff": "19:45",
-      "status": "NotKickedOff",
-      "homeScore": 0,
-      "awayScore": 0,
-      "competition": "onecentral"
-    },
-    {
-      "id": "6a5a1b79ce9ef452b61f43a4",
-      "home": "Berkhamsted",
-      "away": "Basingstoke Town",
-      "kickoff": "19:45",
-      "status": "NotKickedOff",
-      "homeScore": 0,
-      "awayScore": 0,
-      "competition": "premiersouth"
-    },
-    {
-      "id": "6a5a1b97ce9ef452b61f43fe",
-      "home": "Falmouth Town",
-      "away": "Sporting Club Inkberrow",
-      "kickoff": "19:45",
+      "id": "6a5a1b0ece9ef452b61f433a",
+      "home": "Paulton Rovers",
+      "away": "Hungerford Town",
+      "kickoff": "19:30",
       "status": "NotKickedOff",
       "homeScore": 0,
       "awayScore": 0,
       "competition": "onesouth"
-    },
-    {
-      "id": "6a5a1cc3ce9ef452b61f44ac",
-      "home": "Dorchester Town",
-      "away": "Bideford AFC",
-      "kickoff": "19:45",
-      "status": "NotKickedOff",
-      "homeScore": 0,
-      "awayScore": 0,
-      "competition": "onesouth"
-    },
-    {
-      "id": "6a5a1cc3ce9ef452b61f44b7",
-      "home": "Alvechurch",
-      "away": "Hitchin Town",
-      "kickoff": "19:45",
-      "status": "NotKickedOff",
-      "homeScore": 0,
-      "awayScore": 0,
-      "competition": "premiercentral"
-    },
-    {
-      "id": "6a5a1cc3ce9ef452b61f44b9",
-      "home": "Bishop's Stortford",
-      "away": "Stourbridge FC",
-      "kickoff": "19:45",
-      "status": "NotKickedOff",
-      "homeScore": 0,
-      "awayScore": 0,
-      "competition": "premiercentral"
     }
   ],
   "unclassified": [],
-  "apiMatches": 6
+  "apiMatches": 1
 }

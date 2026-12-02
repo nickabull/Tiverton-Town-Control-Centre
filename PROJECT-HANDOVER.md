@@ -1348,3 +1348,8 @@ Verified source discovery: Anthony fixture confirmation email 30 Nov 17:24 (Gmai
 ## 2 December 2026 · 09:26 GMT — Profile condensation
 
 Clean recovery v359 received. Four-page profile package with fifth page floated, original page IDs p43–47; zero new assets. Rebuild portal rejected due hard-coded source revision and inclusion guards. Worker commit f8d7adc6473b974dfd1362d8ad5a4826d61c44d0 authorizes this specific batch, matches profiles by revision as well as target set, preserves non-text artwork and intact floated page; existing before-record and concurrent-save checks retained. Portal client syntax check passed. Actions runs 46851082962 / 46851080905 initiated; live deployment and browser import not yet confirmed. No live issue mutation by assistant. User requests future direct authenticated editorial API and collapsible assistant, no new paid API without approval. PNG default 300 dpi, black match summary widget and hyperlink support remain outstanding.
+
+
+## 2 December 2026 · V3.7 development branch
+
+User approved coordinated Operation Can'tva release. Branch v3.7-operation-cantva created from main. Editor commit d623d37dbc4a1961f30a047ea150cc72026da290 adds drag handles and stack ordering, one-step forward/back and separate extreme controls, locked-source protection and existing undo/autosave integration. Static editor JavaScript parse passed; browser QA, Wrangler dry-run and deployment not performed. Live programme unchanged. Remaining scope: reliable inspector text commit, change case, selection colour/undo, page management/recovery, secure editorial API and assistant, automation grid and production button, match summary/link export, news/NLP, caching, typography/branding, preflight and default PNG 300dpi. No new costs approved.

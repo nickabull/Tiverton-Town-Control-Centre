@@ -13,3 +13,6 @@ User tested crop repositioning on deployed V3.7 using existing cloud copy `work_
 
 ## 2 December 2026 · 17:43 GMT — layer drag-and-drop QA
 User confirms layer drag-and-drop reordering works in deployed V3.7. Browser readback of the same cloud working copy reports revision v404 after the test. Crop reposition and Undo/Redo were previously user-confirmed at v401. No claim made about text tools, page recovery or exports yet. Continue testing one feature at a time; preserve original programme.
+
+## 2 December 2026 · 17:46 GMT — text case QA
+User confirms text case controls work in deployed V3.7. Browser readback same working copy revision v407 after test. Previously confirmed: crop positioning, Undo/Redo, layer drag-and-drop, cloud saves v400/v401/v404. Selected-word colour, page management/recovery and PDF/PNG export still untested. Continue preserving existing programme.

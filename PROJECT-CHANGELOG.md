@@ -1,3 +1,6 @@
 # Dated change log
 ## 2 December 2026 — documentation restructure
 User approved compact startup and registers. Both original handovers archived with identical Git blob IDs; development original contains entire main original plus V3.7 entries. Parent main eadd05679977237740a4c88814d71ff98a2c0457; dev a6872a1d5c23604c0808b86ec77ff38c07543196. Files: PROJECT-HANDOVER.md, PROJECT-ARCHITECTURE.md, PROJECT-BACKLOG.md, PROJECT-QA.md, PROJECT-ASSETS.md, PROJECT-AUTOMATION.md, PROJECT-CHANGELOG.md and two immutable archive snapshots. Commit containing this entry is documentation checkpoint. No application code, Worker, storage, artwork or drafts changed; no browser/PDF QA or deployment requested. Source attachment access not reverified for this documentation-only task. Rotate log at ~15 KB and retain history.
+
+## 2 December 2026 — Project Hub restart prompt
+Updated project-hub.html Tivvy Programme Designer restart prompt to compact handover, both branches, registers and archives; commit 0b96e8d92b6c4435f73292940dcd8d2b78399535. Both inline scripts parsed successfully. Other restart prompts unchanged. [Project Hub](https://nickabull.github.io/Tiverton-Town-Control-Centre/project-hub.html#handovers). GitHub Pages publication/browser QA not verified at commit time; no Worker or programme changes.

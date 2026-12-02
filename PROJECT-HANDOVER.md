@@ -21,3 +21,7 @@ Preserve original artwork bytes, browser drafts, masters, manual edits, deleted-
 
 ## Maintenance
 After changes append dated record in PROJECT-CHANGELOG.md with files, commits, workflow runs, static tests, actual browser QA, gaps and durable links; update relevant register and short startup checkpoint. Rotate log at ~15 KB into dated archive; never delete prior records. Check both branches every startup.
+
+## 2 December 2026 · 17:36 GMT — V3.7 Worker deployed
+
+User initiated explicit `deploy` workflow on `v3.7-operation-cantva`. GitHub Actions run [46933963495](https://github.com/nickabull/Tiverton-Town-Control-Centre/actions/runs/46933963495), commit `bfb4429a8c28fde0b1c52beac14abbe14d54f3b9`, completed success. Job confirms syntax/editor/portal checks, British lexicon build, isolated config, Wrangler dry-run, live deployment and anonymous Access-protection smoke all succeeded. This deploys the existing `tivvy-programme-v3-storage` Worker, pinned to V3.7 editor/dependencies. No authenticated cloned-issue save/restore, browser interaction, PDF/PNG or real artwork round-trip has yet been tested. Browser tab snapshot from 16:57 still displayed existing trial v399 and a newer-revision conflict warning; it may be stale from before deployment. Preserve that tab and any local recovery; do not click discard or reload unsaved work. Open a fresh tab for the deployed Designer and verify the existing cloud copy/revision before editing. Production Worker is live; programme content not intentionally changed. No extra expenditure.

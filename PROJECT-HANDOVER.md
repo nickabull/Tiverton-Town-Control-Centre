@@ -10,7 +10,7 @@ Read this file on main AND active branch [v3.7-operation-cantva](https://github.
 - Development increment b7c7731: read-only verified results/table preview committed; synthetic and generated-client syntax tests passed. Next: full module check, isolated browser QA and guarded apply. Earlier module failure not proven resolved.
 - Editorial increment 5ad17c8: non-destructive crop positioning sliders and in-frame drag committed; static/synthetic checks passed, browser/export QA pending.
 - Release candidate: dry-run [46929969248](https://github.com/nickabull/Tiverton-Town-Control-Centre/actions/runs/46929969248) passed; pinned editor pairing 3c1d4c6 requires final dry-run. User reports fresh recovery downloaded; live deployment and browser QA pending.
-- Live browser QA 17:41: crop reposition, cloud save v399→v400 and user-confirmed Undo/Redo v401 passed on existing working copy/page. PDF/PNG and recovery round-trip still pending.
+- Live browser QA: crop reposition, cloud save v399→v400 and user-confirmed Undo/Redo v401 passed; layer drag-and-drop confirmed by user at v404. Text/page/export QA pending.
 - Thursday 3 Dec full refresh rehearsal and final PDF proof for Saturday 5 Dec 15:00 Swindon Supermarine. Retain manual fallback; never deploy untested code to meet deadline.
 
 ## Safety

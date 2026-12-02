@@ -1641,7 +1641,7 @@ async function originalFullEditorFrame(url,env){
  // The full, approved V3 renderer is fetched from this repository's source.
  // It runs within this Access-protected Worker origin; the GitHub Pages
  // browser draft database and published site are not changed.
- const upstream="https://raw.githubusercontent.com/nickabull/Tiverton-Town-Control-Centre/main/programme-designer-v3-editor.html";
+ const upstream="https://raw.githubusercontent.com/nickabull/Tiverton-Town-Control-Centre/908203e90619b3b26bd33d54af80c6fd013e6d6e/programme-designer-v3-editor.html";
  let res;try{res=await fetch(upstream,{cf:{cacheTtl:60}})}catch{return failure("Original V3 editor source temporarily unavailable",503)}
  if(!res.ok)return failure("Original V3 editor source not published: HTTP "+res.status,503);
  let html=await res.text();
@@ -1657,7 +1657,7 @@ async function originalFullEditorFrame(url,env){
  ];
  try{
   const scripts=await Promise.all(dependencies.map(async d=>{
-   const response=await fetch("https://raw.githubusercontent.com/nickabull/Tiverton-Town-Control-Centre/main/"+d.file,{cf:{cacheTtl:60}});
+   const response=await fetch("https://raw.githubusercontent.com/nickabull/Tiverton-Town-Control-Centre/908203e90619b3b26bd33d54af80c6fd013e6d6e/"+d.file,{cf:{cacheTtl:60}});
    if(!response.ok)throw Error("Renderer dependency unavailable: "+d.file);
    const code=await response.text();
    if(code.length<1000||code.length>200000||!code.includes(d.marker)||/<\/script/i.test(code))throw Error("Renderer dependency failed integrity checks: "+d.file);

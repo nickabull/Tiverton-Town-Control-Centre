@@ -7,7 +7,7 @@ Read this file on main AND active branch [v3.7-operation-cantva](https://github.
 ## Checkpoint before documentation restructure
 - Production main eadd05679977237740a4c88814d71ff98a2c0457. Worker f8d7adc6473b974dfd1362d8ad5a4826d61c44d0; [deployment 46851082962](https://github.com/nickabull/Tiverton-Town-Control-Centre/actions/runs/46851082962) verified successful. Parallel Pages run cancelled. Latest recorded clean recovery v359, NOT current live revision; profile condensation import/fit unverified.
 - Development v3.7-operation-cantva a6872a1d5c23604c0808b86ec77ff38c07543196. Layer order, text case/colour, page management, 300dpi PNG, local assistant, 26-section registry and Big Yellow Button preflight committed. Integrated QA and deployment outstanding.
-- Next development: reported uncommitted module-validation error in results/table adapters; reuse verified engines, preview changes, protect manual corrections, locked layers/artwork.
+- Development increment b7c7731: read-only verified results/table preview committed; synthetic and generated-client syntax tests passed. Next: full module check, isolated browser QA and guarded apply. Earlier module failure not proven resolved.
 - Thursday 3 Dec full refresh rehearsal and final PDF proof for Saturday 5 Dec 15:00 Swindon Supermarine. Retain manual fallback; never deploy untested code to meet deadline.
 
 ## Safety

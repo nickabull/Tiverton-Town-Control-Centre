@@ -240,7 +240,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 </style></head><body><div class="layout"><aside class="sidebar"><div id="layerSticky"><h2>PAGE LAYERS</h2><div id="bulkLayerTools" class="bulkLayerTools" hidden aria-label="Current page layer controls"><button type="button" id="lockAllLayers" title="Lock all layers on this page">🔒 LOCK ALL</button><button type="button" id="unlockAllLayers" title="Unlock all layers on this page, including branding">🔓 UNLOCK ALL</button><button type="button" id="showAllLayers" title="Show all layers on this page">👁 SHOW ALL</button><button type="button" id="hideAllLayers" title="Hide all layers on this page">◌ HIDE ALL</button><span id="bulkLayerCount" role="status"></span></div><details id="quickLayerTools" open><summary>ADD / EDIT LAYERS</summary><div class="layouttools"><button id="addText">+ TEXT BOX</button><button id="addYellow">+ COLOUR BLOCK</button><button id="addPhoto">+ IMAGE</button><button id="addMatrix">+ RESULTS MATRIX</button><button id="replaceImageQuick" type="button" disabled title="Replace selected image without changing its position, size or styling">↻ REPLACE IMAGE</button><button id="duplicate">⧉ DUPLICATE LAYER</button><button id="copyAcrossPages" type="button" title="Copy selected layers to paste on another V3 page">⧉ COPY SELECTED</button><button id="pasteAcrossPages" type="button" title="Paste copied layers onto this page">↳ PASTE LAYERS</button><button id="front">↑ BRING FORWARD</button><button id="back">↓ SEND BACK</button><button id="topLayer">⇈ BRING TO FRONT</button><button id="bottomLayer">⇊ SEND TO BACK</button><button id="rename">✎ RENAME LAYER</button><button id="remove" title="Delete the selected removable layer">DELETE LAYER</button></div></details></div><div class="hint" style="color:var(--gold);font-weight:700;margin-bottom:10px">TEST 2 · CHAT ADD-IN</div><div class="hint">Topmost layer first. Click the thumbnail/name to select, use 🔒 to lock and 👁 to hide. Click objects on the page to select and drag.</div><div id="layers" class="layers"></div><input id="assetInput" type="file" accept="image/*" hidden><div id="dropzone">Upload an image or add as many editable text boxes as you need</div><div id="transferNotice" class="status" role="status" aria-live="polite">Select one or several layers, click COPY SELECTED, open another page, then PASTE LAYERS.</div><div class="status">Your original map, header and footer are separate, locked image layers. Unlock them to edit, move or delete them. Deleted artwork can be restored with Undo or Reset.</div><div class="status">V3 page layers · local draft workspace</div></aside><main class="stage"><div class="formatbar" id="richToolbar" role="toolbar" aria-label="Page editing and formatting controls">
  <div class="formatrow formatrow-primary">
   <strong class="format-title">EDIT TEXT</strong>
-  <button id="richEdit" type="button" title="Edit selected text box">✎ EDIT</button>
+  <button id="richEdit" type="button" title="Edit selected text box">✎ EDIT</button><button id="caseUpper" type="button">ABC</button><button id="caseLower" type="button">abc</button><button id="caseSentence" type="button">Abc.</button><button id="caseTitle" type="button">Abc Def</button><label title="Colour selected text">Colour <input id="selectionColour" type="color" value="#111111"></label>
   <span class="format-divider" aria-hidden="true"></span>
   <button data-rich="bold" type="button" title="Bold selected words">B</button>
   <button data-rich="underline" type="button" title="Underline selected words"><u>U</u></button>
@@ -411,6 +411,7 @@ $('pasteAcrossPages').onclick=()=>{void v3PasteCopiedLayers()};
 function deselectLayers(){if(activeEditor)endEdit(false);selected='';multiSelected.clear();paint();}
 function selectionIds(){return multiSelected.size?[...multiSelected]:[selected]}
 function pickLayer(id,shift){
+ if(wordingDraftId===selected&&!$('applyWording').disabled){setEditorStatus('Apply wording changes before switching layers');return;}
  if(activeEditor)endEdit(false);
  if(shift){if(multiSelected.size===0&&selected)multiSelected.add(selected);if(multiSelected.has(id)&&multiSelected.size>1)multiSelected.delete(id);else multiSelected.add(id);selected=id;if(!multiSelected.has(id))selected=[...multiSelected][0]||id;}
  else{multiSelected.clear();multiSelected.add(id);selected=id}
@@ -861,10 +862,10 @@ document.addEventListener('selectionchange',()=>{
  else updateFormatButtons();
 });
 function getEditorLayer(){return layers.find(x=>x.id===editingId)}
-function commitEditor(){
+function commitEditor(reason='typing'){
  const l=getEditorLayer();if(!l||!activeEditor)return;
  l.richHtml=cleanRichMarkup(activeEditor.innerHTML);l.text=activeEditor.innerText;
- save('typing');
+ save(reason);
 }
 function endEdit(repaint=true){
  if(!activeEditor)return;
@@ -888,6 +889,10 @@ function startEdit(id){
  activeEditor.focus();setEditorStatus('EDITING '+l.name+' · select text for formatting · click EDIT to finish');
  refreshPanel();updateFormatButtons();
 }
+function v37Case(mode,value){if(mode==='upper')return value.toLocaleUpperCase('en-GB');if(mode==='lower')return value.toLocaleLowerCase('en-GB');if(mode==='title')return value.toLocaleLowerCase('en-GB').replace(/\b[a-z]/gi,c=>c.toUpperCase());return value.toLocaleLowerCase('en-GB').replace(/(^|[.!?]\s+|\n\s*)([a-z])/g,(_,a,b)=>a+b.toUpperCase())}
+function v37CaseApply(mode){const l=current();if(!l||l.locked||l.type!=='text')return;if(!activeEditor)startEdit(l.id);if(!activeEditor)return;restoreRange();const sel=window.getSelection();let range=sel?.rangeCount?sel.getRangeAt(0):null;if(!range||range.collapsed||!activeEditor.contains(range.commonAncestorContainer)){range=document.createRange();range.selectNodeContents(activeEditor)}const walker=document.createTreeWalker(activeEditor,NodeFilter.SHOW_TEXT);const parts=[];let node;while(node=walker.nextNode()){if(!range.intersectsNode(node))continue;const a=node===range.startContainer?range.startOffset:0,b=node===range.endContainer?range.endOffset:node.length;if(b>a)parts.push({node,a,b,text:node.data.slice(a,b)})}const original=parts.map(p=>p.text).join(''),next=v37Case(mode,original);if(next.length!==original.length){setEditorStatus('Case change would alter character count; use direct editing');return}let at=0;for(const p of parts){p.node.replaceData(p.a,p.b-p.a,next.slice(at,at+p.text.length));at+=p.text.length}commitEditor('change-case');captureRange()}
+for(const [id,mode] of [['caseUpper','upper'],['caseLower','lower'],['caseSentence','sentence'],['caseTitle','title']]){$(id).addEventListener('mousedown',e=>e.preventDefault());$(id).onclick=()=>v37CaseApply(mode)}
+$('selectionColour').addEventListener('change',e=>{const l=current();if(!l||l.locked||l.type!=='text')return;const colour=e.target.value;if(activeEditor&&rememberedRange&&!rememberedRange.collapsed){activeEditor.focus();restoreRange();document.execCommand('styleWithCSS',false,true);document.execCommand('foreColor',false,colour);commitEditor('text-colour');captureRange()}else{if(activeEditor)endEdit(false);l.color=colour;paint();save('text-colour')}});
 function applyRichCommand(cmd){
  if(!activeEditor){setEditorStatus('Click EDIT on a text layer first');return}
  restoreRange();activeEditor.focus();restoreRange();
@@ -1326,6 +1331,7 @@ for(const id of ['x','y','w','h','scale','rotate','transparency','font','weight'
  }
  $('content').addEventListener('input',()=>{const l=current();if(!l||l.locked||l.type!=='text')return;wordingDraftId=l.id;$('applyWording').disabled=false});
  $('applyWording').onclick=applyWording;
+ $('content').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();applyWording()}});
 
 // Replace tiny native input spinner arrows with separate large − and + buttons.
 for(const id of ['x','y','w','h','scale','rotate','transparency']){

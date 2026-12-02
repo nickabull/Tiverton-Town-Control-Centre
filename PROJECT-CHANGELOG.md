@@ -10,3 +10,6 @@ User approved compact startup and registers. Both original handovers archived wi
 
 ## 2 December 2026 · 17:41 GMT — first live crop QA
 User tested crop repositioning on deployed V3.7 using existing cloud copy `work_d7c03c4817ae42a5b8c09409e831e634`, page `v3-mx3emf12-1w4hx8` (Next Away Trip). Browser readback advanced from v399 to v400 after reposition and to v401 after user-confirmed Undo/Redo test. User confirms reposition and both Undo and Redo worked. This is actual browser QA and cloud revision advancement for crop interaction/history. Does not yet verify cross-device restore, recovery download/restore, full PDF/PNG crop appearance or all other V3.7 features. Existing 54-page working copy preserved; no new production programme copy was created.
+
+## 2 December 2026 · 17:43 GMT — layer drag-and-drop QA
+User confirms layer drag-and-drop reordering works in deployed V3.7. Browser readback of the same cloud working copy reports revision v404 after the test. Crop reposition and Undo/Redo were previously user-confirmed at v401. No claim made about text tools, page recovery or exports yet. Continue testing one feature at a time; preserve original programme.

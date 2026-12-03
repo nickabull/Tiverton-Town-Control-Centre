@@ -2598,6 +2598,43 @@ function referenceMigrationPortal(){
  }});
 }
 
+function editorialImportPortal(){
+ const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Can’tva · Editorial import</title><style>body{background:#17181a;color:#eee;font:16px system-ui;max-width:850px;margin:40px auto;padding:20px}h1,a{color:#ffda00}section{border:1px solid #666;padding:20px;border-radius:6px}button{background:#ffda00;color:#111;padding:12px;font-weight:bold;border:0;margin:8px}button:disabled{opacity:.4}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>CAN’TVA · EDITORIAL IMPORT</h1><p>Save and download recovery in Designer, then leave it idle. Select the edited recovery JSON. Only text changes, included page reordering and removal of floated pages are accepted. Removed pages are retained in deleted-page recovery. A stale revision is rejected.</p><section><input type="file" id="file" accept=".json,application/json"><button id="preview">VERIFY &amp; PREVIEW</button><button id="apply" disabled>APPLY VERIFIED CHANGES</button><pre id="status" role="status">No file selected.</pre></section><p><a href="/full-designer">Return to Designer</a></p><script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),need=(ok,msg)=>{if(!ok)throw Error(msg)},say=x=>$("status").textContent=x;
+let plan=null,busy=false;
+async function api(url,opts){const r=await fetch(url,{credentials:"same-origin",cache:"no-store",...opts});const j=await r.json();need(r.ok&&j.ok,j.error||"HTTP "+r.status);return j}
+async function hash(doc){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(doc)))),x=>x.toString(16).padStart(2,"0")).join("")}
+function planEditorial(current,pack){
+ need(pack.type==="TIVVY_V3_CONFLICT_RECOVERY"&&pack.cloud_issue===current.issue.id&&pack.expected_version===current.version,"Wrong issue or stale revision. Export a fresh recovery.");
+ need(current.document.migrationState==="CLOUD_EDIT_TRIAL","Not an editable working copy");
+ const doc=structuredClone(current.document),before=doc.pages,after=pack.document?.pages;
+ need(Array.isArray(after)&&after.length>0&&after.length<=before.length,"Invalid page list");
+ const byId=new Map(before.map(p=>[p.id,p]));need(byId.size===before.length&&new Set(after.map(p=>p.id)).size===after.length,"Duplicate page IDs");
+ const lines=[],out=[],remaining=new Set(after.map(p=>p.id));
+ for(const p of after){const old=byId.get(p.id);need(old,"New pages not authorised");const {layers:ol,...om}=old,{layers:nl,...nm}=p;need(eq(om,nm)&&Array.isArray(nl)&&ol.length===nl.length,"Page properties changed: "+old.name);
+  const next=structuredClone(old);
+  for(let i=0;i<ol.length;i++){const a=ol[i],b=nl[i];if(eq(a,b))continue;need(a.type==="text"&&b.type==="text"&&a.id===b.id&&!a.hidden,"Non-editorial layer change: "+old.name);
+   const {text:at,richHtml:ah,...ar}=a,{text:bt,richHtml:bh,...br}=b;need(eq(ar,br)&&typeof bt==="string"&&bt.length<=30000&&(bh==null||typeof bh==="string"&&bh.length<=120000),"Unexpected layer property change: "+a.name);
+   if(typeof bh==="string"){const parsed=new DOMParser().parseFromString(bh,"text/html");for(const el of parsed.body.querySelectorAll("*")){need(["P","DIV","BR","B","STRONG","U","S","STRIKE","EM","I","SPAN","FONT"].includes(el.tagName),"Unsupported rich text tag");for(const attr of el.attributes)need(attr.name==="style"||(el.tagName==="FONT"&&attr.name==="size"),"Unsupported rich text attribute")}}
+   next.layers[i].text=bt;if(Object.hasOwn(b,"richHtml"))next.layers[i].richHtml=bh;else delete next.layers[i].richHtml;lines.push("TEXT · "+old.name+" / "+a.name+" ("+(at||"").length+" → "+bt.length+" characters)");}
+  out.push(next);
+ }
+ const removed=before.filter(p=>!remaining.has(p.id));need(removed.every(p=>p.include===false),"Cannot remove included pages");
+ const included=before.filter(p=>p.include!==false),newIncluded=out.filter(p=>p.include!==false);need(included.length===newIncluded.length&&included.length>0,"Included page count changed");
+ for(let i=0;i<included.length;i++)if(included[i].id!==newIncluded[i].id)lines.push("POSITION "+(i+1)+" · "+included[i].name+" → "+newIncluded[i].name);
+ const retainedOld=before.filter(p=>remaining.has(p.id)&&p.include===false).map(p=>p.id),retainedNew=out.filter(p=>p.include===false).map(p=>p.id);need(eq(retainedOld,retainedNew),"Floated page order changed");
+ if(removed.length){doc.deletedPages=doc.deletedPages||[];for(const p of removed){doc.deletedPages.push({page:structuredClone(p),index:before.indexOf(p),deletedAt:new Date().toISOString()});lines.push("RECOVERABLE REMOVAL · "+p.name)}}
+ doc.pages=out;need(lines.length>0,"No changes");need(new TextEncoder().encode(JSON.stringify(doc)).length<2950000,"Document exceeds safe size");return {document:doc,lines};
+}
+$("file").onchange=()=>{plan=null;$("apply").disabled=true;say("Select Verify & Preview.")};
+$("preview").onclick=async()=>{if(busy)return;busy=true;plan=null;$("apply").disabled=true;$("file").disabled=true;try{const f=$("file").files[0];need(f&&f.size<16000000,"Select an edited recovery JSON");const pack=JSON.parse(await f.text());need(/^work_[a-f0-9]{32}$/.test(pack.cloud_issue),"Invalid working copy");const url="/api/issues/"+pack.cloud_issue,current=await api(url),result=planEditorial(current,pack);plan={url,version:current.version,baseHash:await hash(current.document),...result};say("VERIFIED PREVIEW · v"+plan.version+"\\n"+result.lines.join("\\n")+"\\nNo changes made. Apply only after review.");$("apply").disabled=false}catch(e){say("STOPPED · "+e.message)}finally{busy=false;$("file").disabled=false}};
+$("apply").onclick=async()=>{if(busy||!plan)return;busy=true;$("apply").disabled=true;$("preview").disabled=true;$("file").disabled=true;let attempted=false;try{const p=plan,current=await api(p.url);need(current.version===p.version&&await hash(current.document)===p.baseHash,"Cloud changed; prepare a fresh recovery.");const expected=p.version+1,digest=await hash(p.document);attempted=true;try{await api(p.url,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({expected_version:p.version,document:p.document,summary:"Verified editorial import"})})}catch(e){say("Checking stored revision after uncertain response…")}const read=await api(p.url+"/revision-state?verify_version="+expected);need(read.version===expected&&read.sha256===digest,"Save not verified. Do not retry blindly.");say("CLOUD VERIFIED v"+expected+" · Return to Designer and reopen the working copy. Proof edited pages.");}catch(e){say((attempted?"SAVE NOT VERIFIED · ":"STOPPED · ")+e.message)}finally{plan=null;busy=false;if(!attempted){$("file").disabled=false;$("preview").disabled=false}}};
+})();
+</script></html>`;
+ return new Response(html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}});
+}
+
 function nativePagePatchPortal(){
  const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tivvy · Native page rebuild</title>
  <style>body{background:#17181a;color:#eee;font:16px system-ui,Arial;max-width:840px;margin:40px auto;padding:16px}h1,a{color:#ffda00}section{border:1px solid #555;padding:20px;border-radius:6px;margin:18px 0}button{background:#ffda00;color:#17181a;font-weight:bold;padding:12px;border:0;border-radius:4px;cursor:pointer}button:disabled{opacity:.4}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#f5d270}input{max-width:100%}</style>
@@ -2807,6 +2844,7 @@ export default {
     if(path==="/cloud-workspace"&&method==="GET"&&allowed(role,"read"))return cloudWorkspacePortal();
     if(path==="/full-designer"&&method==="GET"&&allowed(role,"edit"))return fullDesignerTrialPortal();
     if(path==="/programme-export"&&method==="GET"&&allowed(role,"edit"))return programmeExportPortal();
+    if(path==="/editorial-import"&&method==="GET"&&allowed(role,"edit"))return editorialImportPortal();
     if(path==="/native-page-rebuild"&&method==="GET"&&allowed(role,"edit"))return nativePagePatchPortal();
     if(path==="/reference-migration"&&method==="GET"&&allowed(role,"edit"))return referenceMigrationPortal();
     if(path==="/full-editor-frame"&&method==="GET"&&allowed(role,"edit"))return originalFullEditorFrame(url,env);

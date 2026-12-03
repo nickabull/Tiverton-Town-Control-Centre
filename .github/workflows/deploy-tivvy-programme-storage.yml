@@ -42,7 +42,7 @@ jobs:
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           const source=fs.readFileSync('src/index.js','utf8');
-          for(const name of ['storagePortal','cloudImportPortal','cloudWorkspacePortal','assetLibraryPortal','activityLogPortal','sourcesHubPortal','fullDesignerTrialPortal','referenceMigrationPortal','nativePagePatchPortal','programmeExportPortal']){
+          for(const name of ['storagePortal','cloudImportPortal','cloudWorkspacePortal','assetLibraryPortal','activityLogPortal','sourcesHubPortal','fullDesignerTrialPortal','referenceMigrationPortal','nativePagePatchPortal','programmeExportPortal','editorialImportPortal']){
             const start=source.indexOf('function '+name+'()');
             if(start<0)throw Error('Missing protected portal '+name);
             const snippet=source.slice(start,source.indexOf('return new Response(html',start));

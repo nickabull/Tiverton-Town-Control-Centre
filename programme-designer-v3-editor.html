@@ -829,7 +829,7 @@ function cleanRichMarkup(markup){
   if(!allowed.has(tag)){for(const child of [...node.childNodes])copy(parent,child);return}
   const out=document.createElement(tag==='FONT'?'SPAN':tag.toLowerCase());
   if(node.style){for(const key of ['textAlign','fontSize','fontWeight','textDecoration','color']){const value=node.style[key];if(value&&/^[#a-zA-Z0-9,().% -]{1,45}$/.test(value))out.style[key]=value}}
-  if(tag==='FONT'){const value=node.getAttribute('size');if(/^[1-7]$/.test(value||''))out.style.fontSize=(7+Number(value)*3)+'pt'}
+  if(tag==='FONT'){const colour=node.getAttribute('color');if(/^#[0-9a-f]{6}$/i.test(colour||''))out.style.color=colour;const value=node.getAttribute('size');if(/^[1-7]$/.test(value||''))out.style.fontSize=(7+Number(value)*3)+'pt'}
   for(const child of [...node.childNodes])copy(out,child);parent.append(out);
  }
  for(const child of [...parsed.childNodes])copy(wrapper,child);
@@ -892,7 +892,20 @@ function startEdit(id){
 function v37Case(mode,value){if(mode==='upper')return value.toLocaleUpperCase('en-GB');if(mode==='lower')return value.toLocaleLowerCase('en-GB');if(mode==='title')return value.toLocaleLowerCase('en-GB').replace(/\b[a-z]/gi,c=>c.toUpperCase());return value.toLocaleLowerCase('en-GB').replace(/(^|[.!?]\s+|\n\s*)([a-z])/g,(_,a,b)=>a+b.toUpperCase())}
 function v37CaseApply(mode){const l=current();if(!l||l.locked||l.type!=='text')return;if(!activeEditor)startEdit(l.id);if(!activeEditor)return;restoreRange();const sel=window.getSelection();let range=sel?.rangeCount?sel.getRangeAt(0):null;if(!range||range.collapsed||!activeEditor.contains(range.commonAncestorContainer)){range=document.createRange();range.selectNodeContents(activeEditor)}const walker=document.createTreeWalker(activeEditor,NodeFilter.SHOW_TEXT);const parts=[];let node;while(node=walker.nextNode()){if(!range.intersectsNode(node))continue;const a=node===range.startContainer?range.startOffset:0,b=node===range.endContainer?range.endOffset:node.length;if(b>a)parts.push({node,a,b,text:node.data.slice(a,b)})}const original=parts.map(p=>p.text).join(''),next=v37Case(mode,original);if(next.length!==original.length){setEditorStatus('Case change would alter character count; use direct editing');return}let at=0;for(const p of parts){p.node.replaceData(p.a,p.b-p.a,next.slice(at,at+p.text.length));at+=p.text.length}commitEditor('change-case');captureRange()}
 for(const [id,mode] of [['caseUpper','upper'],['caseLower','lower'],['caseSentence','sentence'],['caseTitle','title']]){$(id).addEventListener('mousedown',e=>e.preventDefault());$(id).onclick=()=>v37CaseApply(mode)}
-$('selectionColour').addEventListener('change',e=>{const l=current();if(!l||l.locked||l.type!=='text')return;const colour=e.target.value;if(activeEditor&&rememberedRange&&!rememberedRange.collapsed){activeEditor.focus();restoreRange();document.execCommand('styleWithCSS',false,true);document.execCommand('foreColor',false,colour);commitEditor('text-colour');captureRange()}else{if(activeEditor)endEdit(false);l.color=colour;paint();save('text-colour')}});
+let colourRange=null,colourEditor=null;
+$('selectionColour').addEventListener('pointerdown',()=>{captureRange();colourRange=v3SelectedRange();colourEditor=activeEditor});
+$('selectionColour').addEventListener('change',e=>{
+ const l=getEditorLayer(),range=colourRange||v3SelectedRange(),colour=e.target.value;
+ if(!l||l.locked||!activeEditor||!range||range.collapsed||(colourEditor&&colourEditor!==activeEditor)||!activeEditor.contains(range.commonAncestorContainer)){setEditorStatus('Highlight text in EDIT mode before choosing a colour');colourRange=null;colourEditor=null;return}
+ try{
+  const walker=document.createTreeWalker(activeEditor,NodeFilter.SHOW_TEXT),nodes=[];let n;
+  while(n=walker.nextNode())if(range.intersectsNode(n))nodes.push(n);
+  const spans=[];
+  for(const node of nodes){const start=node===range.startContainer?range.startOffset:0,end=node===range.endContainer?range.endOffset:node.length;if(end<=start)continue;const r=document.createRange();r.setStart(node,start);r.setEnd(node,end);const span=document.createElement('span');span.style.color=colour;r.surroundContents(span);spans.push(span)}
+  if(!spans.length)throw Error('No selected text');
+  const selected=document.createRange();selected.setStartBefore(spans[0]);selected.setEndAfter(spans[spans.length-1]);activeEditor.focus();const sel=window.getSelection();sel.removeAllRanges();sel.addRange(selected);rememberedRange=selected.cloneRange();commitEditor('text-colour');setEditorStatus('Selected text colour applied');
+ }catch(err){setEditorStatus('Could not colour selection: '+err.message)}finally{colourRange=null;colourEditor=null}
+});
 function applyRichCommand(cmd){
  if(!activeEditor){setEditorStatus('Click EDIT on a text layer first');return}
  restoreRange();activeEditor.focus();restoreRange();

@@ -2,7 +2,7 @@
   "team": "women",
   "season": "2026/27",
   "source": "Club editor verified sponsorship card roster 15 Nov 2026; numbered squad and positions supplied 3 Dec 2026.",
-  "positionNotes": "17 players have confirmed numbers and positions from the 3 Dec list. Carly Kelland retains previously confirmed goalkeeper position. Five original players absent from the newer list are retained pending club confirmation; no numbers or other positions inferred.",
+  "positionNotes": "17 players have confirmed numbers and positions from the 3 Dec list. Five original players, including Carly Kelland (previously listed as goalkeeper), are retained with positions to confirm and hidden from public squad grouping pending club confirmation.",
   "players": [
     {
       "id": "women-amy-needs",
@@ -273,11 +273,11 @@
     {
       "id": "women-carly-kelland",
       "name": "Carly Kelland",
-      "position": "Goalkeeper",
+      "position": "Position to confirm",
       "status": "current",
       "shirt_number": null,
       "photo_url": "",
-      "notes": "",
+      "notes": "Previously listed as goalkeeper; floated pending club confirmation on 3 Dec 2026.",
       "sponsorships": {
         "2026/27": {
           "sponsor_name": ""

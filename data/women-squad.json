@@ -1,15 +1,15 @@
 {
   "team": "women",
   "season": "2026/27",
-  "source": "Club editor verified names from women player sponsorship cards 15 Nov 2026",
-  "positionNotes": "Only Carly Kelland is confirmed as goalkeeper; all other positions require club confirmation. Do not conflate aliases from historic FA records.",
+  "source": "Club editor verified sponsorship card roster 15 Nov 2026; numbered squad and positions supplied 3 Dec 2026.",
+  "positionNotes": "17 players have confirmed numbers and positions from the 3 Dec list. Carly Kelland retains previously confirmed goalkeeper position. Five original players absent from the newer list are retained pending club confirmation; no numbers or other positions inferred.",
   "players": [
     {
       "id": "women-amy-needs",
       "name": "Amy Needs",
-      "position": "Position to confirm",
+      "position": "Centre-back",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 2,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -21,9 +21,9 @@
     {
       "id": "women-ana-curtis",
       "name": "Ana Curtis",
-      "position": "Position to confirm",
+      "position": "Central Midfielder",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 5,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -35,9 +35,9 @@
     {
       "id": "women-madi-walker",
       "name": "Madi Walker",
-      "position": "Position to confirm",
+      "position": "Central Defensive Midfielder",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 3,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -49,9 +49,9 @@
     {
       "id": "women-chloe-curtis",
       "name": "Chloe Curtis",
-      "position": "Position to confirm",
+      "position": "Central Midfielder",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 6,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -77,9 +77,9 @@
     {
       "id": "women-emmie-curtis",
       "name": "Emmie Curtis",
-      "position": "Position to confirm",
+      "position": "Central Attacking Midfielder",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 9,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -91,9 +91,9 @@
     {
       "id": "women-freya-harris",
       "name": "Freya Harris",
-      "position": "Position to confirm",
+      "position": "Striker",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 8,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -105,9 +105,9 @@
     {
       "id": "women-grace-woodman",
       "name": "Grace Woodman",
-      "position": "Position to confirm",
+      "position": "Right-back",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 7,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -133,9 +133,9 @@
     {
       "id": "women-india-woodman",
       "name": "India Woodman",
-      "position": "Position to confirm",
+      "position": "Centre-back",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 4,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -147,9 +147,9 @@
     {
       "id": "women-isla-findlay",
       "name": "Isla Findlay",
-      "position": "Position to confirm",
+      "position": "Central Attacking Midfielder",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 14,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -161,9 +161,9 @@
     {
       "id": "women-jemma-murphy",
       "name": "Jemma Murphy",
-      "position": "Position to confirm",
+      "position": "Centre-back",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 15,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -175,9 +175,9 @@
     {
       "id": "women-liv-tron",
       "name": "Liv Tron",
-      "position": "Position to confirm",
+      "position": "Centre-back",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 12,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -203,9 +203,9 @@
     {
       "id": "women-maddison-ridgewell",
       "name": "Maddison Ridgewell",
-      "position": "Position to confirm",
+      "position": "Striker",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 10,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -231,9 +231,9 @@
     {
       "id": "women-ruby-toogood",
       "name": "Ruby Toogood",
-      "position": "Position to confirm",
+      "position": "Left-back",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 20,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -245,9 +245,9 @@
     {
       "id": "women-bea-tidball",
       "name": "Bea Tidball",
-      "position": "Position to confirm",
+      "position": "Striker",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 25,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -259,9 +259,9 @@
     {
       "id": "women-lacey-saunders",
       "name": "Lacey Saunders",
-      "position": "Position to confirm",
+      "position": "Right-back",
       "status": "current",
-      "shirt_number": null,
+      "shirt_number": 21,
       "photo_url": "",
       "notes": "",
       "sponsorships": {
@@ -276,6 +276,34 @@
       "position": "Goalkeeper",
       "status": "current",
       "shirt_number": null,
+      "photo_url": "",
+      "notes": "",
+      "sponsorships": {
+        "2026/27": {
+          "sponsor_name": ""
+        }
+      }
+    },
+    {
+      "id": "women-amy-lockyer",
+      "name": "Amy Lockyer",
+      "position": "Goalkeeper",
+      "status": "current",
+      "shirt_number": 1,
+      "photo_url": "",
+      "notes": "",
+      "sponsorships": {
+        "2026/27": {
+          "sponsor_name": ""
+        }
+      }
+    },
+    {
+      "id": "women-hope-brinicombe",
+      "name": "Hope Brinicombe",
+      "position": "Striker",
+      "status": "current",
+      "shirt_number": 11,
       "photo_url": "",
       "notes": "",
       "sponsorships": {

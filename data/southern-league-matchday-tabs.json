@@ -1,20 +1,9 @@
 {
-  "date": "2026-12-02",
-  "checkedAt": "2026-12-02T14:19:05.379Z",
+  "date": "2026-12-03",
+  "checkedAt": "2026-12-03T18:38:12.126Z",
   "source": "Southern League public match API",
   "status": "ok",
-  "matches": [
-    {
-      "id": "6a5a1b0ece9ef452b61f433a",
-      "home": "Paulton Rovers",
-      "away": "Hungerford Town",
-      "kickoff": "19:30",
-      "status": "NotKickedOff",
-      "homeScore": 0,
-      "awayScore": 0,
-      "competition": "onesouth"
-    }
-  ],
+  "matches": [],
   "unclassified": [],
-  "apiMatches": 1
+  "apiMatches": 0
 }

@@ -1,9 +1,35 @@
 {
-  "date": "2026-12-03",
-  "checkedAt": "2026-12-03T18:38:12.126Z",
+  "date": "2026-12-04",
+  "checkedAt": "2026-12-04T09:49:12.735Z",
   "source": "Southern League public match API",
   "status": "ok",
-  "matches": [],
-  "unclassified": [],
-  "apiMatches": 0
+  "matches": [
+    {
+      "id": "6b00160baeb4275966bae7b1",
+      "home": "Wimborne Town",
+      "away": "Bradford City",
+      "kickoff": "19:30",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "unclassified"
+    },
+    {
+      "id": "6a5a1a66ce9ef452b61f424a",
+      "home": "Biggleswade FC",
+      "away": "Hadley",
+      "kickoff": "19:45",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    }
+  ],
+  "unclassified": [
+    {
+      "home": "Wimborne Town",
+      "away": "Bradford City"
+    }
+  ],
+  "apiMatches": 2
 }

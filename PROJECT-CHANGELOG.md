@@ -25,3 +25,6 @@ Commit `e8404964385e184cf600a14ec427b47882e8b8a3` in `v3-backend/src/index.js` a
 
 ## 4 December 2026 · Dynamic statistical leader photographs
 User approved backlog idea: on Tivvy at a Glance, match verified top scorer, appearance and minutes leaders to approved player artwork by stable player identity; retain existing geometry/crop and manual overrides, handle tied leaders explicitly, preview before apply, flag missing or ambiguous artwork without removing existing images. Preserve originals. User added and approved current player cutouts; no implementation or deployment requested today.
+
+## 4 December 2026 · Editorial typography defaults
+User specified newly inserted/imported editorial body paragraphs at 14 pt and story headlines at 18 pt, bold, uppercase. Apply consistently to Latest News and comparable editorial story blocks, including inline subheadings within rich text; preserve existing approved page designs, heading hierarchy, captions, bylines, alignment and manual overrides. User observed some Latest News headlines were 14 pt. Check generated rich HTML and actual rendered point sizes (not merely CSS pixels or editor scale); include in next editorial importer maintenance and PDF proof. No bulk restyle of signed-off pages. Implementation pending.

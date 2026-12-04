@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "checkedAt": "2026-12-04T09:49:12.735Z",
+  "checkedAt": "2026-12-04T23:38:44.732Z",
   "source": "Southern League public match API",
   "status": "ok",
   "matches": [
@@ -19,9 +19,9 @@
       "home": "Biggleswade FC",
       "away": "Hadley",
       "kickoff": "19:45",
-      "status": "NotKickedOff",
-      "homeScore": 0,
-      "awayScore": 0,
+      "status": "FullTime",
+      "homeScore": 1,
+      "awayScore": 3,
       "competition": "onecentral"
     }
   ],

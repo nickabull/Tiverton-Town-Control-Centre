@@ -2087,6 +2087,7 @@ function fullDesignerTrialPortal(){
  ["Cover","Fixture and approved artwork","manual"],["Today in 60 seconds","Fixture and verified statistics","feed"],["Match officials","Secretary / official appointment","external"],["League so far","League results matrix","feed"],["Results matrix","Verified league results","feed"],["League tables","Southern League standings","feed"],["Around the league","Verified results and reporting","feed"],["Non-League Paper","Weekly authorised editorial email","external"],["Tivvy at a glance","League and club statistics","feed"],["Last time out","Darren report / official match record","external"],["Player statistics","Verified appearances and goals","feed"],["Home squad","Approved club roster","external"],["Player sponsors","Commercial records and artwork","manual"],["On this day","Tiverton archive","external"],["Back in time","Club archive / editorial","external"],["Club news","Approved news, expiry and deduplication","external"],["Opposition introduction","Opponent source / fixture","external"],["Opposition history","Approved historical source","external"],["Opposition player profiles","Opposition media / squad bios","external"],["Opposition branding","Approved club crest and colours","manual"],["Match preview","Darren preview / fixture","external"],["Next away trip","Confirmed venue and travel guide","external"],["Next match","Confirmed fixture","feed"],["Matchday team sheet","Approved squad and officials","external"],["Adverts / sponsors","Protected commercial artwork","manual"],["Chairman / editorial","Human approval and final proof","manual"]];
 function planVerifiedTables(pages,data){
  const plans=[];
+ if(data.scores["SWI:TIV"]!=="1-0"&&data.date>="2026-11-23")throw Error("Verified feed missing or contradicting archived Swindon Supermarine 1–0 Tiverton Town (23 November). Refresh stopped.");
  for(const p of pages){
   if(p.include===false)continue;
   for(const l of p.layers||[]){
@@ -2097,7 +2098,7 @@ function planVerifiedTables(pages,data){
     const old=l.matrixScores||{},manual=l.matrixManual||{};
     for(const k of new Set([...Object.keys(old),...Object.keys(data.scores),...Object.keys(manual)])){
      const before=old[k]||"",after=data.scores[k]||"";
-     if(before!==after)item.changes.push({key:k,before,after,conflict:!!manual[k]});
+     if(before!==after)item.changes.push({key:k,before,after,conflict:!!manual[k]||!!before});
     }
     if(item.changes.some(c=>c.conflict))item.status="manual conflict";
    }else{
@@ -2147,6 +2148,8 @@ function planVerifiedTables(pages,data){
 }
  function buildVerifiedTableUpdate(doc,data,plans){
  const next=structuredClone(doc), changed=[];
+ if(plans.some(p=>p.status==="manual conflict"||p.changes.some(c=>c.conflict)))throw Error("Historical result or standings conflict; no programme changes applied.");
+ if(data.date>="2026-11-23"&&data.scores["SWI:TIV"]!=="1-0")throw Error("Archived Swindon result missing or changed; no programme changes applied.");
  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(data.date)||! /^[a-f0-9]{64}$/.test(data.revision)||data.rows.length!==22)throw Error("Incomplete verified feed");
  for(const item of plans){
   if(!["ready","manual review required"].includes(item.status)||!item.changes.length||item.changes.some(c=>c.conflict))continue;
@@ -2155,7 +2158,7 @@ function planVerifiedTables(pages,data){
   if(item.type==="text"){for(const c of item.changes){if(!["text","richHtml"].includes(c.key)||l[c.key]!==c.before)throw Error("Text changed since preview");l[c.key]=c.after}changed.push(p.id);continue}
   const oldDate=l.type==="matrix"?l.matrixDate:l.standingsDate;
   if(oldDate&&oldDate>data.date)throw Error("Feed older than current table");
-  if(l.type==="matrix"){l.matrixScores=structuredClone(data.scores);l.matrixDate=data.date}
+  if(l.type==="matrix"){for(const [key,score] of Object.entries(l.matrixScores||{}))if(score&&data.scores[key]!==score)throw Error("Existing result would be removed or overwritten: "+key);l.matrixScores=structuredClone(data.scores);l.matrixDate=data.date}
   else{l.standingsRows=structuredClone(data.rows);l.standingsDate=data.date}
   l.dataRevision=data.revision;changed.push(p.id);
  }
@@ -2176,7 +2179,7 @@ function planVerifiedTables(pages,data){
 }
  let productionCheck=null,productionBusy=false;
  function productionReady(){return !!copy&&!dirty&&!saving&&!pendingSave&&!blocked&&!conflictDetected&&!connectionWarning}
- function productionGate(){const valid=productionReady()&&productionCheck&&productionCheck.issue===copy.issue.id&&productionCheck.version===copy.version&&productionCheck.serial===serial&&!productionBusy;const canApply=valid&&productionCheck.tablePreview&&!productionCheck.tablePreview.error&&productionCheck.tablePreview.plans.some(p=>["ready","manual review required"].includes(p.status)&&p.changes.length&&!p.changes.some(c=>c.conflict));$("productionDataConsent").disabled=!canApply;if(!canApply)$("productionDataConsent").checked=false;$("productionApply").disabled=!(canApply&&$("productionDataConsent").checked);const proof=valid&&productionCheck.proofOK;const sources=valid&&productionCheck.sourceOK;$("productionApproval").disabled=!(proof&&sources);if(!(proof&&sources))$("productionApproval").checked=false;$("productionExport").disabled=!(proof&&sources&&$("productionApproval").checked);$("productionRun").disabled=productionBusy||!productionReady();$("productionRevision").textContent=copy?copy.issue.title+" · revision "+copy.version:"No issue";if(productionCheck&&!valid&&!productionBusy)$("productionStatus").textContent="Revision or save state changed. Run checks again."}
+ function productionGate(){const valid=productionReady()&&productionCheck&&productionCheck.issue===copy.issue.id&&productionCheck.version===copy.version&&productionCheck.serial===serial&&!productionBusy;const canApply=valid&&productionCheck.tablePreview&&!productionCheck.tablePreview.error&&!productionCheck.tablePreview.plans.some(p=>p.status==="manual conflict"||p.changes.some(c=>c.conflict))&&productionCheck.tablePreview.plans.some(p=>["ready","manual review required"].includes(p.status)&&p.changes.length&&!p.changes.some(c=>c.conflict));$("productionDataConsent").disabled=!canApply;if(!canApply)$("productionDataConsent").checked=false;$("productionApply").disabled=!(canApply&&$("productionDataConsent").checked);const proof=valid&&productionCheck.proofOK;const sources=valid&&productionCheck.sourceOK;$("productionApproval").disabled=!(proof&&sources);if(!(proof&&sources))$("productionApproval").checked=false;$("productionExport").disabled=!(proof&&sources&&$("productionApproval").checked);$("productionRun").disabled=productionBusy||!productionReady();$("productionRevision").textContent=copy?copy.issue.title+" · revision "+copy.version:"No issue";if(productionCheck&&!valid&&!productionBusy)$("productionStatus").textContent="Revision or save state changed. Run checks again."}
 
  let missionReceipt=null;
  function missionStart(total,label){$("missionBar").max=total;$("missionBar").value=0;$("missionLog").replaceChildren();$("missionCount").textContent="0 / "+total+" steps completed";missionStatus(label)}

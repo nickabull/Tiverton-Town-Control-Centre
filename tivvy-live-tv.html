@@ -268,6 +268,7 @@ footer{position:relative;z-index:5;background:#080909;padding:0 .35vw;border-top
 /* Optical alignment and glyph clearance for condensed Antonio team names. */
 .broadcastbar .club{line-height:1.22;padding:.12em 0 .16em;align-self:center;overflow:visible}
 .broadcastbar .matchline{box-sizing:border-box}
+.tv-event.goal,.tv-event.yellow,.tv-event.red,.tv-event.sub,.tv-event{border-left-color:#65db9c}.tv-feed-sl{color:#65db9c;font:700 1.05vw Antonio,Impact,Arial,sans-serif;white-space:nowrap}.tv-event-main{flex-wrap:wrap;gap:.15vw .65vw}.tv-post.feed-x{border-left-color:#c6a2ff}.tv-post.feed-x .tv-post-label{color:#c6a2ff}.tv-post.feed-fb{border-left-color:#72baff}.tv-post.feed-fb .tv-post-label{color:#72baff}.tv-event-detail .on{color:#65db9c}.tv-event-detail .off{color:#ff7078}.tv-event.sub .tv-event-type{color:#65db9c}
 </style></head><body><main id="tv">
 <svg class="broadcast-ribbon top" viewBox="0 0 1600 88" preserveAspectRatio="none" aria-hidden="true">
 <defs><linearGradient id="broadcastGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#bd8600" stop-opacity="0"/><stop offset="31%" stop-color="#ffdb00"/><stop offset="53%" stop-color="#fff5a3"/><stop offset="76%" stop-color="#ffd000"/><stop offset="100%" stop-color="#b27d00" stop-opacity="0"/></linearGradient></defs>
@@ -430,6 +431,7 @@ function timelineGroups(){
 function incidentNode(item,m,map){
  const e=item.event,el=element("div","tv-event "+kind(e));
  const line=element("div","tv-event-main");
+ line.append(element("strong","tv-feed-sl","SOUTHERN LEAGUE"));
  line.append(element("strong","tv-event-type",label(e)));
  line.append(element("span","tv-event-team",team(e,m,map)));
  el.append(line);
@@ -444,7 +446,7 @@ function incidentNode(item,m,map){
  el.append(detail);return el;
 }
 function clubNode(item){
- const p=item.post,el=element("div","tv-post"+(item.demo?" demo-post":""));
+ const p=item.post,el=element("div","tv-post"+(item.demo?" demo-post":"")+(p.source==="facebook-manual"?" feed-fb":" feed-x"));
  el.append(element("div","tv-post-label",item.demo?"𝕏 DEMONSTRATION · EXISTING CLUB POST":p.source==="facebook-manual"?"FACEBOOK FANS GROUP · MANUALLY RELAYED · "+String(p.author||"Darren")+" · "+uk(p.createdAt):"𝕏 TIVERTON TOWN FC · "+uk(p.createdAt)));
  const copy=String(p.text||"").replace(/\s+/g," ").trim();
  const isFullTime=p.source==="facebook-manual" && /^full[\s-]*time\b/i.test(copy);

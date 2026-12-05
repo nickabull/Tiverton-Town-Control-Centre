@@ -135,6 +135,7 @@ button.x-expand:hover{background:#554b6b}
 .x-post-actions .x-post-link{margin-top:0}
 .back-to-match-centre{display:inline-flex;align-items:center;gap:6px;background:#ffdb00;color:#101010;text-decoration:none;font:700 15px Antonio,Impact,Arial,sans-serif;padding:8px 12px;border-radius:4px;white-space:nowrap}.back-to-match-centre:hover,.back-to-match-centre:focus-visible{background:#fff;color:#101010}.back-to-match-centre:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:480px){.back-to-match-centre{padding:7px 9px;font-size:13px}}
+.timeline-cluster .event.feed-sl{border-left-color:#65db9c}.event.feed-sl .source-label{color:#65db9c}.timeline-cluster .x-post.feed-x{border-left-color:#c6a2ff}.x-post.feed-x .x-post-header{color:#c6a2ff}.timeline-cluster .x-post.feed-fb{border-left-color:#72baff}.x-post.feed-fb .x-post-header{color:#72baff}.event.feed-sl .sub-on{color:#65db9c}.event.feed-sl .sub-off{color:#ff7078}
 </style></head>
 <body><header><h1>TIVVY <em>LIVE</em> · AS IT HAPPENS <span style="font:700 12px Antonio,Arial,sans-serif;color:#0d0d0d;background:#ffdb00;padding:3px 7px;vertical-align:middle">BETA</span></h1><small id="fixtureTitle">Checking the fixture schedule…</small><div style="font-size:12px;color:#f2e29b;padding-top:6px">BETA · Live data may be delayed or incomplete. Have a play and let us know what you think!</div><a class="back-to-match-centre" href="https://www.tivertontownfc.uk/match-centre" target="_top" rel="noopener" aria-label="Back to Tiverton Town Match Centre">← BACK TO MATCH CENTRE</a></header>
 <main>
@@ -314,12 +315,13 @@ for(const group of groups){
  header.append(mk("span","cluster-title",kinds.join(" · ")));
  cluster.append(header);
  for(const e of group.events){
-  const box=mk("div","event "+eventKind(e)),top=mk("div","top");
+  const box=mk("div","event feed-sl "+eventKind(e)),top=mk("div","top");
+  box.append(mk("div","source-label","SOUTHERN LEAGUE · OFFICIAL DATA"));
   top.append(mk("span","event-badge",eventLabel(e)));top.append(scoreTag(e.score,false));box.append(top);
   const team=teamFor(e,m,teamMap);
   if(eventType(e).includes("SUB")){if(team)box.append(mk("div","source",team));box.append(subDetails(e))}
   else box.append(mk("div","name",person(e)+(team?" · "+team:"")));
-  box.append(mk("div","source-label","SOUTHERN LEAGUE · OFFICIAL MATCH INCIDENT"));cluster.append(box);
+  cluster.append(box);
  }
  for(const post of group.posts){
   const card=makeXCard(post),minute=xMinute(post);
@@ -344,7 +346,7 @@ root.scrollTop=oldWasAtTop?0:scroll;
 }
 const expandedXPosts=new Set();
 function makeXCard(post){
- const box=mk("article","x-post");
+ const box=mk("article","x-post "+(post.source==="facebook-manual"?"feed-fb":"feed-x"));
  const id=String(post.id||post.url||"");
  box.dataset.postId=id;
  const opened=expandedXPosts.has(id);

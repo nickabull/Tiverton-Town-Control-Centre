@@ -51,6 +51,15 @@ def save(path,value):
             if previous.get("lineupsVerified") is True and valid_xi(previous.get("starters",[])) and not value.get("lineupsVerified"):
                 for field in ("lineupsVerified","starters","substitutes"):
                     value[field]=previous.get(field)
+            if previous.get("score")==value.get("score"):
+                for field in ("opponentStarters","opponentSubstitutes","attendance","referee","halfTime","incidentSource","verificationNotes"):
+                    if previous.get(field) is not None and value.get(field) is None:
+                        value[field]=previous[field]
+                old_goals=previous.get("incidents",{}).get("goals",[])
+                new_goals=value.get("incidents",{}).get("goals",[])
+                total=sum(value.get("score",{}).values())
+                if len(old_goals)==total and len(new_goals)<total:
+                    value["incidents"]=previous["incidents"]
             if not value.get("kickoff") and previous.get("kickoff"):
                 value["kickoff"]=previous["kickoff"]
         old_content=dict(previous)
@@ -159,6 +168,30 @@ def main():
             else:stats["other"].append(item)
         detail=next((x for x in details if x.get("date")==date and x.get("venue")==venue and
                      normal(x.get("opponent"))==normal(opponent) and valid_xi(x.get("starterDetails") or [])),None)
+        # A final score can arrive before the collector has all incidents.
+        # Prefer the official, editor-verified Match Centre record when it
+        # reconciles to the same fixture and all goals on both sides.
+        verified_events = (detail or {}).get("officialIncidents") or []
+        expected = f'{score["home"]}-{score["away"]}' if venue=="H" else f'{score["away"]}-{score["home"]}'
+        if (detail and detail.get("result")==expected
+                and str(detail.get("eventSource","")).startswith("https://www.southern-football-league.co.uk/match/")
+                and len([e for e in verified_events if str(e.get("eventType","")).startswith("GOAL")])==score["home"]+score["away"]
+                and sum(p.get("goalCount",0) for p in detail.get("starterDetails",[])+detail.get("subDetails",[]))==score["home" if venue=="H" else "away"]):
+            final_stats={"goals":[],"yellowCards":[],"redCards":[],"substitutions":[],"other":[]}
+            for e in verified_events:
+                item={k:v for k,v in e.items() if k!="playerOff"}
+                kind=str(e.get("eventType",""))
+                if kind.startswith("GOAL"):final_stats["goals"].append(item)
+                elif "YELLOW" in kind:final_stats["yellowCards"].append(item)
+                elif "RED_CARD" in kind:final_stats["redCards"].append(item)
+                elif "SUB" in kind:
+                    item["off"]=e.get("playerOff") or None
+                    if not item["off"]:
+                        old=next((x for x in stats["substitutions"] if x.get("minute")==item.get("minute") and x.get("player")==item.get("player") and x.get("teamId")==item.get("teamId")),None)
+                        if old:item["off"]=old.get("off")
+                    final_stats["substitutions"].append(item)
+                else:final_stats["other"].append(item)
+            stats=final_stats
         kickoff=str(match.get("kickoff") or "")
         if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d",kickoff):
             kickoff=None
@@ -179,6 +212,10 @@ def main():
                 "matchReport":"Await Darren's reviewed editorial copy",
                 "programmeArtwork":"Never overwritten by this export"}
         }
+        if detail and detail.get("result")==expected:
+            for target,source_key in (("opponentStarters","opponentStarterDetails"),("opponentSubstitutes","opponentSubDetails"),("attendance","attendance"),("referee","referee"),("halfTime","halfTime"),("incidentSource","eventSource"),("verificationNotes","verificationNotes")):
+                if detail.get(source_key) is not None:
+                    result[target]=detail[source_key]
         save(BASE/("tivvy-programme-postmatch-"+date.replace("-","")+".json"),result)
     # The per-date files remain immutable unless a source correction is published.
 

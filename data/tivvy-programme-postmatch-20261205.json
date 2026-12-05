@@ -19,91 +19,134 @@
   "incidents": {
     "goals": [
       {
+        "eventType": "GOAL",
         "minute": 22,
         "player": "Louis Jagger Cane",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 1,
           "away": 0
-        },
-        "eventType": "GOAL"
+        }
       },
       {
+        "eventType": "GOAL",
         "minute": 29,
         "player": "Tyger-J Hall",
         "teamId": "6a0adf9eda5d0d0847a02417",
         "score": {
           "home": 1,
           "away": 1
-        },
-        "eventType": "GOAL"
+        }
       },
       {
+        "eventType": "GOAL",
         "minute": 37,
         "player": "Tyger-J Hall",
         "teamId": "6a0adf9eda5d0d0847a02417",
         "score": {
           "home": 1,
           "away": 2
-        },
-        "eventType": "GOAL"
+        }
       },
       {
+        "eventType": "GOAL",
         "minute": 51,
         "player": "Joe Shepherd",
         "teamId": "6a0adf9eda5d0d0847a02417",
         "score": {
           "home": 1,
           "away": 3
+        }
+      },
+      {
+        "eventType": "GOAL",
+        "minute": 77,
+        "player": "Tyger-J Hall",
+        "teamId": "6a0adf9eda5d0d0847a02417",
+        "score": {
+          "home": 1,
+          "away": 4
+        }
+      },
+      {
+        "eventType": "GOAL",
+        "minute": 85,
+        "player": "Conor Lynch",
+        "teamId": "6a0adf9eda5d0d0847a02417",
+        "score": {
+          "home": 1,
+          "away": 5
+        }
+      },
+      {
+        "eventType": "GOAL_FROM_PENALTY",
+        "minute": 94,
+        "player": "Louis Jagger Cane",
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "score": {
+          "home": 2,
+          "away": 5
         },
-        "eventType": "GOAL"
+        "minuteLabel": "90+4"
       }
     ],
     "yellowCards": [
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 49,
         "player": "Aaron Wellington",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 1,
           "away": 2
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 60,
         "player": "Zach Rugman",
         "teamId": "6a0adf9eda5d0d0847a02417",
         "score": {
           "home": 1,
           "away": 3
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 72,
         "player": "Dan Warre",
         "teamId": "6a0adf9eda5d0d0847a02417",
         "score": {
           "home": 1,
           "away": 3
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 75,
-        "player": "Jowan Partridge",
+        "player": "Miles Ferguson",
         "teamId": "6a0adf9eda5d0d0847a02417",
         "score": {
           "home": 1,
           "away": 3
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       }
     ],
     "redCards": [],
     "substitutions": [
       {
+        "eventType": "SUBSTITUTION",
+        "minute": 65,
+        "player": "Finn Roberts",
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "off": null
+      },
+      {
+        "eventType": "SUBSTITUTION",
         "minute": 65,
         "player": "Toby Stephens",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -111,10 +154,10 @@
           "home": 1,
           "away": 3
         },
-        "eventType": "SUBSTITUTION",
         "off": "Jack William Kennell"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 73,
         "player": "Conor Lynch",
         "teamId": "6a0adf9eda5d0d0847a02417",
@@ -122,19 +165,567 @@
           "home": 1,
           "away": 3
         },
-        "eventType": "SUBSTITUTION",
         "off": "Dan Warre"
+      },
+      {
+        "eventType": "SUBSTITUTION",
+        "minute": 78,
+        "player": "Sal Abubakar",
+        "teamId": "6a0adf9eda5d0d0847a02417",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "off": "Marcel Lewis"
+      },
+      {
+        "eventType": "SUBSTITUTION",
+        "minute": 80,
+        "player": "Aiden Horne",
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "off": "Evander Grubb"
+      },
+      {
+        "eventType": "SUBSTITUTION",
+        "minute": 81,
+        "player": "Ryan Keates",
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "off": "Aaron Wellington"
+      },
+      {
+        "eventType": "SUBSTITUTION",
+        "minute": 87,
+        "player": "Jamie Edge",
+        "teamId": "6a0adf9eda5d0d0847a02417",
+        "score": {
+          "home": 1,
+          "away": 5
+        },
+        "off": "Zach Rugman"
+      },
+      {
+        "eventType": "SUBSTITUTION",
+        "minute": 89,
+        "player": "Tawana Changa",
+        "teamId": "6a0adf9eda5d0d0847a02417",
+        "score": {
+          "home": 1,
+          "away": 5
+        },
+        "off": "Rhys Tyler"
       }
     ],
     "other": []
   },
-  "lineupsVerified": false,
-  "starters": [],
-  "substitutes": [],
+  "lineupsVerified": true,
+  "starters": [
+    {
+      "name": "Louis Smith",
+      "number": 1,
+      "captain": false,
+      "position": "GK",
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Mason Winter",
+      "number": 2,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Corey Koerner",
+      "number": 3,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "65",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Louie Slough",
+      "number": 4,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Matt Wood",
+      "number": 5,
+      "captain": true,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Dan Koita",
+      "number": 9,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Louis Jagger Cane",
+      "number": 10,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 2,
+      "goalMinutes": [
+        "22",
+        "90+4"
+      ],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": [
+        {
+          "minute": "22",
+          "type": "normal"
+        },
+        {
+          "minute": "90+4",
+          "type": "penalty"
+        }
+      ]
+    },
+    {
+      "name": "Jacob Wellington",
+      "number": 11,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Jack Kennell",
+      "number": 14,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "65",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Evander Grubb",
+      "number": 18,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "80",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Aaron Wellington",
+      "number": 21,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "81",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [
+        {
+          "type": "first_yellow_card",
+          "minute": "49"
+        }
+      ],
+      "officialGoalEvents": []
+    }
+  ],
+  "substitutes": [
+    {
+      "name": "Finn Roberts",
+      "number": 12,
+      "captain": false,
+      "position": null,
+      "onMinute": "65",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Toby Stephens",
+      "number": 15,
+      "captain": false,
+      "position": null,
+      "onMinute": "65",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Aiden Horne",
+      "number": 17,
+      "captain": false,
+      "position": null,
+      "onMinute": "80",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Ryan Keates",
+      "number": 30,
+      "captain": false,
+      "position": null,
+      "onMinute": "81",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    }
+  ],
   "editorialReview": {
     "leagueTable": "Obtain verified season standings from Results Centre; do not infer from this one match",
     "resultsMatrix": "Import full season league fixture grid separately",
     "matchReport": "Await Darren's reviewed editorial copy",
     "programmeArtwork": "Never overwritten by this export"
-  }
+  },
+  "opponentStarters": [
+    {
+      "name": "Joel Halliday",
+      "number": 1,
+      "captain": false,
+      "position": "GK",
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Sam Turl",
+      "number": 2,
+      "captain": true,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Rhys Tyler",
+      "number": 3,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "89",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Miles Ferguson",
+      "number": 4,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [
+        {
+          "type": "first_yellow_card",
+          "minute": "75"
+        }
+      ],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Jowan Partridge",
+      "number": 5,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Zach Rugman",
+      "number": 6,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "87",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [
+        {
+          "type": "first_yellow_card",
+          "minute": "60"
+        }
+      ],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Marcel Lewis",
+      "number": 7,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "78",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Brad Hooper",
+      "number": 8,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Dan Warre",
+      "number": 9,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "73",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [
+        {
+          "type": "first_yellow_card",
+          "minute": "72"
+        }
+      ],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Joe Shepherd",
+      "number": 10,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 1,
+      "goalMinutes": [
+        "51"
+      ],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": [
+        {
+          "minute": "51",
+          "type": "normal"
+        }
+      ]
+    },
+    {
+      "name": "Tyger-J Hall",
+      "number": 11,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 3,
+      "goalMinutes": [
+        "29",
+        "37",
+        "77"
+      ],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": [
+        {
+          "minute": "29",
+          "type": "normal"
+        },
+        {
+          "minute": "37",
+          "type": "normal"
+        },
+        {
+          "minute": "77",
+          "type": "normal"
+        }
+      ]
+    }
+  ],
+  "opponentSubstitutes": [
+    {
+      "name": "Conor Lynch",
+      "number": 12,
+      "captain": false,
+      "position": null,
+      "onMinute": "73",
+      "offMinute": "",
+      "goalCount": 1,
+      "goalMinutes": [
+        "85"
+      ],
+      "sub": true,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": [
+        {
+          "minute": "85",
+          "type": "normal"
+        }
+      ]
+    },
+    {
+      "name": "Sal Abubakar",
+      "number": 14,
+      "captain": false,
+      "position": null,
+      "onMinute": "78",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Tawana Changa",
+      "number": 15,
+      "captain": false,
+      "position": null,
+      "onMinute": "89",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Jamie Edge",
+      "number": 16,
+      "captain": false,
+      "position": null,
+      "onMinute": "87",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    }
+  ],
+  "attendance": 250,
+  "referee": "Matthew Uren",
+  "halfTime": "1-2",
+  "verificationNotes": "Official final score and user-supplied Southern League final line-up screenshots, reconciled against Match Centre. The 75th-minute booking is Miles Ferguson in final line-up, not Jowan Partridge as in earlier collector snapshot. 65th-minute substitution group verified; individual pairing not asserted except where earlier collector identifies it.",
+  "incidentSource": "https://www.southern-football-league.co.uk/match/6a5a1d2ace9ef452b61f4565"
 }

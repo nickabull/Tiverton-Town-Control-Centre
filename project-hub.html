@@ -61,7 +61,7 @@ footer{color:#9eabb8;border-top:1px solid #333942;padding-top:22px;margin-top:34
 <h2>ALL REPOSITORIES <small>Public repos discovered from GitHub; private repos listed separately</small></h2>
 <div class="grid" id="repos"></div>
 <p id="empty">No matching projects. Try a different search.</p>
-<footer>Hub revised: 21 November 2026 · Project discovery uses GitHub's public API (no credentials stored) · Newly published public repositories appear automatically. The direct-link descriptions are curated, and new internal HTML files are discovered when you explore a repository. <a href="https://github.com/nickabull?tab=repositories" target="_blank" rel="noopener">View GitHub profile ↗</a></footer>
+<footer>Hub revised: 5 December 2026 · Project discovery uses GitHub's public API (no credentials stored) · Newly published public repositories appear automatically. The direct-link descriptions are curated, and new internal HTML files are discovered when you explore a repository. <a href="https://github.com/nickabull?tab=repositories" target="_blank" rel="noopener">View GitHub profile ↗</a></footer>
 </div></main>
 <script>
 "use strict";
@@ -69,7 +69,7 @@ const OWNER="nickabull";
 const publicBase="https://nickabull.github.io/";
 const ghBase="https://github.com/"+OWNER+"/";
 const repoInfo={
-"Tiverton-Town-Control-Centre":{category:"Tiverton Town",desc:"Live Southern League matchday collector, programme automation, editorial tools and Tivvy Live TV.",links:[["Programme Designer V3","programme-designer-v3.html?v=3.6.13"],["Programme Studio","programme-studio.html"],["Player Card Studio","player-card-studio-v10.html"],["Editorial Inbox","editorial-inbox.html"],["Photo Library","photo-library.html"],["Tivvy Live TV","tivvy-live-tv.html"],["Live collector log","tivvy-live-log.html"],["Paulton match replay","tivvy-live-tv.html?date=2026-11-11&focus=39"],["Tivvy TV test","tivvy-live-saturday-test.html"]]},
+"Tiverton-Town-Control-Centre":{category:"Tiverton Town",desc:"Live Southern League matchday collector, programme automation, editorial tools and Tivvy Live TV.",links:[["Programme Designer Cloud","https://tivvy-programme-v3-storage.nickabull.workers.dev/full-designer"],["Programme Designer V3 legacy","programme-designer-v3.html?v=3.6.13"],["Darren Facebook Updater","tivvy-quickpost.html"],["Programme Studio","programme-studio.html"],["Player Card Studio","player-card-studio-v10.html"],["Editorial Inbox","editorial-inbox.html"],["Photo Library","photo-library.html"],["Tivvy Live TV","tivvy-live-tv.html"],["Live collector log","tivvy-live-log.html"],["Paulton match replay","tivvy-live-tv.html?date=2026-11-11&focus=39"],["Tivvy TV test","tivvy-live-saturday-test.html"]]},
 "Tiverton-Town-Get-Player-Info":{category:"Tiverton Town",desc:"Wix-embedded Match Centre, fixtures, player statistics, details and next away-trip guide.",links:[["Match Centre homepage","tivvy-hub-preview.html?embed=0&view=home#fixtures"],["Complete Match Centre","tivvy-hub-preview.html#fixtures"],["Fixtures & results","index.html"]]},
 "Tiverton-Town-Get-Results":{category:"Tiverton Town",desc:"Automatic league results, standings, live result matrix and published spreadsheet exports.",links:[["Results Centre",""],["Results data","data.json"]]},
 "Bampton-Fair-Control":{category:"Bampton Fair",desc:"Offline-capable event-control pilot: radio positions, messages, incidents and audit trail.",links:[["Fair Control",""]]},
@@ -83,12 +83,33 @@ const repoInfo={
 "Willow-Tree-Vocal-Remover":{category:"Willow Tree",desc:"Willow Tree Audio Studio: existing vocal separator and new Cloudflare-backed production library.",links:[["Original vocal remover",""]]}
 };
 const spotlight=[
-{title:"TIVVY PROGRAMME DESIGNER V3",desc:"Latest V3.6.13 editable programme designer; continue browser QA before production rollout.",repo:"Tiverton-Town-Control-Centre",page:"programme-designer-v3.html?v=3.6.13",badge:"PROGRAMME"},
+{"title":"TIVVY PROGRAMME DESIGNER · CLOUD","desc":"Cloud-backed programme designer and saved programme artwork. Current production entry point.","repo":"Tiverton-Town-Control-Centre","url":"https://tivvy-programme-v3-storage.nickabull.workers.dev/full-designer","badge":"PROGRAMME"},
+{"title":"TIVVY QUICKPOST · DARREN FACEBOOK UPDATER","desc":"Phone-friendly manual relay of Darren Holmes’ Facebook commentary to the matchday displays. Review and submit the GitHub issue to publish.","repo":"Tiverton-Town-Control-Centre","page":"tivvy-quickpost.html","badge":"MATCHDAY"},
+{"title":"TIVVY PROGRAMME DESIGNER V3 · LEGACY","desc":"Previous GitHub-hosted V3.6.13 editor retained for reference; use Cloud for current work.","repo":"Tiverton-Town-Control-Centre","page":"programme-designer-v3.html?v=3.6.13","badge":"ARCHIVE"},
+{"title":"FACEBOOK COMMENTARY SCRATCHPAD","desc":"Alternative manual commentary entry tool; preserves source attribution.","repo":"Tiverton-Town-Control-Centre","page":"tivvy-facebook-scratchpad.html","badge":"MATCHDAY"},
+{"title":"TIVVY LIVE · AS IT HAPPENS","desc":"Browser matchday commentary display, automatically selects the fixture.","repo":"Tiverton-Town-Control-Centre","page":"tivvy-live-saturday-test.html","badge":"MATCHDAY"},
+{"title":"TIVVY TV · COMPATIBILITY MODE","desc":"Alternative TV display for older browser engines; hardware compatibility not guaranteed.","repo":"Tiverton-Town-Control-Centre","page":"tivvy-live-tv-compat.html","badge":"MATCHDAY"},
+{"title":"TIVVY MATCH REPLAY · 5 DECEMBER","desc":"Dated Swindon Supermarine home match replay.","repo":"Tiverton-Town-Control-Centre","page":"match-replays/2026-12-05.html","badge":"ARCHIVE"},
+{"title":"MEN'S FIRST TEAM SQUAD","desc":"Public squad, position tabs, former players and player profiles.","repo":"Tiverton-Town-Control-Centre","url":"https://www.tivertontownfc.uk/mens-first-team-squad","badge":"WEBSITE"},
+{"title":"WOMEN'S FIRST TEAM SQUAD","desc":"Women's squad cards and position groups.","repo":"Tiverton-Town-Control-Centre","page":"women-first-team-squad.html","badge":"WEBSITE"},
+{"title":"MEN'S SQUAD MANAGER V2","desc":"Squad status and editorial management; follow existing export/import workflow.","repo":"Tiverton-Town-Control-Centre","page":"men-squad-manager-v2.html","badge":"EDITORIAL"},
+{"title":"TIVVY PROGRAMME LIBRARY","desc":"Public 2026/27 programme reader and archive.","repo":"Tiverton-Town-Control-Centre","url":"https://www.tivertontownfc.uk/programmes-26-27","badge":"WEBSITE"},
+{"title":"WHAT'S ON AT TIVVY","desc":"Public events and upcoming fixtures.","repo":"Tiverton-Town-Control-Centre","url":"https://www.tivertontownfc.uk/whats-on","badge":"WEBSITE"},
+{"title":"TIVVY EVENTS CENTRE","desc":"Events administration; authorised Wix member role required.","repo":"Tiverton-Town-Control-Centre","url":"https://www.tivertontownfc.uk/whats-on-events-centre","badge":"ADMIN"},
+{"title":"TIVVY FUNDRAISING APPEAL","desc":"Our Town. Our Club. Our Future. Official Crowdfunder donation page.","repo":"Tiverton-Town-Control-Centre","url":"https://www.crowdfunder.co.uk/p/our-town-our-club-our-future","badge":"FUNDRAISING"},
+{"title":"TIVVY SPONSORS ADMIN","desc":"Programme Centre sponsorship tool.","repo":"Tiverton-Town-Control-Centre","page":"sponsors-admin.html","badge":"EDITORIAL"},
+{"title":"TIVVY NEWS PUBLISHER","desc":"Programme Centre news publishing tool.","repo":"Tiverton-Town-Control-Centre","page":"news-publisher.html","badge":"EDITORIAL"},
 {title:"TIVVY PLAYER CARD STUDIO",desc:"Men, Women and Under-18s artwork templates and player cards.",repo:"Tiverton-Town-Control-Centre",page:"player-card-studio-v10.html",badge:"ARTWORK"},
 {title:"TIVVY LIVE TV",desc:"16:9 live Southern League match ticker for home or sports-bar televisions.",repo:"Tiverton-Town-Control-Centre",page:"tivvy-live-tv.html",badge:"MATCHDAY"},
 {title:"TIVVY LIVE LOG",desc:"Persistent matchday audit: goals, cards, substitutions, X arrivals and errors.",repo:"Tiverton-Town-Control-Centre",page:"tivvy-live-log.html",badge:"AUTOMATION"},
 {title:"TIVVY MATCH CENTRE",desc:"Homepage, fixtures, results, player detail and the Away Trip dropdown.",repo:"Tiverton-Town-Get-Player-Info",page:"tivvy-hub-preview.html?embed=0&view=home#fixtures",badge:"WEBSITE"},
 {title:"TIVVY RESULTS CENTRE",desc:"Automatically updated league data and results matrix.",repo:"Tiverton-Town-Get-Results",page:"",badge:"DATA"},
+{"title":"BAMPTON FAIR DASHBOARD","desc":"Fair dashboard live loader.","repo":"Bampton-Fair-Control","page":"fair-dashboard/live.html","badge":"EVENT"},
+{"title":"BAMPTON FAIR JOBS MATRIX","desc":"Current jobs matrix live loader.","repo":"Bampton-Fair-Control","page":"fair-jobs/live.html","badge":"EVENT"},
+{"title":"BAMPTON FAIR PITCH DESIGNER","desc":"Pitch Designer live entry point; verify the active version in the editor.","repo":"Bampton-Fair-Control","page":"pitch-designer/live.html","badge":"EVENT"},
+{"title":"ELDORET NERD CENTRAL","desc":"Whole-house V2.20 interface; live device control depends on local connectivity.","repo":"Eldoret-Home-Automation","page":"nerd-central-v220.html","badge":"HOME"},
+{"title":"BULLDOG DESIGN CENTRE","desc":"Eldoret artwork and interface design tools.","repo":"Eldoret-Home-Automation","page":"design-centre.html","badge":"HOME"},
+{"title":"WILLOW TREE BOX OFFICE PREVIEW","desc":"TicketSource integration design preview with fictional figures, not live sales.","repo":"Tiverton-Town-Control-Centre","page":"willow-tree-box-office-preview.html","badge":"TICKETING","category":"Willow Tree"},
 {title:"ELDORET PLAYOUT DEMO",desc:"Browser radio playout with dual decks, cart wall and running order.",repo:"Eldoret-Playout-Demo",page:"",badge:"RADIO"},
 {title:"BAMPTON FAIR CONTROL",desc:"Operator incident and radio-control prototype.",repo:"Bampton-Fair-Control",page:"",badge:"EVENT"},
 {title:"HOME AUTOMATION",desc:"The Eldoret touchscreen and home-systems dashboard.",repo:"Eldoret-Home-Automation",page:"",badge:"HOME"},
@@ -98,7 +119,7 @@ const spotlight=[
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function pageUrl(repo,path=""){return publicBase+repo+"/"+path}
+function pageUrl(repo,path=""){return /^https:\/\//i.test(path)?path:publicBase+repo+"/"+path}
 const knownNames=Object.keys(repoInfo);
 let publicRepos=[],visible=[],lastSuccess=0;
 function makeLink(text,url,primary=false){
@@ -180,7 +201,7 @@ function render(){
  for(const card of $("featured").children){
   card.hidden=!!(needle&&!card.dataset.search.includes(needle))||(cat!=="all"&&card.dataset.category!==cat);
  }
- $("empty").style.display=matched?"none":"block";
+ $("empty").style.display=(matched||[...$("featured").children].some(card=>!card.hidden))?"none":"block";
  $("number").textContent=names.length;
  $("publicCount").textContent=Math.max(0,names.length-names.filter(n=>repoInfo[n]?.private).length);
  $("privateCount").textContent=names.filter(n=>repoInfo[n]?.private).length;

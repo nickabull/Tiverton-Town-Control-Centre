@@ -58,15 +58,22 @@ def make_timeline(data, manual):
                 msg = event.get("player") or "Player unknown"
             else:
                 kind = "SUBSTITUTION"
-                msg = (event.get("player") or "Player on") + " ▲  /  " + (event.get("off") or "Player off") + " ▼"
-            team = ""
+                msg = event.get("player") or "Player on"
+            team = "Team unconfirmed"
+            tivvy_id = "6a0adf9eda5d0d0847a02400"
+            ids = {str(e.get("teamId")) for group in (data.get("incidents") or {}).values() if isinstance(group, list) for e in group if e.get("teamId")}
+            tid = str(event.get("teamId") or "")
+            if tid == tivvy_id:
+                team = TIVVY
+            elif tid and tivvy_id in ids and len(ids) == 2 and tid in ids:
+                team = data.get("away") if data.get("home") == TIVVY else data.get("home")
             # The names below are separate for display, but never assign an
             # unknown source team ID to either side by guesswork.
             items.append({
                 "minute": minute, "sort": minute,
                 "source": "SOUTHERN LEAGUE · OFFICIAL INCIDENT",
                 "kind": kind, "message": msg, "teamId": event.get("teamId"), "team": team,
-                "time": "",
+                "time": "", "off": event.get("off") or event.get("playerOff"), "minuteLabel": event.get("minuteLabel"), "penalty": "PENALTY" in str(event.get("eventType", "")),
             })
     for post in manual:
         text = str(post.get("text") or "").strip()
@@ -107,13 +114,18 @@ def render(data, manual):
     cards = []
     for item in items:
         label = esc(item["kind"])
-        when = (str(item["minute"]) + "′") if item["minute"] is not None and item["minute"] >= 0 else esc(item["time"] or "—")
+        when = (str(item.get("minuteLabel") or item["minute"]) + "′") if item["minute"] is not None and item["minute"] >= 0 else esc(item["time"] or "—")
         css = "official" if item["source"].startswith("SOUTHERN LEAGUE") else "facebook"
         text = esc(item["message"])
+        kind = {"GOAL": "penalty" if item.get("penalty") else "goal", "YELLOW CARD": "yellow", "RED CARD": "red", "SUBSTITUTION": "sub"}.get(item["kind"], "")
+        if css == "official" and kind == "sub":
+            text = '<span class="on">▲ ON · ' + text + '</span><br>' + ('<span class="off">▼ OFF · ' + esc(item["off"]) + '</span>' if item.get("off") else "Outgoing player not individually confirmed")
+        feed = "SOUTHERN LEAGUE · OFFICIAL DATA" if css == "official" else "FACEBOOK · " + item["source"]
         cards.append(
             '<article class="event ' + css + '"><div class="eventhead"><span class="moment">' + when +
-            '</span><span class="eventtype">' + label + '</span></div>' +
-            '<div class="message">' + text + '</div><div class="source">' + esc(item["source"]) + '</div></article>'
+            '</span><span class="feed">' + esc(feed) + '</span></div>' +
+            ('<div class="source">' + esc(item.get("team")) + '</div><div class="eventtype ' + kind + '">' + label + '</div>' if css == "official" else '<div class="eventtype">' + label + '</div>') +
+            '<div class="message">' + text + '</div></article>'
         )
     note = (
         "Includes verified Southern League match incidents and " +
@@ -134,7 +146,7 @@ h1{{color:#ffda00;font-size:clamp(36px,6vw,64px);margin:5px 0 12px;line-height:1
 .score{{font-size:clamp(23px,4vw,40px);line-height:1.15;margin:0 0 18px}}
 .info{{padding:12px 14px;border:1px solid #555;border-radius:6px;color:#dedede;font-size:13px;margin-bottom:18px}}
 .event{{border:1px solid #454545;border-left:5px solid #419cff;background:#242424;border-radius:6px;padding:13px 15px;margin:0 0 11px}}
-.event.facebook{{border-left-color:#ffda00}}
+.event.official{{border-left-color:#65db9c}}.event.facebook{{border-left-color:#72baff}}.feed{{font:700 21px Antonio,Impact,sans-serif}}.official .feed{{color:#65db9c}}.facebook .feed{{color:#72baff}}.eventtype.goal{{color:#72baff}}.eventtype.penalty{{color:#ff82c8}}.eventtype.yellow{{color:#ffe75c}}.eventtype.red,.off{{color:#ff7078}}.eventtype.sub,.on{{color:#65db9c}}.on,.off{{font-weight:bold}}
 .eventhead{{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:7px}}
 .moment{{font-size:24px;color:#ffda00}}.eventtype{{font-size:21px;color:white}}
 .message{{font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}}

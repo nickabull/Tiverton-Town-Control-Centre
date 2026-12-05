@@ -4,7 +4,7 @@
   "status": "FullTime",
   "verified": true,
   "source": "Southern League public API through Tivvy Live collector",
-  "sourceCheckedAt": "2026-11-30T21:22:13.815Z",
+  "sourceCheckedAt": "2026-12-05T19:07:44.404Z",
   "sourceMatchUrl": "https://www.southern-football-league.co.uk/match/6a5a1cc3ce9ef452b61f44e0",
   "competition": "SLD1S",
   "home": "Tiverton Town",
@@ -462,5 +462,7 @@
     "resultsMatrix": "Import full season league fixture grid separately",
     "matchReport": "Await Darren's reviewed editorial copy",
     "programmeArtwork": "Never overwritten by this export"
-  }
+  },
+  "attendance": 194,
+  "verificationNotes": "Verified from official match-sheet and score screenshots provided 14 Nov 2026. 3-1 final; goal scorers Cane 16',35' and Koita 40'."
 }

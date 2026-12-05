@@ -4,7 +4,7 @@
   "status": "FullTime",
   "verified": true,
   "source": "Southern League public API through Tivvy Live collector",
-  "sourceCheckedAt": "2026-12-05T17:21:45.483Z",
+  "sourceCheckedAt": "2026-12-05T19:07:47.527Z",
   "sourceMatchUrl": "https://www.southern-football-league.co.uk/match/6a5a1d2ace9ef452b61f4565",
   "competition": "SLD1S",
   "home": "Tiverton Town",
@@ -726,6 +726,6 @@
   "attendance": 250,
   "referee": "Matthew Uren",
   "halfTime": "1-2",
-  "verificationNotes": "Official final score and user-supplied Southern League final line-up screenshots, reconciled against Match Centre. The 75th-minute booking is Miles Ferguson in final line-up, not Jowan Partridge as in earlier collector snapshot. 65th-minute substitution group verified; individual pairing not asserted except where earlier collector identifies it.",
-  "incidentSource": "https://www.southern-football-league.co.uk/match/6a5a1d2ace9ef452b61f4565"
+  "incidentSource": "https://www.southern-football-league.co.uk/match/6a5a1d2ace9ef452b61f4565",
+  "verificationNotes": "Official Southern League match sheet screenshots supplied by club editor on 5 Dec 2026. FT 2-5, HT 1-2, attendance 250, referee Matthew Uren. Both starting XIs and four named substitutes per side verified; fifth slots N/A. Tiverton 65' substitutions: Corey Koerner and Jack Kennell off, Finn Roberts and Toby Stephens on; exact individual pairings unconfirmed."
 }

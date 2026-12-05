@@ -4,7 +4,7 @@
   "status": "FullTime",
   "verified": true,
   "source": "Southern League public API through Tivvy Live collector",
-  "sourceCheckedAt": "2026-11-30T21:22:14.988Z",
+  "sourceCheckedAt": "2026-12-05T19:07:45.537Z",
   "sourceMatchUrl": "https://www.southern-football-league.co.uk/match/6a5a1cc3ce9ef452b61f4508",
   "competition": "SLD1S",
   "home": "Melksham Town",
@@ -19,91 +19,92 @@
   "incidents": {
     "goals": [
       {
+        "eventType": "GOAL",
         "minute": 5,
         "player": "Louis Jagger Cane",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 0,
           "away": 1
-        },
-        "eventType": "GOAL"
+        }
       },
       {
+        "eventType": "GOAL",
         "minute": 28,
         "player": "Evander Marvin Grubb",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 0,
           "away": 2
-        },
-        "eventType": "GOAL"
+        }
       },
       {
+        "eventType": "GOAL_FROM_PENALTY",
         "minute": 64,
         "player": "Asa Hall",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 0,
           "away": 3
-        },
-        "eventType": "GOAL_FROM_PENALTY"
+        }
       }
     ],
     "yellowCards": [
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 33,
         "player": "Samuel Lanre Francis",
         "teamId": "6a0adf9eda5d0d0847a02425",
         "score": {
           "home": 0,
           "away": 2
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 33,
         "player": "Jacob Robert Wellington",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 0,
           "away": 2
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 50,
         "player": "Asa Hall",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 0,
           "away": 2
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 56,
         "player": "Joshua Terry",
         "teamId": "6a0adf9eda5d0d0847a02425",
         "score": {
           "home": 0,
           "away": 2
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 63,
         "player": "Leon Greenland",
         "teamId": "6a0adf9eda5d0d0847a02425",
         "score": {
           "home": 0,
           "away": 2
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       }
     ],
     "redCards": [],
     "substitutions": [
       {
+        "eventType": "SUBSTITUTION",
         "minute": 46,
         "player": "Joshua Terry",
         "teamId": "6a0adf9eda5d0d0847a02425",
@@ -111,10 +112,10 @@
           "home": 0,
           "away": 2
         },
-        "eventType": "SUBSTITUTION",
         "off": "Daniel Paul Mcbeam"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 46,
         "player": "Alex Hallett",
         "teamId": "6a0adf9eda5d0d0847a02425",
@@ -122,10 +123,10 @@
           "home": 0,
           "away": 2
         },
-        "eventType": "SUBSTITUTION",
         "off": "Aron Byfield"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 46,
         "player": "Chris Zebroski",
         "teamId": "6a0adf9eda5d0d0847a02425",
@@ -133,10 +134,10 @@
           "home": 0,
           "away": 2
         },
-        "eventType": "SUBSTITUTION",
         "off": "Thomas Dowell"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 72,
         "player": "Toby Stephens",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -144,10 +145,10 @@
           "home": 0,
           "away": 3
         },
-        "eventType": "SUBSTITUTION",
         "off": "Evander Marvin Grubb"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 75,
         "player": "Joshua William Bissett",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -155,10 +156,10 @@
           "home": 0,
           "away": 3
         },
-        "eventType": "SUBSTITUTION",
         "off": "Dan Koita"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 79,
         "player": "Dean Griffiths",
         "teamId": "6a0adf9eda5d0d0847a02425",
@@ -166,10 +167,10 @@
           "home": 0,
           "away": 3
         },
-        "eventType": "SUBSTITUTION",
         "off": "Kitan Jaiyeoba"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 81,
         "player": "Ryan Richard Keates",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -177,7 +178,6 @@
           "home": 0,
           "away": 3
         },
-        "eventType": "SUBSTITUTION",
         "off": "Jacob Robert Wellington"
       }
     ],
@@ -423,5 +423,8 @@
     "resultsMatrix": "Import full season league fixture grid separately",
     "matchReport": "Await Darren's reviewed editorial copy",
     "programmeArtwork": "Never overwritten by this export"
-  }
+  },
+  "attendance": 520,
+  "incidentSource": "https://www.southern-football-league.co.uk/match/6a5a1cc3ce9ef452b61f4508",
+  "verificationNotes": "Full player XI, used substitutes, scorer times, substitution times and Tiverton cards checked against user-supplied screenshot of official Southern League match sheet on 21 Nov 2026. Three unused substitute slots displayed as N/A by source; no extra players inferred."
 }

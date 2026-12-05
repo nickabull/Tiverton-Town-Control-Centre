@@ -4,7 +4,7 @@
   "status": "FullTime",
   "verified": true,
   "source": "Southern League public API through Tivvy Live collector",
-  "sourceCheckedAt": "2026-11-30T21:22:16.048Z",
+  "sourceCheckedAt": "2026-12-05T19:07:46.169Z",
   "sourceMatchUrl": "https://www.southern-football-league.co.uk/match/6a5a1aacce9ef452b61f42e5",
   "competition": "SLD1S",
   "home": "Swindon Supermarine",
@@ -19,61 +19,62 @@
   "incidents": {
     "goals": [
       {
+        "eventType": "GOAL",
         "minute": 59,
         "player": "Zach Rugman",
         "teamId": "6a0adf9eda5d0d0847a02417",
         "score": {
           "home": 1,
           "away": 0
-        },
-        "eventType": "GOAL"
+        }
       }
     ],
     "yellowCards": [
       {
-        "minute": 66,
+        "eventType": "FIRST_YELLOW_CARD",
+        "minute": 67,
         "player": "Olly Case",
         "teamId": "6a0adf9eda5d0d0847a02417",
         "score": {
           "home": 1,
           "away": 0
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 69,
         "player": "Joe Shepherd",
         "teamId": "6a0adf9eda5d0d0847a02417",
         "score": {
           "home": 1,
           "away": 0
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 70,
         "player": "Aiden Lee Horne",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 1,
           "away": 0
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 74,
         "player": "Evander Marvin Grubb",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 1,
           "away": 0
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       }
     ],
     "redCards": [],
     "substitutions": [
       {
+        "eventType": "SUBSTITUTION",
         "minute": 20,
         "player": "Joshua William Bissett",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -81,10 +82,10 @@
           "home": 0,
           "away": 0
         },
-        "eventType": "SUBSTITUTION",
         "off": "Louis Jagger Cane"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 46,
         "player": "Aiden Lee Horne",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -92,10 +93,10 @@
           "home": 0,
           "away": 0
         },
-        "eventType": "SUBSTITUTION",
         "off": "Joshua William Bissett"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 67,
         "player": "Evander Marvin Grubb",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -103,32 +104,32 @@
           "home": 1,
           "away": 0
         },
-        "eventType": "SUBSTITUTION",
         "off": "Aaron Wellington"
       },
       {
-        "minute": 75,
-        "player": "Conor Lynch",
-        "teamId": "6a0adf9eda5d0d0847a02417",
-        "score": {
-          "home": 1,
-          "away": 0
-        },
         "eventType": "SUBSTITUTION",
-        "off": "Dan Warre"
-      },
-      {
-        "minute": 75,
+        "minute": 76,
         "player": "Sal Abubakar",
         "teamId": "6a0adf9eda5d0d0847a02417",
         "score": {
           "home": 1,
           "away": 0
         },
-        "eventType": "SUBSTITUTION",
         "off": "Tyger-J Hall"
       },
       {
+        "eventType": "SUBSTITUTION",
+        "minute": 76,
+        "player": "Conor Lynch",
+        "teamId": "6a0adf9eda5d0d0847a02417",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "off": "Dan Warre"
+      },
+      {
+        "eventType": "SUBSTITUTION",
         "minute": 82,
         "player": "Finn Roberts",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -136,18 +137,17 @@
           "home": 1,
           "away": 0
         },
-        "eventType": "SUBSTITUTION",
         "off": "Corey Hayden Koerner"
       },
       {
-        "minute": 92,
+        "eventType": "SUBSTITUTION",
+        "minute": 94,
         "player": "Jacob Bancroft",
         "teamId": "6a0adf9eda5d0d0847a02417",
         "score": {
           "home": 1,
           "away": 0
         },
-        "eventType": "SUBSTITUTION",
         "off": "Marcel Lewis"
       }
     ],
@@ -384,5 +384,8 @@
     "matchReport": "Await Darren's reviewed editorial copy",
     "programmeArtwork": "Never overwritten by this export"
   },
+  "attendance": 178,
+  "incidentSource": "https://www.southern-football-league.co.uk/match/6a5a1aacce9ef452b61f42e5",
+  "verificationNotes": "Tiverton Starting XI, four named substitutes, substitution times, two yellow cards and attendance checked against user-supplied 23 Nov 2026 Southern League match sheet screenshots. Blank fifth substitute displayed as N/A by source; not invented. Opponent scorer details not part of this teamsheet extract.",
   "officialReportUrl": "https://www.tivertontownfc.uk/post/supermarine-sink-tivvy-as-unbeaten-run-ends"
 }

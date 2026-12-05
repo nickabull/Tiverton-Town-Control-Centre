@@ -423,7 +423,7 @@ const date=config.date;
  function prematchLabel(){const remaining=kickoffAt-Date.now();if(!Number.isFinite(remaining)||remaining<=0)return "AWAITING LIVE FEED";const seconds=Math.max(0,Math.ceil(remaining/1000));const days=Math.floor(seconds/86400),hours=Math.floor(seconds%86400/3600),mins=Math.floor(seconds%3600/60),secs=seconds%60;return "KICK-OFF IN "+(days?days+"D ":"")+pad2(hours)+"H "+pad2(mins)+"M "+pad2(secs)+"S"}
 const $=id=>document.getElementById(id);
 const uk=t=>t&&Number.isFinite(Date.parse(t))?matchday.uk(Date.parse(t),false):"unknown";
-const abbreviate={"joshua william bissett":"Josh Bissett","jacob robert wellington":"Jacob Wellington","matthew liam wood":"Matt Wood","corey hayden koerner":"Corey Koerner","louis jagger cane":"Louis Jagger Cane","evander marvin grubb":"Evander Grubb","jack william kennell":"Jack Kennell"};
+const abbreviate={"joshua william bissett":"Josh Bissett","jacob robert wellington":"Jacob Wellington","matthew liam wood":"Matt Wood","corey hayden koerner":"Corey Koerner","louis jagger cane":"Louis Jagger Cane","evander marvin grubb":"Evander Grubb","jack william kennell":"Jack Kennell","aiden lee horne":"Aiden Horne","ryan richard keates":"Ryan Keates"};
 function name(raw){const x=String(raw||"").trim();const k=x.toLowerCase().replace(/\s+/g," ");if(abbreviate[k])return abbreviate[k];const p=x.split(/\s+/);return p.length>2?p[0]+" "+p[p.length-1]:x}
 function person(e){return name(safeGet(e.person,"name")||e.personName||e.player)}
 function type(e){return String(e.eventType||e.type||"").toUpperCase()}

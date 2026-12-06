@@ -4,7 +4,7 @@
   "status": "FullTime",
   "verified": true,
   "source": "Southern League public API through Tivvy Live collector",
-  "sourceCheckedAt": "2026-12-05T19:07:47.527Z",
+  "sourceCheckedAt": "2026-12-06T07:24:13.194Z",
   "sourceMatchUrl": "https://www.southern-football-league.co.uk/match/6a5a1d2ace9ef452b61f4565",
   "competition": "SLD1S",
   "home": "Tiverton Town",
@@ -143,7 +143,7 @@
           "home": 1,
           "away": 3
         },
-        "off": null
+        "off": "Corey Hayden Koerner"
       },
       {
         "eventType": "SUBSTITUTION",

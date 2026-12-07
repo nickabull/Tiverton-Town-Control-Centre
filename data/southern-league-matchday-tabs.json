@@ -1,25 +1,20 @@
 {
-  "date": "2026-12-06",
-  "checkedAt": "2026-12-06T23:05:02.907Z",
+  "date": "2026-12-07",
+  "checkedAt": "2026-12-07T04:12:38.063Z",
   "source": "Southern League public match API",
   "status": "ok",
   "matches": [
     {
-      "id": "6b0015db57f80b5d323315f0",
-      "home": "Plymouth Parkway",
-      "away": "Barnet",
-      "kickoff": "17:30",
+      "id": "6a5a1b0ece9ef452b61f431a",
+      "home": "Redditch United",
+      "away": "Banbury United",
+      "kickoff": "19:45",
       "status": "NotKickedOff",
       "homeScore": 0,
       "awayScore": 0,
-      "competition": "unclassified"
+      "competition": "premiercentral"
     }
   ],
-  "unclassified": [
-    {
-      "home": "Plymouth Parkway",
-      "away": "Barnet"
-    }
-  ],
+  "unclassified": [],
   "apiMatches": 1
 }

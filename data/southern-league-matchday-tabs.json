@@ -1,20 +1,129 @@
 {
-  "date": "2026-12-07",
-  "checkedAt": "2026-12-07T04:12:38.063Z",
+  "date": "2026-12-08",
+  "checkedAt": "2026-12-08T05:32:28.695Z",
   "source": "Southern League public match API",
   "status": "ok",
   "matches": [
     {
-      "id": "6a5a1b0ece9ef452b61f431a",
-      "home": "Redditch United",
-      "away": "Banbury United",
+      "id": "6a5a19f5ce9ef452b61f41aa",
+      "home": "Hartpury FC",
+      "away": "Slimbridge AFC",
+      "kickoff": "19:45",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onesouth"
+    },
+    {
+      "id": "6a5a1aacce9ef452b61f42d7",
+      "home": "Haringey Borough",
+      "away": "Winslow United",
+      "kickoff": "19:45",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6a5a1aacce9ef452b61f42dc",
+      "home": "Waltham Abbey",
+      "away": "Biggleswade FC",
+      "kickoff": "19:45",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6a5a1b0ece9ef452b61f4319",
+      "home": "Leiston",
+      "away": "Halesowen Town",
       "kickoff": "19:45",
       "status": "NotKickedOff",
       "homeScore": 0,
       "awayScore": 0,
       "competition": "premiercentral"
+    },
+    {
+      "id": "6a5a1b79ce9ef452b61f43ae",
+      "home": "Sholing FC",
+      "away": "Uxbridge",
+      "kickoff": "19:45",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1b79ce9ef452b61f43c8",
+      "home": "Alvechurch",
+      "away": "Bromsgrove Sporting",
+      "kickoff": "19:45",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiercentral"
+    },
+    {
+      "id": "6a5a1bf6ce9ef452b61f4419",
+      "home": "Malvern Town",
+      "away": "Bath City",
+      "kickoff": "19:45",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1cc3ce9ef452b61f44a1",
+      "home": "Beaconsfield Town",
+      "away": "Thame United",
+      "kickoff": "19:45",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6a5a1cc3ce9ef452b61f44d0",
+      "home": "Didcot Town",
+      "away": "Marlow",
+      "kickoff": "19:45",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6af34141de92ae25f2982e01",
+      "home": "Leverstock Green",
+      "away": "Berkhamsted",
+      "kickoff": "19:45",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "unclassified"
+    },
+    {
+      "id": "6b0fee395abbeb120329a40a",
+      "home": "Dorchester Town",
+      "away": "Weymouth FC",
+      "kickoff": "19:45",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "unclassified"
     }
   ],
-  "unclassified": [],
-  "apiMatches": 1
+  "unclassified": [
+    {
+      "home": "Leverstock Green",
+      "away": "Berkhamsted"
+    },
+    {
+      "home": "Dorchester Town",
+      "away": "Weymouth FC"
+    }
+  ],
+  "apiMatches": 11
 }

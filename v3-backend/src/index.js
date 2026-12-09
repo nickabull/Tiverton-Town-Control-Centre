@@ -1,3 +1,4 @@
+import vivCatalogueSnapshot from "../../data/flickr-gallery.json";
 import britishWords from "./editorial-lexicon.generated.js";
 const editorialLexicon=new Set(britishWords);
 // Tivvy Programme Designer V3.2 storage API.
@@ -493,20 +494,31 @@ async function getReferencePage(env,issueId,pageNumber){
 
 // Read-only discovery and originals from the existing public Viv catalogue.
 const VIV_OWNER="90186291@N04";
-const VIV_INDEX="https://nickabull.github.io/Tiverton-Town-Control-Centre/data/flickr-gallery.json";
+const VIV_INDEXES=[
+ ["repository","https://raw.githubusercontent.com/nickabull/Tiverton-Town-Control-Centre/main/data/flickr-gallery.json"],
+ ["published","https://nickabull.github.io/Tiverton-Town-Control-Centre/data/flickr-gallery.json"]
+];
 const VIV_ORIGINAL_LIMIT=25_000_000;
+function validVivCatalogue(c){return c?.owner_id===VIV_OWNER&&Array.isArray(c.rows)&&Array.isArray(c.photo_fields)}
 async function loadVivCatalogue(){
- let response;
- try{response=await fetch(VIV_INDEX,{redirect:"error",cf:{cacheEverything:true,cacheTtl:300}})}
- catch{throw Error("Viv’s Flickr catalogue is temporarily unavailable")}
- if(!response.ok||Number(response.headers.get("content-length")||0)>12_000_000)throw Error("Viv’s Flickr catalogue is temporarily unavailable");
- const raw=await response.text();
- if(raw.length>12_000_000)throw Error("Viv’s Flickr catalogue exceeds the search budget");
- const catalogue=JSON.parse(raw);
- if(catalogue.owner_id!==VIV_OWNER||!Array.isArray(catalogue.rows)||!Array.isArray(catalogue.photo_fields))throw Error("Viv’s Flickr catalogue has not been verified");
+ let catalogue,from_snapshot=false;
+ try{
+  catalogue=await Promise.any(VIV_INDEXES.map(async ([label,index])=>{
+   const response=await fetch(index,{redirect:"error",signal:AbortSignal.timeout(3500),cf:{cacheEverything:true,cacheTtl:300}});
+   if(!response.ok||Number(response.headers.get("content-length")||0)>12_000_000)throw Error(label+" unavailable");
+   const raw=await response.text();
+   if(raw.length>12_000_000)throw Error(label+" is too large");
+   const c=JSON.parse(raw);
+   if(!validVivCatalogue(c))throw Error(label+" has not been verified");
+   return c;
+  }));
+ }catch{
+  if(!validVivCatalogue(vivCatalogueSnapshot))throw Error("Viv’s Flickr catalogue is temporarily unavailable");
+  catalogue=vivCatalogueSnapshot;from_snapshot=true;
+ }
  const get=(row,key)=>String(row[catalogue.photo_fields.indexOf(key)]||"");
  const albums=new Map((catalogue.albums||[]).filter(a=>/^\d{6,24}$/.test(String(a.album_id))).map(a=>[String(a.album_id),a]));
- return {catalogue,get,albums};
+ return {catalogue,get,albums,from_snapshot};
 }
 function vivStaticURL(raw,id,original=false){
  try{
@@ -522,7 +534,7 @@ async function vivFlickrDiscovery(url){
  const album=String(url.searchParams.get("album")||"");
  if(album&&!/^\d{6,24}$/.test(album))return failure("Invalid Flickr album",400);
  try{
-  const {catalogue,get,albums}=await loadVivCatalogue(),results=[];
+  const {catalogue,get,albums,from_snapshot}=await loadVivCatalogue(),results=[];
   let total_matches=0;
   for(const row of catalogue.rows){
    if(!Array.isArray(row))continue;
@@ -536,7 +548,7 @@ async function vivFlickrDiscovery(url){
     thumbnail_url:vivStaticURL(get(row,"thumbnail_url"),photo_id)||null,original_available:!!vivStaticURL(get(row,"original_url"),photo_id,true),
     source_url:"https://www.flickr.com/photos/"+VIV_OWNER+"/"+photo_id+"/",credit:"Viv Curtis",license:get(row,"license")||"Unverified; check rights before reuse"});
   }
-  return json({ok:true,provider:"Viv Curtis Flickr public index",source_updated_at:catalogue.updated_at||null,total:catalogue.rows.length,total_matches,
+  return json({ok:true,provider:"Viv Curtis Flickr public index",source_updated_at:catalogue.updated_at||null,from_snapshot,total:catalogue.rows.length,total_matches,
    albums:Array.from(albums,([id,a])=>({id,title:String(a.title||"Flickr album")})),results});
  }catch(e){return failure(e.message||"Viv’s Flickr discovery is unavailable",503)}
 }
@@ -2500,7 +2512,7 @@ function planVerifiedTables(pages,data){
     };el.append(button)
    }
    const total=viv?Number(result.total_matches):el.childElementCount;
-   artSay(!el.childElementCount?(viv?"No matching Flickr photos. Try an opponent, player, album or YYYY-MM-DD date.":"No matching images."):(el.childElementCount+" matching images shown"+(total>el.childElementCount?" of "+total:"")+(viv?" · Viv Curtis":"")));
+   artSay(!el.childElementCount?(viv?"No matching Flickr photos. Try an opponent, player, album or YYYY-MM-DD date.":"No matching images."):(el.childElementCount+" matching images shown"+(total>el.childElementCount?" of "+total:"")+(viv?" · Viv Curtis"+(result.from_snapshot&&result.source_updated_at?" · Catalogue snapshot "+String(result.source_updated_at).slice(0,10):""):"")));
   }catch(e){if(token===artworkSearchSerial&&$("artworkDialog").open)artSay((viv?"Flickr search unavailable: ":"Library search unavailable: ")+e.message)}
  }
  function openArtwork(data){

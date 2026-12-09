@@ -38,3 +38,5 @@ Antonio for headings, controls and page/layer names; Arial for longer help, stat
 
 ## 9 December 2026 · Arial Designer interface
 Nick approved Arial throughout the Designer controls and labels. Only UI CSS and the native HTML pin changed (native `5719150b17b4d1a0a11293b9b4eb6c41580eb6c2`). Existing programme fonts, matrix/table styling, artwork, data and exports preserved; isolated Chrome verified Arial chrome and original Antonio artwork, and no autosave. Use the scoped Worker workflow with a dry-run before explicit deployment.
+
+Live: explicitly approved deploy [48276580133](https://github.com/nickabull/Tiverton-Town-Control-Centre/actions/runs/48276580133) passed scoped build, deployment and Access smoke. An authenticated read-only check of Slimbridge v7 verified Arial chrome and original Antonio cover typography. No issue revisions were written for testing or deployment.

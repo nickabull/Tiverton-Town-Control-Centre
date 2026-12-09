@@ -491,38 +491,78 @@ async function getReferencePage(env,issueId,pageNumber){
  return getAsset(env,issueId,row.asset_id);
 }
 
-// Read-only source discovery using the existing hourly public Viv Curtis Flickr index.
-// This does NOT download, claim ownership of, or modify third-party photographs.
+// Read-only discovery and originals from the existing public Viv catalogue.
+const VIV_OWNER="90186291@N04";
+const VIV_INDEX="https://nickabull.github.io/Tiverton-Town-Control-Centre/data/flickr-gallery.json";
+const VIV_ORIGINAL_LIMIT=25_000_000;
+async function loadVivCatalogue(){
+ let response;
+ try{response=await fetch(VIV_INDEX,{redirect:"error",cf:{cacheEverything:true,cacheTtl:300}})}
+ catch{throw Error("Viv’s Flickr catalogue is temporarily unavailable")}
+ if(!response.ok||Number(response.headers.get("content-length")||0)>12_000_000)throw Error("Viv’s Flickr catalogue is temporarily unavailable");
+ const raw=await response.text();
+ if(raw.length>12_000_000)throw Error("Viv’s Flickr catalogue exceeds the search budget");
+ const catalogue=JSON.parse(raw);
+ if(catalogue.owner_id!==VIV_OWNER||!Array.isArray(catalogue.rows)||!Array.isArray(catalogue.photo_fields))throw Error("Viv’s Flickr catalogue has not been verified");
+ const get=(row,key)=>String(row[catalogue.photo_fields.indexOf(key)]||"");
+ const albums=new Map((catalogue.albums||[]).filter(a=>/^\d{6,24}$/.test(String(a.album_id))).map(a=>[String(a.album_id),a]));
+ return {catalogue,get,albums};
+}
+function vivStaticURL(raw,id,original=false){
+ try{
+  const u=new URL(raw);
+  if(u.origin!=="https://live.staticflickr.com"||u.username||u.password||u.search||u.hash)return "";
+  const m=u.pathname.match(/^\/\d{1,10}\/(\d{6,24})_[a-f0-9]{6,32}(?:_([a-z0-9]{1,4}))?\.(?:jpe?g|png|webp|gif|avif)$/i);
+  return m&&m[1]===id&&(!original||m[2]==="o")?u.href:"";
+ }catch{return ""}
+}
 async function vivFlickrDiscovery(url){
  const q=String(url.searchParams.get("q")||"").trim().toLowerCase().slice(0,120);
- const source="https://nickabull.github.io/Tiverton-Town-Control-Centre/data/flickr-gallery.json";
- let response;
- try{response=await fetch(source,{cf:{cacheEverything:true,cacheTtl:300}})}
- catch{return json({ok:false,error:"Viv public catalogue is currently unavailable; no photos imported"},503)}
- if(!response.ok)return json({ok:false,error:"Viv catalogue not published yet; existing source workflow must index it first"},503);
- const length=Number(response.headers.get("content-length")||0);
- if(length>12_000_000)return failure("Public photo index exceeds preview size budget",413);
- const raw=await response.text();
- if(raw.length>12_000_000)return failure("Public photo index too large",413);
- let catalog;try{catalog=JSON.parse(raw)}catch{return json({ok:false,error:"Flickr index unavailable or malformed"},503)}
- if(!Array.isArray(catalog.rows)||!Array.isArray(catalog.photo_fields))return json({ok:false,error:"Flickr catalogue is not populated"},503);
- const fields=catalog.photo_fields,rows=[];
- const find=(row,key)=>row[fields.indexOf(key)]||"";
- for(const row of catalog.rows){
-  if(!Array.isArray(row))continue;
-  const photo_id=String(find(row,"photo_id")),title=String(find(row,"title"));
-  const date_taken=String(find(row,"date_taken")),tags=String(find(row,"tags"));
-  const thumbnail_url=String(find(row,"thumbnail_url"));
-  const original_url=String(find(row,"original_url"));
-  const source_url=String(find(row,"source_url")||"https://www.flickr.com/photos/90186291@N04/"+photo_id+"/");
-  if(!/^\d+$/.test(photo_id))continue;
-  if(q&&!(title+" "+date_taken+" "+tags+" "+String(find(row,"album_id"))).toLowerCase().includes(q))continue;
-  rows.push({photo_id,title,date_taken,tags,thumbnail_url:thumbnail_url.startsWith("https://")?thumbnail_url:null,
-   original_available:original_url.startsWith("https://"),source_url,credit:"Viv Curtis",
-   license:String(find(row,"license")||"Unverified; check rights before reuse")});
-  if(rows.length>=100)break;
- }
- return json({ok:true,provider:"Viv Curtis Flickr public index",source_updated_at:catalog.updated_at||null,total:(catalog.rows||[]).length,results:rows});
+ const terms=q.split(/\s+/).filter(Boolean);
+ const album=String(url.searchParams.get("album")||"");
+ if(album&&!/^\d{6,24}$/.test(album))return failure("Invalid Flickr album",400);
+ try{
+  const {catalogue,get,albums}=await loadVivCatalogue(),results=[];
+  let total_matches=0;
+  for(const row of catalogue.rows){
+   if(!Array.isArray(row))continue;
+   const photo_id=get(row,"photo_id"),album_id=get(row,"album_id");
+   if(!/^\d{6,24}$/.test(photo_id)||(album&&album!==album_id))continue;
+   const details=albums.get(album_id),album_title=String(details?.title||""),title=get(row,"title"),date_taken=get(row,"date_taken"),tags=get(row,"tags");
+   const haystack=[title,album_title,date_taken,tags,photo_id,album_id,String(details?.description||"")].join(" ").toLowerCase();
+   if(terms.some(term=>!haystack.includes(term)))continue;
+   total_matches++;
+   if(results.length<100)results.push({photo_id,album_id,album_title,title,date_taken,tags,
+    thumbnail_url:vivStaticURL(get(row,"thumbnail_url"),photo_id)||null,original_available:!!vivStaticURL(get(row,"original_url"),photo_id,true),
+    source_url:"https://www.flickr.com/photos/"+VIV_OWNER+"/"+photo_id+"/",credit:"Viv Curtis",license:get(row,"license")||"Unverified; check rights before reuse"});
+  }
+  return json({ok:true,provider:"Viv Curtis Flickr public index",source_updated_at:catalogue.updated_at||null,total:catalogue.rows.length,total_matches,
+   albums:Array.from(albums,([id,a])=>({id,title:String(a.title||"Flickr album")})),results});
+ }catch(e){return failure(e.message||"Viv’s Flickr discovery is unavailable",503)}
+}
+async function vivFlickrOriginal(id){
+ try{
+  const {catalogue,get}=await loadVivCatalogue();
+  const row=catalogue.rows.find(x=>Array.isArray(x)&&get(x,"photo_id")===id&&vivStaticURL(get(x,"original_url"),id,true));
+  if(!row)return failure("No full-resolution original is indexed for this photo",404);
+  const source=vivStaticURL(get(row,"original_url"),id,true);
+  const res=await fetch(source,{redirect:"error",signal:AbortSignal.timeout(18000)});
+  if(!res.ok||!res.body)return failure("Flickr did not provide that original",502);
+  const mime=(res.headers.get("content-type")||"").split(";")[0].trim();
+  if(!/^image\/(jpeg|png|webp|gif|avif)$/.test(mime))return failure("Flickr did not return a supported original image",415);
+  const length=Number(res.headers.get("content-length")||0);
+  if(length>VIV_ORIGINAL_LIMIT){await res.body.cancel();return failure("Original is over 25 MB; download it from Flickr and use Upload New Artwork",413)}
+  const reader=res.body.getReader(),parts=[];
+  let size=0;
+  try{while(true){
+   const {done,value}=await reader.read();if(done)break;
+   size+=value.byteLength;
+   if(size>VIV_ORIGINAL_LIMIT){await reader.cancel();return failure("Original is over 25 MB; download it from Flickr and use Upload New Artwork",413)}
+   parts.push(value);
+  }}finally{reader.releaseLock()}
+  if(!size||(length&&size!==length))return failure("Flickr returned an incomplete original",502);
+  return new Response(new Blob(parts,{type:mime}),{headers:artworkReadHeaders(mime,false)});
+ }catch{return failure("Could not retrieve the full-resolution original. Open the photo on Flickr or try again.",502)}
 }
 
 
@@ -1715,12 +1755,18 @@ function fullDesignerTrialPortal(){
  #artworkDialog::backdrop{background:#000b}
  #artworkDialog h2{color:#ffda00;margin-top:0}
  #artworkDialog label{display:block;margin:9px 0;font-weight:600}
- #artworkDialog input:not([type=file]),#artworkDialog select,#artworkDialog textarea{width:100%;box-sizing:border-box;background:#141517;color:white;border:1px solid #777;padding:8px;margin-top:3px;font:inherit}
+ #artworkDialog input:not([type=file]):not([type=checkbox]),#artworkDialog select,#artworkDialog textarea{width:100%;box-sizing:border-box;background:#141517;color:white;border:1px solid #777;padding:8px;margin-top:3px;font:inherit}
  #artworkDialog textarea{min-height:65px}
  #artworkDialog .artRow{display:flex;gap:8px;align-items:center}
  #artworkDialog .artRow>*{flex:1}
  #artworkResults{max-height:230px;overflow:auto}
  #artworkResults button{display:block;width:100%;text-align:left;margin:4px 0}
+ #artworkResults button.artVivResult{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:center;overflow-wrap:anywhere}
+ #artworkResults .artVivResult img{width:72px;height:52px;object-fit:contain;background:#141517}
+ #artVivOptions{margin:8px 0}
+ #artworkDialog .artPickerGrid{display:grid;grid-template-columns:minmax(180px,1fr) minmax(260px,1.65fr);gap:12px}
+ @media(max-width:640px){#artworkDialog .artPickerGrid{grid-template-columns:1fr}#artworkDialog .artRow{flex-wrap:wrap}}
+ #artVivSource{color:#ffe051}
  #artworkResults button.chosen{border-color:#ffda00;color:#ffda00}
  #artworkStatus{padding:10px 0;color:#ffd27d;white-space:pre-wrap}
  #proofAlert{margin:6px 0;padding:7px;background:#292b30;border:1px solid #777;border-radius:4px;font-size:11px;line-height:1.4}#proofAlert[data-level="red"]{border-color:#ee7979;color:#ffb1b1}#proofAlert[data-level="amber"]{border-color:#e9bb66;color:#ffd27d}#proofAlert button{font-size:10px}#proofDialog{background:#202226;color:#eee;border:2px solid #ffda00;border-radius:7px;padding:16px}#proofDialog::backdrop{background:#000b}#proofDialog h2{color:#ffda00}#proofResults p{padding:9px 0;border-bottom:1px solid #555;line-height:1.5}#proofResults button{padding:5px;margin:4px;font-size:11px}#proofResults u{color:#ffabab}#pageList .pageItem[data-proof="red"] .pageLabel::after{content:" · !";color:#ff9393;font-weight:bold}#pageList .pageItem[data-proof="amber"] .pageLabel::after{content:" · !";color:#ffd27d;font-weight:bold}
@@ -1750,7 +1796,7 @@ function fullDesignerTrialPortal(){
  <p style="margin-top:12px"><strong>Cloud edition:</strong> your original GitHub Pages drafts and historical cloud archive are not changed. Reference PDF pages can be imported from the ORIGINAL ZIP using the REFERENCE PAGES link; native preview/tracing only activates after verified import. Brand-new embedded images still require cloud asset registration.</p></div>
  <div id="workspace"><aside id="navigation" hidden><div id="navSticky"><h2>PROGRAMME PAGES</h2><div class="jumpRow"><label for="jumpPage">JUMP TO</label><input id="jumpPage" type="number" min="1" step="1" placeholder="Page" aria-label="Jump to included programme page"><button id="jumpGo">GO</button></div><div class="pageManage"><button type="button" id="renamePage" disabled>RENAME PAGE</button><button type="button" id="floatPage" disabled>FLOAT PAGE</button><button id="newPage" disabled>+ PAGE</button><button id="duplicatePage" disabled>DUPLICATE PAGE</button><button id="pageUp" disabled>↑ MOVE PAGE</button><button id="pageDown" disabled>↓ MOVE PAGE</button><button id="deletePage" disabled>DELETE PAGE</button><button id="recoverPage" disabled>RECOVER PAGE</button></div><p id="pageCount" aria-live="polite"></p><p id="pageListHint">↑ ↓ on page list · previews show current layers</p></div><div id="navScroll"><section id="proofAlert" hidden aria-live="polite"><button type="button" id="proofAlertX" aria-label="Dismiss page warning" style="float:right;padding:2px 8px;width:auto">×</button><strong id="proofAlertTitle"></strong><p id="proofAlertText"></p><button id="proofAlertReview" type="button">REVIEW ERRORS</button><button id="proofAlertLater" type="button">DISMISS FOR NOW</button></section><div id="pageList"></div><details><summary style="cursor:pointer">Legacy page tools</summary><button id="convertLegacy" class="gold" disabled>USE ORIGINAL PAGE ARTWORK</button><p id="convertHint" style="font-size:11px;margin:6px 0"></p></details><h2>EDITORIAL CHECK · CURRENT PAGE</h2><label><input type="checkbox" id="proofLines" checked> Red underlines</label><div id="editorialWarnings" aria-live="polite"></div></div></aside><iframe id="frame" title="Tivvy Programme Designer" hidden></iframe></div>
  <dialog id="productionDialog" style="width:min(1050px,94vw);max-height:88vh;background:#202226;color:#fff;border:2px solid #ffda00;border-radius:8px;padding:20px;overflow:auto"><button id="productionClose" style="float:right" aria-label="Close production centre">×</button><h2 style="color:#ffda00">TIVVY · PROGRAMME MISSION CONTROL</h2><p id="productionRevision"></p><p style="margin:8px 0">Verified matrix, standings, date captions and dependent team summaries. Other sections are checks only. Manual artwork and overrides are protected.</p><label>Matchday source date <input id="productionDate" type="date"></label> <button id="productionRun" class="gold" style="font-size:18px;padding:15px">⚡ RUN PRODUCTION CHECKS</button><p id="productionStatus" role="status" style="margin:10px 0"></p><section style="padding:12px;background:#17191c;border:1px solid #666;margin:12px 0"><strong id="missionVerdict" style="font-size:22px;color:#ffd200">STANDBY</strong><p id="missionCount"></p><progress id="missionBar" max="4" value="0" style="width:100%;height:24px;accent-color:#ffd200"></progress><p id="missionReadiness"></p><div id="missionLog" role="log" style="max-height:130px;overflow:auto"></div></section><div id="productionGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:8px"></div><details style="margin:12px 0"><summary>Technical audit log / exact changes</summary><section id="productionDataPreview" aria-live="polite"></section></details><label><input type="checkbox" id="productionDataConsent" disabled> Approve displayed data and dependent text changes, including reviewed standings overrides.</label> <button id="productionApply" class="gold" disabled style="font-size:19px;padding:15px">🚀 LAUNCH PROGRAMME REFRESH</button><p style="margin:12px 0"><label><input id="productionApproval" type="checkbox" disabled> I have reviewed this revision, including manually sourced content and artwork.</label></p><button id="productionExport" disabled>OPEN PDF / PNG EXPORT</button><button id="productionProof">EDITORIAL HEALTH CHECK</button></dialog><aside id="assistantPanel" hidden style="position:fixed;right:14px;bottom:14px;width:min(360px,90vw);max-height:75vh;overflow:auto;z-index:1100;background:#24262a;border:2px solid #ffda00;border-radius:8px;padding:14px;box-shadow:0 6px 24px #0009"><button id="assistantClose" style="float:right" aria-label="Close assistant">×</button><h2 style="color:#ffda00;font-size:16px">TIVVY ASSISTANT</h2><p id="assistantContext"></p><p style="margin:8px 0;color:#ccc">Local commands · no external AI connection. Try “swap page 3 with page 29”, “move page 12 to page 20”, “float page 17”, or “rename page: New title”, “float page”, “include page”, or “replace text: old wording → new wording”.</p><div id="assistantLog" role="log" aria-live="polite" style="white-space:pre-wrap;max-height:230px;overflow:auto"></div><textarea id="assistantInput" rows="3" maxlength="2000" style="width:100%;margin:8px 0" placeholder="What would you like to change?"></textarea><button id="assistantPrepare">PREVIEW CHANGE</button> <button id="assistantApply" class="gold" disabled>APPLY CHANGE</button><button id="assistantCancel" disabled>CANCEL</button></aside><section id="liveProofAlert" hidden role="status" style="position:fixed;top:105px;right:24px;z-index:1000;width:min(390px,85vw);background:#303236;border:2px solid #ffda00;color:#fff;padding:12px;box-shadow:0 5px 20px #0008;border-radius:5px"><button type="button" id="liveProofClose" aria-label="Dismiss editorial notification" style="float:right;padding:2px 8px">×</button><strong style="color:#ffda00">EDITORIAL CHECK · NEW FINDING</strong><div id="liveProofRows"></div></section><dialog id="proofDialog" style="max-width:850px;width:90vw;max-height:80vh;overflow:auto"><h2>EDITORIAL HEALTH CHECK · WHOLE PROGRAMME</h2><p id="proofSummary"></p><button id="proofClose">CLOSE</button> <button id="proofAddName">TEACH NAME VARIATION</button><div id="proofResults"></div></dialog>
- <dialog id="artworkDialog"><h2>TIVVY · ADD / REPLACE ARTWORK</h2><p id="artworkTarget"></p><div class="artRow"><button id="artNew" class="gold">UPLOAD NEW ARTWORK</button><button id="artExisting">SEARCH ARTWORK LIBRARY</button></div><section id="artUpload"><label>Original image <input id="artFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label><label>Artwork title<input id="artTitle" maxlength="160"></label><div class="artRow"><label>Category<select id="artCategory"><option>Promotional artwork</option><option>Match photograph</option><option>Player graphic</option><option>Sponsor advert</option><option>Club crest</option><option>Background / branding</option><option>Other</option></select></label><label>Photographer / artwork credit<input id="artCredit" maxlength="160"></label></div><label>Opponent / fixture<input id="artFixture" maxlength="180"></label><label>Description<textarea id="artDescription" maxlength="1200"></textarea></label><label>Search tags (comma separated)<input id="artTags" maxlength="600"></label></section><section id="artSearch" hidden><div class="artRow"><input id="artQuery" placeholder="Search titles, tags, credits…"><button id="artFind">SEARCH</button></div><div style="display:grid;grid-template-columns:minmax(180px,1fr) minmax(260px,1.65fr);gap:12px"><div id="artworkResults"></div><div><img id="artPreview" hidden alt="Selected artwork preview" style="width:100%;height: min(42vh,440px);object-fit:contain;background:#141517"><p id="artPreviewLabel">Choose an image to preview it.</p></div></div></section><label>Layer name in programme<input id="artLayerName" maxlength="90"></label><label id="artPlacementLabel">Placement<select id="artPlacement"><option value="auto">Automatic · A4 fills page</option><option value="full">Fit to full A4 page</option><option value="standard">Standard image layer</option></select></label><p id="artworkStatus" role="status"></p><div class="artRow"><button id="artInsert" class="gold">VERIFY &amp; INSERT</button><button id="artCancel">CANCEL</button></div></dialog>
+ <dialog id="artworkDialog"><h2>TIVVY · ADD / REPLACE ARTWORK</h2><p id="artworkTarget"></p><div class="artRow"><button id="artNew" class="gold">UPLOAD NEW ARTWORK</button><button id="artExisting">SEARCH ARTWORK LIBRARY</button><button id="artViv">SEARCH VIV’S FLICKR</button></div><section id="artUpload"><label>Original image <input id="artFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label><label>Artwork title<input id="artTitle" maxlength="160"></label><div class="artRow"><label>Category<select id="artCategory"><option>Promotional artwork</option><option>Match photograph</option><option>Player graphic</option><option>Sponsor advert</option><option>Club crest</option><option>Background / branding</option><option>Other</option></select></label><label>Photographer / artwork credit<input id="artCredit" maxlength="160"></label></div><label>Opponent / fixture<input id="artFixture" maxlength="180"></label><label>Description<textarea id="artDescription" maxlength="1200"></textarea></label><label>Search tags (comma separated)<input id="artTags" maxlength="600"></label></section><section id="artSearch" hidden><div class="artRow"><input id="artQuery" aria-label="Search artwork" placeholder="Search titles, tags, credits…"><button id="artFind">SEARCH</button></div><div id="artVivOptions" hidden><label>Flickr album <select id="artVivAlbum"><option value="">All Flickr albums</option></select></label><label><input id="artVivRights" type="checkbox"> I have permission to use this photo in the programme. Credit: Viv Curtis.</label></div><div class="artPickerGrid"><div id="artworkResults"></div><div><img id="artPreview" hidden alt="Selected artwork preview" style="width:100%;height: min(42vh,440px);object-fit:contain;background:#141517"><p id="artPreviewLabel">Choose an image to preview it.</p><a id="artVivSource" hidden target="_blank" rel="noopener noreferrer">View original on Flickr</a></div></div></section><label>Layer name in programme<input id="artLayerName" maxlength="90"></label><label id="artPlacementLabel">Placement<select id="artPlacement"><option value="auto">Automatic · A4 fills page</option><option value="full">Fit to full A4 page</option><option value="standard">Standard image layer</option></select></label><p id="artworkStatus" role="status"></p><div class="artRow"><button id="artInsert" class="gold">VERIFY &amp; INSERT</button><button id="artCancel">CANCEL</button></div></dialog>
  <dialog id="artInventory"><h2 style="color:#ffda00">ARTWORK INVENTORY · CURRENT PROGRAMME</h2><p>Review unique artwork references and suggested names from the pages and layers using them. No metadata or image bytes are changed by this review. Archived artwork needs separate safe library registration.</p><p id="artInventorySummary"></p><div id="artInventoryList"></div><p><button id="inventoryDownload" class="gold">DOWNLOAD METADATA REVIEW</button> <a href="/artwork-library" target="_blank" rel="noopener">Open Artwork Library</a> <button id="inventoryClose">CLOSE</button></p></dialog>
  <script>
  (()=>{"use strict";
@@ -2403,17 +2449,59 @@ function planVerifiedTables(pages,data){
  $("inventoryClose").onclick=()=>$("artInventory").close();
  $("inventoryDownload").onclick=()=>{if(!copy)return;const blob=new Blob([JSON.stringify({issue:copy.issue.id,version:copy.version,assets:artworkInventory()},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="tivvy-artwork-metadata-review-v"+copy.version+".json";link.click();setTimeout(()=>URL.revokeObjectURL(url),15000)};
  function artSay(message){$("artworkStatus").textContent=message}
+ function clearArtworkPreview(){
+  chosenArtwork=null;$("artPreview").hidden=true;$("artPreview").removeAttribute("src");$("artPreviewLabel").textContent="Choose an image to preview it.";
+  $("artVivSource").hidden=true;$("artVivSource").removeAttribute("href");$("artVivRights").checked=false;$("artInsert").disabled=artworkMode==="viv";
+ }
  function artMode(mode){
-  if(artworkBusy)return;artworkMode=mode;chosenArtwork=null;verifiedUpload=null;$("artPreview").hidden=true;$("artPreview").removeAttribute("src");$("artPreviewLabel").textContent="Choose an image to preview it.";$("artUpload").hidden=mode!=="new";$("artSearch").hidden=mode!=="existing";$("artNew").classList.toggle("gold",mode==="new");$("artExisting").classList.toggle("gold",mode==="existing");artSay("");
-  if(mode==="existing")void searchArtwork()
+  if(artworkBusy)return;
+  artworkSearchSerial++;artworkMode=mode;verifiedUpload=null;clearArtworkPreview();$("artworkResults").replaceChildren();
+  $("artUpload").hidden=mode!=="new";$("artSearch").hidden=mode==="new";$("artVivOptions").hidden=mode!=="viv";
+  $("artQuery").placeholder=mode==="viv"?"Search players, fixtures, albums or dates…":"Search titles, tags, credits…";
+  for(const [id,kind] of [["artNew","new"],["artExisting","existing"],["artViv","viv"]]){
+   $(id).classList.toggle("gold",mode===kind);$(id).setAttribute("aria-pressed",String(mode===kind));
+  }
+  artSay("");if(mode!=="new")void searchArtwork()
  }
  async function searchArtwork(){
-  const token=++artworkSearchSerial;artSay("Searching protected library…");
-  try{const result=await api("/api/library/assets?q="+encodeURIComponent($("artQuery").value.trim()));if(token!==artworkSearchSerial||!$("artworkDialog").open||artworkMode!=="existing")return;
-   const el=$("artworkResults");el.replaceChildren();chosenArtwork=null;$("artPreview").hidden=true;$("artPreview").removeAttribute("src");$("artPreviewLabel").textContent="Choose an image to preview it.";
-   for(const item of result.items||[]){if(!String(item.mime_type).startsWith("image/"))continue;const button=document.createElement("button");button.type="button";button.textContent=(item.title||item.original_filename)+" · "+(item.category||"Uncategorised")+(item.credit?" · "+item.credit:"");button.onclick=()=>{if(!/^[0-9a-f-]{36}$/.test(item.id))return;chosenArtwork=item;const preview=$("artPreview");preview.hidden=false;preview.src="/api/library/assets/"+item.id+"/original";$("artPreviewLabel").textContent=(item.title||item.original_filename)+(item.credit?" · "+item.credit:"");for(const b of el.querySelectorAll("button"))b.classList.toggle("chosen",b===button);if(!artworkContext.replaceId)$("artLayerName").value=item.title||item.original_filename;artSay("Selected "+(item.title||item.original_filename))};el.append(button)}
-   artSay(el.childElementCount+" matching images");
-  }catch(e){if(token===artworkSearchSerial)artSay("Library search unavailable: "+e.message)}
+  if(artworkBusy)return;
+  const mode=artworkMode,token=++artworkSearchSerial,viv=mode==="viv",q=$("artQuery").value.trim();
+  clearArtworkPreview();
+  const el=$("artworkResults");el.replaceChildren();artSay(viv?"Searching Viv’s Flickr archive…":"Searching protected library…");
+  try{
+   const result=await api((viv?"/api/sources/viv?q=":"/api/library/assets?q=")+encodeURIComponent(q)+(viv?"&album="+encodeURIComponent($("artVivAlbum").value):""));
+   if(token!==artworkSearchSerial||!$("artworkDialog").open||artworkMode!==mode)return;
+   if(viv){
+    const sel=$("artVivAlbum"),previous=sel.value;sel.replaceChildren(new Option("All Flickr albums",""));
+    for(const a of result.albums||[])sel.add(new Option(a.title,a.id));
+    if(Array.from(sel.options).some(o=>o.value===previous))sel.value=previous;
+   }
+   for(const item of (viv?result.results:result.items)||[]){
+    if(viv?!/^\\d{6,24}$/.test(item.photo_id):!String(item.mime_type).startsWith("image/")||!/^[0-9a-f-]{36}$/.test(item.id))continue;
+    const label=item.title||(viv?item.album_title:item.original_filename)||"Match photograph";
+    const detail=viv?[item.album_title,item.date_taken?.slice(0,10),"Viv Curtis"].filter(Boolean).join(" · "):(item.category||"Uncategorised")+(item.credit?" · "+item.credit:"");
+    const button=document.createElement("button");button.type="button";button.className=viv?"artVivResult":"";
+    if(viv&&item.thumbnail_url){
+     const img=document.createElement("img");img.src=item.thumbnail_url;img.alt="";img.loading="lazy";button.append(img);
+    }
+    const copy=document.createElement("span");copy.textContent=label+" · "+detail;button.append(copy);
+    button.onclick=()=>{
+     chosenArtwork=item;const preview=$("artPreview"),src=viv?item.thumbnail_url:"/api/library/assets/"+item.id+"/original";
+     preview.hidden=!src;if(src)preview.src=src;else preview.removeAttribute("src");
+     $("artPreviewLabel").textContent=label+" · "+detail+(viv?" · Flickr preview":"");
+     for(const b of el.querySelectorAll("button"))b.classList.toggle("chosen",b===button);
+     if(!artworkContext.replaceId)$("artLayerName").value=label;
+     $("artVivRights").checked=false;
+     if(viv){
+      const out=$("artVivSource");out.href="https://www.flickr.com/photos/90186291@N04/"+item.photo_id+"/";out.hidden=false;
+      $("artInsert").disabled=true;
+      artSay(item.original_available?"Confirm permission to use the full-resolution original.":"No full-resolution original is indexed; open this photo on Flickr.");
+     }else artSay("Selected "+label);
+    };el.append(button)
+   }
+   const total=viv?Number(result.total_matches):el.childElementCount;
+   artSay(!el.childElementCount?(viv?"No matching Flickr photos. Try an opponent, player, album or YYYY-MM-DD date.":"No matching images."):(el.childElementCount+" matching images shown"+(total>el.childElementCount?" of "+total:"")+(viv?" · Viv Curtis":"")));
+  }catch(e){if(token===artworkSearchSerial&&$("artworkDialog").open)artSay((viv?"Flickr search unavailable: ":"Library search unavailable: ")+e.message)}
  }
  function openArtwork(data){
   if(!loaded||blocked||conflictDetected||saving||artworkBusy){state("Artwork picker unavailable until current save is verified.","bad");return}
@@ -2422,9 +2510,10 @@ function planVerifiedTables(pages,data){
   artworkContext={issue:copy.issue.id,page:pageId,replaceId:replacement?.id||"",serial};
   $("artworkTarget").textContent=(replacement?"Replace "+replacement.name+" on ":"Insert new artwork on ")+page().name;
   for(const id of ["artTitle","artCredit","artFixture","artDescription","artTags","artQuery","artFile"])$(id).value="";
-  $("artPlacementLabel").hidden=!!replacement;$("artPlacement").value="auto";$("artLayerName").value=replacement?.name||"";$("artworkResults").replaceChildren();artMode("new");$("artworkDialog").showModal();
+  $("artVivAlbum").value="";$("artPlacementLabel").hidden=!!replacement;$("artPlacement").value="auto";$("artLayerName").value=replacement?.name||"";$("artworkResults").replaceChildren();artMode("new");$("artworkDialog").showModal();
  }
- $("artNew").onclick=()=>artMode("new");$("artExisting").onclick=()=>artMode("existing");$("artFind").onclick=()=>void searchArtwork();
+ $("artNew").onclick=()=>artMode("new");$("artExisting").onclick=()=>artMode("existing");$("artViv").onclick=()=>artMode("viv");
+ $("artVivAlbum").onchange=()=>void searchArtwork();$("artVivRights").onchange=()=>{$("artInsert").disabled=!$("artVivRights").checked||!chosenArtwork?.original_available};$("artFind").onclick=()=>void searchArtwork();
  $("artQuery").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();void searchArtwork()}});
  $("artFile").onchange=()=>{verifiedUpload=null;const f=$("artFile").files[0];if(f){const title=f.name.replace(/\\.[^.]+$/,"");if(!$("artTitle").value)$("artTitle").value=title;if(!$("artLayerName").value)$("artLayerName").value=title;artSay("Original file selected · "+f.size.toLocaleString()+" bytes")}};
  $("artCancel").onclick=()=>{if(!artworkBusy)$("artworkDialog").close()};
@@ -2432,7 +2521,7 @@ function planVerifiedTables(pages,data){
  async function hashBytes(raw){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)),x=>x.toString(16).padStart(2,"0")).join("")}
  $("artInsert").onclick=async()=>{
   if(artworkBusy||!artworkContext)return;const ctx=artworkContext;artworkBusy=true;
-  for(const id of ["artInsert","artCancel","artNew","artExisting","artFind","artFile"])$(id).disabled=true;
+  for(const id of ["artInsert","artCancel","artNew","artExisting","artViv","artFind","artFile","artVivAlbum","artVivRights"])$(id).disabled=true;
   try{
    if(copy.issue.id!==ctx.issue||pageId!==ctx.page||blocked||conflictDetected)throw Error("The page or cloud revision has changed");
    if(dirty&&!await save(false))throw Error("Current edits must be verified before inserting artwork");
@@ -2454,6 +2543,34 @@ function planVerifiedTables(pages,data){
     if(fixture)tags.push(fixture.slice(0,50));
     artSay("Saving artwork metadata…");await api("/api/library/assets/"+verifiedUpload.v3LibraryAsset,{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({action:"metadata",title,category:$("artCategory").value,credit:$("artCredit").value.trim(),description:($("artDescription").value.trim()+(fixture?"\\nFixture: "+fixture:"")).trim(),tags})});
     ref=verifiedUpload;
+   }else if(artworkMode==="viv"){
+    const item=chosenArtwork;if(!item?.original_available||!$("artVivRights").checked)throw Error("Select an original and confirm you have permission");
+    const id=item.photo_id,tag="flickr:"+id;
+    artSay("Checking whether this original is already in the library…");
+    const found=await api("/api/library/assets?q="+encodeURIComponent(tag));
+    const saved=(found.items||[]).find(x=>x.credit==="Viv Curtis"&&x.tags?.includes(tag)&&x.sha256&&/^[0-9a-f-]{36}$/.test(x.id));
+    artSay(saved?"Verifying the saved original…":"Retrieving the full-resolution Flickr original…");
+    const source=await fetch(saved?"/api/library/assets/"+saved.id+"/original":"/api/sources/viv/original/"+id,{credentials:"same-origin",cache:"no-store"});
+    if(!source.ok){let error;try{error=(await source.json()).error}catch{}throw Error(error||"Original image unavailable (HTTP "+source.status+")")};
+    const file=await source.blob(),raw=await file.arrayBuffer(),hash=await hashBytes(raw);
+    const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","image/avif":"avif"}[file.type];
+    if(!ext||!raw.byteLength||raw.byteLength>95000000||(saved&&(saved.byte_size!==raw.byteLength||saved.sha256!==hash)))throw Error("Original failed verification");
+    const bitmap=await createImageBitmap(file);imageWidth=bitmap.width;imageHeight=bitmap.height;bitmap.close();
+    let assetId=saved?.id;
+    if(!assetId){
+     if(!verifiedUpload||verifiedUpload.sha256!==hash){
+      artSay("Saving unchanged original bytes to the artwork library…");
+      const u=await api("/api/library/assets",{method:"POST",headers:{"content-type":file.type,"x-file-name":"viv-flickr-"+id+"."+ext,"x-original-sha256":hash},body:file});
+      if(!/^[0-9a-f-]{36}$/.test(u.id)||u.byte_size!==raw.byteLength)throw Error("Original upload not confirmed");
+      const back=await fetch("/api/library/assets/"+u.id+"/original",{credentials:"same-origin",cache:"no-store"});
+      if(!back.ok)throw Error("Original read-back failed");const bytes=await back.arrayBuffer();
+      if(bytes.byteLength!==raw.byteLength||await hashBytes(bytes)!==hash)throw Error("Original checksum mismatch");
+      verifiedUpload={v3LibraryAsset:u.id,sha256:hash};
+     }
+     assetId=verifiedUpload.v3LibraryAsset;
+     await api("/api/library/assets/"+assetId,{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({action:"metadata",title:item.title||item.album_title||"Viv Curtis photograph",category:"Match photograph",credit:"Viv Curtis",description:[item.album_title,item.date_taken,"Source: https://www.flickr.com/photos/90186291@N04/"+id+"/"].filter(Boolean).join("\\n"),tags:[tag,item.album_title,item.date_taken?.slice(0,10)].filter(Boolean)})});
+    }
+    ref={v3LibraryAsset:assetId,mime_type:file.type,sha256:hash,size:raw.byteLength};
    }else{
     const item=chosenArtwork;if(!item)throw Error("Select an image from the library");
     artSay("Verifying original library image…");const response=await fetch("/api/library/assets/"+item.id+"/original",{credentials:"same-origin",cache:"no-store"});if(!response.ok)throw Error("Original image unavailable");
@@ -2468,7 +2585,7 @@ function planVerifiedTables(pages,data){
    $("frame").contentWindow.postMessage({type:"tivvy-cloud-artwork-insert",cloudIssue:ctx.issue,pageId:ctx.page,replaceId:ctx.replaceId,asset:ref,layerName:name,imageWidth,imageHeight,placement:$("artPlacement").value},location.origin);
    $("artworkDialog").close();state("Original artwork verified · inserting native layer…");
   }catch(e){artSay("Artwork not inserted: "+e.message+". Any registered original remains in the library.")}
-  finally{artworkBusy=false;for(const id of ["artInsert","artCancel","artNew","artExisting","artFind","artFile"])$(id).disabled=false}
+  finally{artworkBusy=false;for(const id of ["artInsert","artCancel","artNew","artExisting","artViv","artFind","artFile","artVivAlbum","artVivRights"])$(id).disabled=false;if(artworkMode==="viv")$("artInsert").disabled=!$("artVivRights").checked||!chosenArtwork?.original_available}
  };
  $("open").onclick=async()=>{try{if(dirty&&!await save(false))return;await loadWork($("working").value)}catch(e){state("Cannot open working copy: "+e.message,"bad")}};
  $("pages").onchange=async()=>{
@@ -2519,7 +2636,7 @@ function planVerifiedTables(pages,data){
  }catch(e){state("Cloud access failed: "+e.message,"bad")}})();
  })();
  <\/script></html>`;
- return new Response(html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data: https://raw.githubusercontent.com/nickabull/Tiverton-Town-Get-Player-Info/main/assets/locked-crests/; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}});
+ return new Response(html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data: https://live.staticflickr.com https://raw.githubusercontent.com/nickabull/Tiverton-Town-Get-Player-Info/main/assets/locked-crests/; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}});
 }
 
 
@@ -2953,6 +3070,8 @@ export default {
    if(path==="/api/activity"&&method==="GET"&&allowed(role,"read"))return globalActivity(env,url);
    if(path==="/api/activity/notes"&&method==="POST"&&allowed(role,"edit"))return appendAuditNote(env,actor,request);
    if(path==="/api/sources/viv"&&method==="GET"&&allowed(role,"read"))return vivFlickrDiscovery(url);
+   const vivOriginal=path.match(/^\/api\/sources\/viv\/original\/(\d{6,24})$/);
+   if(vivOriginal&&method==="GET"&&allowed(role,"edit"))return vivFlickrOriginal(vivOriginal[1]);
    if(path==="/api/sources/live"&&method==="GET"&&allowed(role,"read"))return existingLiveSources(url);
    const lib=path.match(/^\/api\/library\/assets\/([0-9a-f-]{36})(?:\/(original))?$/);
    if(lib){

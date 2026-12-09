@@ -1641,7 +1641,7 @@ async function originalFullEditorFrame(url,env){
  // The full, approved V3 renderer is fetched from this repository's source.
  // It runs within this Access-protected Worker origin; the GitHub Pages
  // browser draft database and published site are not changed.
- const upstream="https://raw.githubusercontent.com/nickabull/Tiverton-Town-Control-Centre/bf1ea6c405505d12452a134a198176a9f42d192d/programme-designer-v3-editor.html";
+ const upstream="https://raw.githubusercontent.com/nickabull/Tiverton-Town-Control-Centre/5719150b17b4d1a0a11293b9b4eb6c41580eb6c2/programme-designer-v3-editor.html";
  let res;try{res=await fetch(upstream,{cf:{cacheTtl:60}})}catch{return failure("Original V3 editor source temporarily unavailable",503)}
  if(!res.ok)return failure("Original V3 editor source not published: HTTP "+res.status,503);
  let html=await res.text();
@@ -1679,7 +1679,7 @@ function fullDesignerTrialPortal(){
  <title>Can'tva · Tivvy Programme Designer V3.7</title><link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&display=swap" rel="stylesheet">
  <style>
  *{box-sizing:border-box}html,body{margin:0;background:#141517;color:#f2f2f3;font:13px system-ui,Arial}
- header{display:flex;flex-direction:column;gap:7px;padding:8px 12px;border-bottom:3px solid #ffda00;background:#17181b}header .brandbar,header .toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header .brandbar{gap:10px}header .brandbar img{width:46px;height:46px;object-fit:contain}header .wordmark{width:126px;height:46px;flex:none}header h1{font-family:Antonio,Impact,Arial Narrow,sans-serif;font-size:17px;line-height:1.2;border-left:1px solid #ffda00;padding-left:10px}header h1 small{display:block;color:#d4d4d4;font-size:11px;letter-spacing:1.5px}header .toolbar button,header .toolbar select,header .toolbar a{font-family:Antonio,Impact,Arial Narrow,sans-serif;min-height:32px;padding:6px 10px;display:inline-flex;align-items:center;justify-content:center;line-height:18px;white-space:nowrap}header .toolbar a{background:#2e3136;border:1px solid #666971;border-radius:4px;text-decoration:none}header #working,header #pages{flex:1;min-width:170px;max-width:420px}header #cloudStatus{min-width:170px;font-family:Antonio,Impact,Arial Narrow,sans-serif}
+ header{display:flex;flex-direction:column;gap:7px;padding:8px 12px;border-bottom:3px solid #ffda00;background:#17181b}header .brandbar,header .toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header .brandbar{gap:10px}header .brandbar img{width:46px;height:46px;object-fit:contain}header .wordmark{width:126px;height:46px;flex:none}header h1{font-family:Arial,sans-serif;font-size:17px;line-height:1.2;border-left:1px solid #ffda00;padding-left:10px}header h1 small{display:block;color:#d4d4d4;font-size:11px;letter-spacing:1.5px}header .toolbar button,header .toolbar select,header .toolbar a{font-family:Arial,sans-serif;min-height:32px;padding:6px 10px;display:inline-flex;align-items:center;justify-content:center;line-height:18px;white-space:nowrap}header .toolbar a{background:#2e3136;border:1px solid #666971;border-radius:4px;text-decoration:none}header #working,header #pages{flex:1;min-width:170px;max-width:420px}header #cloudStatus{min-width:170px;font-family:Arial,sans-serif}
  h1{font-size:19px;color:#ffda00;margin:0 10px 0 0}p{margin:0}
  button,select{background:#2e3136;color:white;padding:9px;border:1px solid #666971;border-radius:4px;font:inherit}
  button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button.gold{background:#ffda00;color:#161616;font-weight:bold}
@@ -1688,7 +1688,7 @@ function fullDesignerTrialPortal(){
  #conflict{display:none;padding:14px 16px;background:#351f20;border-bottom:2px solid #e39b47;color:#fff}
  #conflict.visible{display:block}#conflict strong{color:#ffd27d}
  #conflict button{margin:8px 8px 0 0}#conflict p{margin-top:6px;line-height:1.5}
- body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}header,#state,#conflict{flex:none}#workspace{display:flex;align-items:stretch;flex:1;min-height:0}#navSticky{flex:none;font-family:Antonio,Impact,sans-serif}#navigation h2,#navigation button,#navigation input,#pageCount,#pageListHint{font-family:Antonio,Impact,sans-serif}#state{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#navigation{width:245px;flex:0 0 245px;background:#202226;border-right:1px solid #555;padding:10px;height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}#navigation[hidden]{display:none}#navigation button{width:100%;text-align:left;margin:2px 0;padding:7px}#navigation button.active{border-color:#ffda00;color:#ffda00}#navigation h2{font-size:13px;color:#ffda00;margin:8px 0}#navigation .warning{color:#ffd27d;font-size:12px}#frame{flex:1;min-width:0;width:100%;height:100%;min-height:0;border:0;display:block}#frame[hidden]{display:none}
+ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}header,#state,#conflict{flex:none}#workspace{display:flex;align-items:stretch;flex:1;min-height:0}#navSticky{flex:none;font-family:Arial,sans-serif}#navigation h2,#navigation button,#navigation input,#pageCount,#pageListHint{font-family:Arial,sans-serif}#state{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#navigation{width:245px;flex:0 0 245px;background:#202226;border-right:1px solid #555;padding:10px;height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}#navigation[hidden]{display:none}#navigation button{width:100%;text-align:left;margin:2px 0;padding:7px}#navigation button.active{border-color:#ffda00;color:#ffda00}#navigation h2{font-size:13px;color:#ffda00;margin:8px 0}#navigation .warning{color:#ffd27d;font-size:12px}#frame{flex:1;min-width:0;width:100%;height:100%;min-height:0;border:0;display:block}#frame[hidden]{display:none}
  #initial{max-width:800px;margin:70px auto;border:1px solid #56575d;padding:22px;border-radius:7px}
  #initial h2{color:#ffda00}a{color:#ffda00}
  #pageList .pageItem{display:flex;align-items:center;gap:8px;min-height:70px}
@@ -1705,8 +1705,8 @@ function fullDesignerTrialPortal(){
  #navSticky .pageManage button{width:auto;padding:6px 3px;font-size:10px;font-weight:700}
  #pageList .pageItem.floated{opacity:.68;border-style:dashed}
  #pageList .pageItem.floated.active{opacity:1}
- #pageCount,#pageListHint{font-family:Antonio,Impact,Arial Narrow,sans-serif;font-size:12px;line-height:18px;min-height:18px;color:#bbb;margin:0}#pageCount{margin-top:5px}#pageListHint{margin-bottom:6px}
- #navSticky{flex:0 0 auto;background:#202226;padding:0 0 8px;border-bottom:1px solid #555}#navSticky h2,#navSticky .jumpRow label,#navSticky button{font-family:Antonio,Impact,Arial Narrow,sans-serif}#navSticky h2{font-size:15px}#navSticky .pageManage button{font-size:12px;line-height:16px;min-height:30px}
+ #pageCount,#pageListHint{font-family:Arial,sans-serif;font-size:12px;line-height:18px;min-height:18px;color:#bbb;margin:0}#pageCount{margin-top:5px}#pageListHint{margin-bottom:6px}
+ #navSticky{flex:0 0 auto;background:#202226;padding:0 0 8px;border-bottom:1px solid #555}#navSticky h2,#navSticky .jumpRow label,#navSticky button{font-family:Arial,sans-serif}#navSticky h2{font-size:15px}#navSticky .pageManage button{font-size:12px;line-height:16px;min-height:30px}
  #artInventory{max-height:85vh;width:min(900px,95vw);overflow:auto;background:#202226;color:white;border:2px solid #ffda00;padding:18px}
  #artInventory::backdrop{background:#000b}
  #artInventoryList{max-height:55vh;overflow:auto}
@@ -1725,7 +1725,7 @@ function fullDesignerTrialPortal(){
  #artworkStatus{padding:10px 0;color:#ffd27d;white-space:pre-wrap}
  #proofAlert{margin:6px 0;padding:7px;background:#292b30;border:1px solid #777;border-radius:4px;font-size:11px;line-height:1.4}#proofAlert[data-level="red"]{border-color:#ee7979;color:#ffb1b1}#proofAlert[data-level="amber"]{border-color:#e9bb66;color:#ffd27d}#proofAlert button{font-size:10px}#proofDialog{background:#202226;color:#eee;border:2px solid #ffda00;border-radius:7px;padding:16px}#proofDialog::backdrop{background:#000b}#proofDialog h2{color:#ffda00}#proofResults p{padding:9px 0;border-bottom:1px solid #555;line-height:1.5}#proofResults button{padding:5px;margin:4px;font-size:11px}#proofResults u{color:#ffabab}#pageList .pageItem[data-proof="red"] .pageLabel::after{content:" · !";color:#ff9393;font-weight:bold}#pageList .pageItem[data-proof="amber"] .pageLabel::after{content:" · !";color:#ffd27d;font-weight:bold}
  /* The cloud shell and native frame share the same UI-only typography rules. */
- :root{--editor-display-font:Antonio,Impact,"Arial Narrow",sans-serif;--editor-reading-font:Arial,sans-serif}
+ :root{--editor-display-font:Arial,sans-serif;--editor-reading-font:Arial,sans-serif}
  body{font-family:var(--editor-reading-font)}
  :is(h1,h2,h3,h4,button,summary),header .toolbar a,#navSticky .jumpRow label{font-family:var(--editor-display-font)}
  header #cloudStatus,#navSticky,#navigation #jumpPage,#pageCount,#pageListHint,:is(input,select,textarea),[role="status"],[aria-live]{font-family:var(--editor-reading-font)}

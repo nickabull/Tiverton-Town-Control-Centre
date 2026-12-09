@@ -598,6 +598,29 @@ async function existingLiveSources(url){
   espnConnected:false,data});
 }
 
+// The Match Centre season schedule suggests a date only; cover preview separately
+// checks the official Southern League fixture for that date via the live adapter.
+function nextProgrammeHomeFixture(fixtures,today){
+ if(!Array.isArray(fixtures)||fixtures.length>1000||!/^\d{4}-\d{2}-\d{2}$/.test(today))return null;
+ const eligible=fixtures.filter(f=>f&&f.homeAway==="H"&&f.competition==="SLD1S"&&typeof f.date==="string"&&f.date>=today&&/^\d{4}-\d{2}-\d{2}$/.test(f.date)&&typeof f.opposition==="string"&&f.opposition.trim().length>1&&f.opposition.length<=80&&!String(f.result||"").trim()&&!/postponed|cancelled|abandoned/i.test(String(f.status||"")+" "+String(f.notes||""))&&/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(f.kickOff||""));
+ eligible.sort((a,b)=>a.date.localeCompare(b.date));
+ if(!eligible.length)return null;
+ const nearest=eligible.filter(f=>f.date===eligible[0].date);
+ const same=new Set(nearest.map(f=>JSON.stringify([f.opposition.trim().toLowerCase(),f.kickOff])));
+ if(same.size!==1)return null;
+ const f=nearest[0];return {date:f.date,opponent:f.opposition.trim(),kickoff:f.kickOff};
+}
+async function programmeFixtureSuggestion(){
+ try{
+  const r=await fetch("https://nickabull.github.io/Tiverton-Town-Get-Player-Info/match-centre-fixtures-2026-27.json",{cf:{cacheTtl:60,cacheEverything:true},signal:AbortSignal.timeout(4500)});
+  if(!r.ok)return failure("Match Centre schedule unavailable",503);
+  const body=await r.text();
+  if(body.length>250000)return failure("Match Centre schedule exceeds preview bounds",413);
+  const today=new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"Europe/London"}).format(new Date());
+  return json({ok:true,fixture:nextProgrammeHomeFixture(JSON.parse(body).fixtures,today)});
+ }catch{return failure("Could not read Match Centre schedule",503)}
+}
+
 // Authenticated, read-only cloud vault. Hosted on this Worker origin so Access
 // cookies and the same-origin API never have to be exposed to GitHub Pages.
 function storagePortal(){
@@ -1807,7 +1830,7 @@ function fullDesignerTrialPortal(){
  <p>Open a previously created separate cloud working copy. The full V3 editor will appear unchanged, with its typography, rich text, layer controls, resizing and zoom. Changes are automatically sent to D1 with a read-back confirmation and local browser recovery.</p>
  <p style="margin-top:12px"><strong>Cloud edition:</strong> your original GitHub Pages drafts and historical cloud archive are not changed. Reference PDF pages can be imported from the ORIGINAL ZIP using the REFERENCE PAGES link; native preview/tracing only activates after verified import. Brand-new embedded images still require cloud asset registration.</p></div>
  <div id="workspace"><aside id="navigation" hidden><div id="navSticky"><h2>PROGRAMME PAGES</h2><div class="jumpRow"><label for="jumpPage">JUMP TO</label><input id="jumpPage" type="number" min="1" step="1" placeholder="Page" aria-label="Jump to included programme page"><button id="jumpGo">GO</button></div><div class="pageManage"><button type="button" id="renamePage" disabled>RENAME PAGE</button><button type="button" id="floatPage" disabled>FLOAT PAGE</button><button id="newPage" disabled>+ PAGE</button><button id="duplicatePage" disabled>DUPLICATE PAGE</button><button id="pageUp" disabled>↑ MOVE PAGE</button><button id="pageDown" disabled>↓ MOVE PAGE</button><button id="deletePage" disabled>DELETE PAGE</button><button id="recoverPage" disabled>RECOVER PAGE</button></div><p id="pageCount" aria-live="polite"></p><p id="pageListHint">↑ ↓ on page list · previews show current layers</p></div><div id="navScroll"><section id="proofAlert" hidden aria-live="polite"><button type="button" id="proofAlertX" aria-label="Dismiss page warning" style="float:right;padding:2px 8px;width:auto">×</button><strong id="proofAlertTitle"></strong><p id="proofAlertText"></p><button id="proofAlertReview" type="button">REVIEW ERRORS</button><button id="proofAlertLater" type="button">DISMISS FOR NOW</button></section><div id="pageList"></div><details><summary style="cursor:pointer">Legacy page tools</summary><button id="convertLegacy" class="gold" disabled>USE ORIGINAL PAGE ARTWORK</button><p id="convertHint" style="font-size:11px;margin:6px 0"></p></details><h2>EDITORIAL CHECK · CURRENT PAGE</h2><label><input type="checkbox" id="proofLines" checked> Red underlines</label><div id="editorialWarnings" aria-live="polite"></div></div></aside><iframe id="frame" title="Tivvy Programme Designer" hidden></iframe></div>
- <dialog id="productionDialog" style="width:min(1050px,94vw);max-height:88vh;background:#202226;color:#fff;border:2px solid #ffda00;border-radius:8px;padding:20px;overflow:auto"><button id="productionClose" style="float:right" aria-label="Close production centre">×</button><h2 style="color:#ffda00">TIVVY · PROGRAMME MISSION CONTROL</h2><p id="productionRevision"></p><p style="margin:8px 0">Verified matrix, standings, date captions and dependent team summaries. Other sections are checks only. Manual artwork and overrides are protected.</p><label>Matchday source date <input id="productionDate" type="date"></label> <button id="productionRun" class="gold" style="font-size:18px;padding:15px">⚡ RUN PRODUCTION CHECKS</button><p id="productionStatus" role="status" style="margin:10px 0"></p><section style="padding:12px;background:#17191c;border:1px solid #666;margin:12px 0"><strong id="missionVerdict" style="font-size:22px;color:#ffd200">STANDBY</strong><p id="missionCount"></p><progress id="missionBar" max="4" value="0" style="width:100%;height:24px;accent-color:#ffd200"></progress><p id="missionReadiness"></p><div id="missionLog" role="log" style="max-height:130px;overflow:auto"></div></section><div id="productionGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:8px"></div><details style="margin:12px 0"><summary>Technical audit log / exact changes</summary><section id="productionDataPreview" aria-live="polite"></section></details><label><input type="checkbox" id="productionDataConsent" disabled> Approve displayed data and dependent text changes, including reviewed standings overrides.</label> <button id="productionApply" class="gold" disabled style="font-size:19px;padding:15px">🚀 LAUNCH PROGRAMME REFRESH</button><p style="margin:12px 0"><label><input id="productionApproval" type="checkbox" disabled> I have reviewed this revision, including manually sourced content and artwork.</label></p><button id="productionExport" disabled>OPEN PDF / PNG EXPORT</button><button id="productionProof">EDITORIAL HEALTH CHECK</button></dialog><aside id="assistantPanel" hidden style="position:fixed;right:14px;bottom:14px;width:min(360px,90vw);max-height:75vh;overflow:auto;z-index:1100;background:#24262a;border:2px solid #ffda00;border-radius:8px;padding:14px;box-shadow:0 6px 24px #0009"><button id="assistantClose" style="float:right" aria-label="Close assistant">×</button><h2 style="color:#ffda00;font-size:16px">TIVVY ASSISTANT</h2><p id="assistantContext"></p><p style="margin:8px 0;color:#ccc">Local commands · no external AI connection. Try “swap page 3 with page 29”, “move page 12 to page 20”, “float page 17”, or “rename page: New title”, “float page”, “include page”, or “replace text: old wording → new wording”.</p><div id="assistantLog" role="log" aria-live="polite" style="white-space:pre-wrap;max-height:230px;overflow:auto"></div><textarea id="assistantInput" rows="3" maxlength="2000" style="width:100%;margin:8px 0" placeholder="What would you like to change?"></textarea><button id="assistantPrepare">PREVIEW CHANGE</button> <button id="assistantApply" class="gold" disabled>APPLY CHANGE</button><button id="assistantCancel" disabled>CANCEL</button></aside><section id="liveProofAlert" hidden role="status" style="position:fixed;top:105px;right:24px;z-index:1000;width:min(390px,85vw);background:#303236;border:2px solid #ffda00;color:#fff;padding:12px;box-shadow:0 5px 20px #0008;border-radius:5px"><button type="button" id="liveProofClose" aria-label="Dismiss editorial notification" style="float:right;padding:2px 8px">×</button><strong style="color:#ffda00">EDITORIAL CHECK · NEW FINDING</strong><div id="liveProofRows"></div></section><dialog id="proofDialog" style="max-width:850px;width:90vw;max-height:80vh;overflow:auto"><h2>EDITORIAL HEALTH CHECK · WHOLE PROGRAMME</h2><p id="proofSummary"></p><button id="proofClose">CLOSE</button> <button id="proofAddName">TEACH NAME VARIATION</button><div id="proofResults"></div></dialog>
+ <dialog id="productionDialog" style="width:min(1050px,94vw);max-height:88vh;background:#202226;color:#fff;border:2px solid #ffda00;border-radius:8px;padding:20px;overflow:auto"><button id="productionClose" style="float:right" aria-label="Close production centre">×</button><h2 style="color:#ffda00">TIVVY · PROGRAMME MISSION CONTROL</h2><p id="productionRevision"></p><p style="margin:8px 0">Verified matrix, standings, date captions and dependent team summaries. Other sections are checks only. Manual artwork and overrides are protected.</p><label>Matchday source date <input id="productionDate" type="date"></label> <span id="fixtureSuggestion" aria-live="polite" style="display:block;margin:7px 0"></span><button id="productionRun" class="gold" style="font-size:18px;padding:15px">⚡ RUN PRODUCTION CHECKS</button><details id="productionCover" open style="margin:12px 0;padding:12px;border:1px solid #777;border-radius:8px"><summary><strong>1. Cover · fixture, issue number and crest</strong></summary><p>Keep the photo and crop you’ve chosen. The fixture date above supplies the opponent, date and kick-off. Enter the issue number and optionally name the cover player.</p><label>Issue number <input id="coverIssue" type="text" inputmode="numeric" maxlength="3" size="5"></label> <label>Cover player (optional) <input id="coverPlayer" type="text" maxlength="50" placeholder="Keep current name"></label> <button type="button" id="coverPreview">PREVIEW COVER</button> <button type="button" id="coverApply" class="gold" disabled>APPLY COVER UPDATE</button><p id="coverStatus" role="status"></p><ul id="coverDiff"></ul></details><p id="productionStatus" role="status" style="margin:10px 0"></p><section style="padding:12px;background:#17191c;border:1px solid #666;margin:12px 0"><strong id="missionVerdict" style="font-size:22px;color:#ffd200">STANDBY</strong><p id="missionCount"></p><progress id="missionBar" max="4" value="0" style="width:100%;height:24px;accent-color:#ffd200"></progress><p id="missionReadiness"></p><div id="missionLog" role="log" style="max-height:130px;overflow:auto"></div></section><div id="productionGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:8px"></div><details style="margin:12px 0"><summary>Technical audit log / exact changes</summary><section id="productionDataPreview" aria-live="polite"></section></details><label><input type="checkbox" id="productionDataConsent" disabled> Approve displayed data and dependent text changes, including reviewed standings overrides.</label> <button id="productionApply" class="gold" disabled style="font-size:19px;padding:15px">🚀 LAUNCH PROGRAMME REFRESH</button><p style="margin:12px 0"><label><input id="productionApproval" type="checkbox" disabled> I have reviewed this revision, including manually sourced content and artwork.</label></p><button id="productionExport" disabled>OPEN PDF / PNG EXPORT</button><button id="productionProof">EDITORIAL HEALTH CHECK</button></dialog><aside id="assistantPanel" hidden style="position:fixed;right:14px;bottom:14px;width:min(360px,90vw);max-height:75vh;overflow:auto;z-index:1100;background:#24262a;border:2px solid #ffda00;border-radius:8px;padding:14px;box-shadow:0 6px 24px #0009"><button id="assistantClose" style="float:right" aria-label="Close assistant">×</button><h2 style="color:#ffda00;font-size:16px">TIVVY ASSISTANT</h2><p id="assistantContext"></p><p style="margin:8px 0;color:#ccc">Local commands · no external AI connection. Try “swap page 3 with page 29”, “move page 12 to page 20”, “float page 17”, or “rename page: New title”, “float page”, “include page”, or “replace text: old wording → new wording”.</p><div id="assistantLog" role="log" aria-live="polite" style="white-space:pre-wrap;max-height:230px;overflow:auto"></div><textarea id="assistantInput" rows="3" maxlength="2000" style="width:100%;margin:8px 0" placeholder="What would you like to change?"></textarea><button id="assistantPrepare">PREVIEW CHANGE</button> <button id="assistantApply" class="gold" disabled>APPLY CHANGE</button><button id="assistantCancel" disabled>CANCEL</button></aside><section id="liveProofAlert" hidden role="status" style="position:fixed;top:105px;right:24px;z-index:1000;width:min(390px,85vw);background:#303236;border:2px solid #ffda00;color:#fff;padding:12px;box-shadow:0 5px 20px #0008;border-radius:5px"><button type="button" id="liveProofClose" aria-label="Dismiss editorial notification" style="float:right;padding:2px 8px">×</button><strong style="color:#ffda00">EDITORIAL CHECK · NEW FINDING</strong><div id="liveProofRows"></div></section><dialog id="proofDialog" style="max-width:850px;width:90vw;max-height:80vh;overflow:auto"><h2>EDITORIAL HEALTH CHECK · WHOLE PROGRAMME</h2><p id="proofSummary"></p><button id="proofClose">CLOSE</button> <button id="proofAddName">TEACH NAME VARIATION</button><div id="proofResults"></div></dialog>
  <dialog id="artworkDialog"><h2>TIVVY · ADD / REPLACE ARTWORK</h2><p id="artworkTarget"></p><div class="artRow"><button id="artNew" class="gold">UPLOAD NEW ARTWORK</button><button id="artExisting">SEARCH ARTWORK LIBRARY</button><button id="artViv">SEARCH VIV’S FLICKR</button></div><section id="artUpload"><label>Original image <input id="artFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label><label>Artwork title<input id="artTitle" maxlength="160"></label><div class="artRow"><label>Category<select id="artCategory"><option>Promotional artwork</option><option>Match photograph</option><option>Player graphic</option><option>Sponsor advert</option><option>Club crest</option><option>Background / branding</option><option>Other</option></select></label><label>Photographer / artwork credit<input id="artCredit" maxlength="160"></label></div><label>Opponent / fixture<input id="artFixture" maxlength="180"></label><label>Description<textarea id="artDescription" maxlength="1200"></textarea></label><label>Search tags (comma separated)<input id="artTags" maxlength="600"></label></section><section id="artSearch" hidden><div class="artRow"><input id="artQuery" aria-label="Search artwork" placeholder="Search titles, tags, credits…"><button id="artFind">SEARCH</button></div><div id="artVivOptions" hidden><label>Flickr album <select id="artVivAlbum"><option value="">All Flickr albums</option></select></label><label><input id="artVivRights" type="checkbox"> I have permission to use this photo in the programme. Credit: Viv Curtis.</label></div><div class="artPickerGrid"><div id="artworkResults"></div><div><img id="artPreview" hidden alt="Selected artwork preview" style="width:100%;height: min(42vh,440px);object-fit:contain;background:#141517"><p id="artPreviewLabel">Choose an image to preview it.</p><a id="artVivSource" hidden target="_blank" rel="noopener noreferrer">View original on Flickr</a></div></div></section><label>Layer name in programme<input id="artLayerName" maxlength="90"></label><label id="artPlacementLabel">Placement<select id="artPlacement"><option value="auto">Automatic · A4 fills page</option><option value="full">Fit to full A4 page</option><option value="standard">Standard image layer</option></select></label><p id="artworkStatus" role="status"></p><div class="artRow"><button id="artInsert" class="gold">VERIFY &amp; INSERT</button><button id="artCancel">CANCEL</button></div></dialog>
  <dialog id="artInventory"><h2 style="color:#ffda00">ARTWORK INVENTORY · CURRENT PROGRAMME</h2><p>Review unique artwork references and suggested names from the pages and layers using them. No metadata or image bytes are changed by this review. Archived artwork needs separate safe library registration.</p><p id="artInventorySummary"></p><div id="artInventoryList"></div><p><button id="inventoryDownload" class="gold">DOWNLOAD METADATA REVIEW</button> <a href="/artwork-library" target="_blank" rel="noopener">Open Artwork Library</a> <button id="inventoryClose">CLOSE</button></p></dialog>
  <script>
@@ -2148,7 +2171,7 @@ function fullDesignerTrialPortal(){
  }
  for(const [id,action] of [["newPage","new"],["duplicatePage","duplicate"],["pageUp","up"],["pageDown","down"],["deletePage","delete"],["recoverPage","recover"]])$(id).onclick=()=>void managePage(action);
  const productionRegistry=[
- ["Cover","Fixture and approved artwork","manual"],["Today in 60 seconds","Fixture and verified statistics","feed"],["Match officials","Secretary / official appointment","external"],["League so far","League results matrix","feed"],["Results matrix","Verified league results","feed"],["League tables","Southern League standings","feed"],["Around the league","Verified results and reporting","feed"],["Non-League Paper","Weekly authorised editorial email","external"],["Tivvy at a glance","League and club statistics","feed"],["Last time out","Darren report / official match record","external"],["Player statistics","Verified appearances and goals","feed"],["Home squad","Approved club roster","external"],["Player sponsors","Commercial records and artwork","manual"],["On this day","Tiverton archive","external"],["Back in time","Club archive / editorial","external"],["Club news","Approved news, expiry and deduplication","external"],["Opposition introduction","Opponent source / fixture","external"],["Opposition history","Approved historical source","external"],["Opposition player profiles","Opposition media / squad bios","external"],["Opposition branding","Approved club crest and colours","manual"],["Match preview","Darren preview / fixture","external"],["Next away trip","Confirmed venue and travel guide","external"],["Next match","Confirmed fixture","feed"],["Matchday team sheet","Approved squad and officials","external"],["Adverts / sponsors","Protected commercial artwork","manual"],["Chairman / editorial","Human approval and final proof","manual"]];
+ ["Cover","Verified home fixture and Library crest","cover"],["Today in 60 seconds","Fixture and verified statistics","feed"],["Match officials","Secretary / official appointment","external"],["League so far","League results matrix","feed"],["Results matrix","Verified league results","feed"],["League tables","Southern League standings","feed"],["Around the league","Verified results and reporting","feed"],["Non-League Paper","Weekly authorised editorial email","external"],["Tivvy at a glance","League and club statistics","feed"],["Last time out","Darren report / official match record","external"],["Player statistics","Verified appearances and goals","feed"],["Home squad","Approved club roster","external"],["Player sponsors","Commercial records and artwork","manual"],["On this day","Tiverton archive","external"],["Back in time","Club archive / editorial","external"],["Club news","Approved news, expiry and deduplication","external"],["Opposition introduction","Opponent source / fixture","external"],["Opposition history","Approved historical source","external"],["Opposition player profiles","Opposition media / squad bios","external"],["Opposition branding","Approved club crest and colours","manual"],["Match preview","Darren preview / fixture","external"],["Next away trip","Confirmed venue and travel guide","external"],["Next match","Confirmed fixture","feed"],["Matchday team sheet","Approved squad and officials","external"],["Adverts / sponsors","Protected commercial artwork","manual"],["Chairman / editorial","Human approval and final proof","manual"]];
 function planVerifiedTables(pages,data){
  const plans=[];
  if(data.scores["SWI:TIV"]!=="1-0"&&data.date>="2026-11-23")throw Error("Verified feed missing or contradicting archived Swindon Supermarine 1–0 Tiverton Town (23 November). Refresh stopped.");
@@ -2243,7 +2266,7 @@ function planVerifiedTables(pages,data){
 }
  let productionCheck=null,productionBusy=false;
  function productionReady(){return !!copy&&!dirty&&!saving&&!pendingSave&&!blocked&&!conflictDetected&&!connectionWarning}
- function productionGate(){const valid=productionReady()&&productionCheck&&productionCheck.issue===copy.issue.id&&productionCheck.version===copy.version&&productionCheck.serial===serial&&!productionBusy;const canApply=valid&&productionCheck.tablePreview&&!productionCheck.tablePreview.error&&!productionCheck.tablePreview.plans.some(p=>p.status==="manual conflict"||p.changes.some(c=>c.conflict))&&productionCheck.tablePreview.plans.some(p=>["ready","manual review required"].includes(p.status)&&p.changes.length&&!p.changes.some(c=>c.conflict));$("productionDataConsent").disabled=!canApply;if(!canApply)$("productionDataConsent").checked=false;$("productionApply").disabled=!(canApply&&$("productionDataConsent").checked);const proof=valid&&productionCheck.proofOK;const sources=valid&&productionCheck.sourceOK;$("productionApproval").disabled=!(proof&&sources);if(!(proof&&sources))$("productionApproval").checked=false;$("productionExport").disabled=!(proof&&sources&&$("productionApproval").checked);$("productionRun").disabled=productionBusy||!productionReady();$("productionRevision").textContent=copy?copy.issue.title+" · revision "+copy.version:"No issue";if(productionCheck&&!valid&&!productionBusy)$("productionStatus").textContent="Revision or save state changed. Run checks again."}
+ function productionGate(){coverGate();const valid=!coverBusy&&productionReady()&&productionCheck&&productionCheck.issue===copy.issue.id&&productionCheck.version===copy.version&&productionCheck.serial===serial&&!productionBusy;const canApply=valid&&productionCheck.tablePreview&&!productionCheck.tablePreview.error&&!productionCheck.tablePreview.plans.some(p=>p.status==="manual conflict"||p.changes.some(c=>c.conflict))&&productionCheck.tablePreview.plans.some(p=>["ready","manual review required"].includes(p.status)&&p.changes.length&&!p.changes.some(c=>c.conflict));$("productionDataConsent").disabled=!canApply;if(!canApply)$("productionDataConsent").checked=false;$("productionApply").disabled=!(canApply&&$("productionDataConsent").checked);const proof=valid&&productionCheck.proofOK;const sources=valid&&productionCheck.sourceOK;$("productionApproval").disabled=!(proof&&sources);if(!(proof&&sources))$("productionApproval").checked=false;$("productionExport").disabled=!(proof&&sources&&$("productionApproval").checked);$("productionRun").disabled=productionBusy||coverBusy||!productionReady();$("productionRevision").textContent=copy?copy.issue.title+" · revision "+copy.version:"No issue";if(productionCheck&&!valid&&!productionBusy)$("productionStatus").textContent="Revision or save state changed. Run checks again."}
 
  let missionReceipt=null;
  function missionStart(total,label){$("missionBar").max=total;$("missionBar").value=0;$("missionLog").replaceChildren();$("missionCount").textContent="0 / "+total+" steps completed";missionStatus(label)}
@@ -2257,7 +2280,8 @@ function planVerifiedTables(pages,data){
  for(const [title,source,type] of productionRegistry){
  const items=plans.filter(p=>matches(title,p)),done=receipt.filter(p=>matches(title,p)),supported=["Results matrix","League tables","Today in 60 seconds","Tivvy at a glance"].includes(title);
  let state="amber",label="Not checked",detail="Run production checks.";
- if(type==="manual"){state="grey";label="Protected";detail="No automatic edits; human review required."}
+ if(type==="cover"){label="Separate cover step";detail="Preview and apply above. The cover photo and crop remain manual."}
+ else if(type==="manual"){state="grey";label="Protected";detail="No automatic edits; human review required."}
  else if(result?.tablePreview?.error&&supported){state="red";label="Source verification failed";detail=result.tablePreview.error}
  else if(items.some(p=>p.status==="manual conflict"||p.changes.some(c=>c.conflict))){state="red";label="Conflicting data";detail=items.map(describe).join(" ")}
  else if(items.some(p=>p.status==="protected")){label="Protected data";detail="Review required; no automatic changes."}
@@ -2270,9 +2294,9 @@ function planVerifiedTables(pages,data){
  }
  $("missionReadiness").textContent=counts.green+" verified sections · "+counts.amber+" on hold · "+counts.red+" problems · "+counts.grey+" protected. Section counts, not page counts.";
  }
-  $("productionOpen").onclick=()=>{productionCheck=null;$("productionApproval").checked=false;$("productionStatus").textContent="Select the relevant match date and run checks.";if(!$("productionDate").value)$("productionDate").value=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"});missionStart(4,"STANDBY");productionRows(null);showVerifiedTables(null);$("productionDialog").showModal();productionGate()};
+  $("productionOpen").onclick=()=>{resetCover(true);productionCheck=null;$("productionApproval").checked=false;$("productionStatus").textContent="Select the relevant match date and run checks.";missionStart(4,"STANDBY");productionRows(null);showVerifiedTables(null);$("productionDialog").showModal();productionGate();void suggestCoverDate()};
  $("productionClose").onclick=()=>$("productionDialog").close();
- $("productionDate").onchange=()=>{productionCheck=null;$("productionApproval").checked=false;productionRows(null);showVerifiedTables(null);$("productionStatus").textContent="Date changed. Run checks again.";productionGate()};
+ $("productionDate").onchange=()=>{resetCover();productionCheck=null;$("productionApproval").checked=false;productionRows(null);showVerifiedTables(null);$("productionStatus").textContent="Date changed. Run checks again.";productionGate()};
  $("productionApproval").onchange=productionGate;
  $("productionDataConsent").onchange=productionGate;
  $("productionApply").onclick=async()=>{
@@ -2294,7 +2318,7 @@ function planVerifiedTables(pages,data){
  $("productionProof").onclick=()=>{$("productionDialog").close();$("proofOpen").click()};
  $("productionExport").onclick=()=>{productionGate();if(!$("productionExport").disabled){$("productionDialog").close();$("downloadProgramme").click()}};
  $("productionRun").onclick=async()=>{
-  if(!productionReady()||productionBusy)return;const date=$("productionDate").value;if(!date){$("productionStatus").textContent="Choose a match date.";return}
+  if(!productionReady()||productionBusy||coverBusy)return;const date=$("productionDate").value;if(!date){$("productionStatus").textContent="Choose a match date.";return}
   const issue=copy.issue.id,version=copy.version,at=serial;productionBusy=true;productionCheck=null;$("productionApproval").checked=false;productionGate();missionStart(4,"CHECKING SOURCES");$("productionStatus").textContent="Checking verified revision, live source and editorial findings...";
   try{
    if(!await checkRemote())throw Error("Cloud revision could not be verified");missionStep("Cloud revision checked: v"+version);
@@ -2307,6 +2331,154 @@ function planVerifiedTables(pages,data){
    $("productionStatus").textContent="Source: "+(sourceOK?"league response with match data; verify facts manually":"unverified or no match data")+" · Editorial: "+(proof.status==="fulfilled"?proof.value.blocking+" blocking findings":"check unavailable")+" · No programme pages altered.";
   }catch(e){missionStatus("NO-GO · CHECKS STOPPED","#ff7777");showVerifiedTables(null);productionRows({sourceOK:false});$("productionStatus").textContent=e.message+" · no changes made."}
   finally{productionBusy=false;productionGate()}
+ };
+ const COVER_TEMPLATE={page:"issue-20261114-p01",opponent:"paste-1794912511559-ml76c-0",issue:"custom-1794912287252",player:"custom-1794909005287",fixture:"custom-1794912718026",crest:"custom-1794908008608",photo:"custom-1794908551334"};
+ function coverClub(s){return String(s||"").trim().toLowerCase().replace(/[.]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/ (?:afc|fc)$/,"")}
+ function coverFixture(res,date){
+  const l=res?.data?.matchday;
+  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||res?.queriedDate!==date||l?.date!==date||l?.status!=="ok"||l?.source!=="Southern League public match API"||!Number.isFinite(Date.parse(l.checkedAt)))throw Error("No verified Southern League fixture for this date.");
+  const rows=[l.featured,...(Array.isArray(l.matches)?l.matches:[])].filter(x=>x&&(coverClub(x.home)==="tiverton town"||coverClub(x.away)==="tiverton town"));
+  const matches=new Map();
+  for(const f of rows){
+   if(typeof f.id!=="string"||!f.id||!["NotKickedOff","FullTime"].includes(f.status)||!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(f.kickoff)||coverClub(f.home)!=="tiverton town"||!/^[A-Za-z0-9][A-Za-z0-9 .’'&-]{1,79}$/.test(f.away||"")||coverClub(f.away)==="tiverton town"||f.competition!=="onesouth")throw Error("Cover is only wired for a verified Division One South home fixture.");
+   const m={id:f.id,date,home:f.home,away:f.away,kickoff:f.kickoff,competition:f.competition};
+   if(matches.has(f.id)&&JSON.stringify(matches.get(f.id))!==JSON.stringify(m))throw Error("League fixture details disagree.");
+   matches.set(f.id,m);
+  }
+  if(matches.size!==1)throw Error("Expected exactly one verified Tiverton fixture.");
+  return [...matches.values()][0];
+ }
+ function coverBadge(assets,opponent){
+  const wanted=coverClub(opponent);
+  const matches=(assets||[]).filter(a=>a.status==="active"&&[a.title,a.original_filename].some(s=>typeof s==="string"&&/\\s(?:crest|badge|logo)(?:\\.[a-z0-9]+)?$/i.test(s)&&coverClub(s.replace(/\\s(?:crest|badge|logo)(?:\\.[a-z0-9]+)?$/i,""))===wanted));
+  if(matches.length!==1)throw Error("Add one clearly named "+opponent+" crest to the Artwork Library before applying.");
+  const a=matches[0];
+  if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(a.id)||!/^[a-f0-9]{64}$/.test(a.sha256)||!["image/png","image/jpeg","image/webp","image/avif"].includes(a.mime_type)||!Number.isSafeInteger(a.byte_size)||a.byte_size<1||a.byte_size>5000000)throw Error("The crest is not a verified Library image.");
+  return {v3LibraryAsset:a.id,mime_type:a.mime_type,sha256:a.sha256,size:a.byte_size};
+ }
+ function planCoverStep(doc,fixture,inputs,ref){
+  const c=doc.pages.find(p=>p.include!==false),t=COVER_TEMPLATE;
+  if(!c||c.id!==t.page||c.locked||c.signedOff||c.automationProtected)throw Error("The first included page is not an editable copy of the current cover template.");
+  if(!/^[1-9][0-9]{0,2}$/.test(inputs.issue))throw Error("Enter the issue number. It is not inferred or incremented automatically.");
+  if(inputs.player&&!/^[\\p{L}][\\p{L}\\p{M} .’'-]{1,49}$/u.test(inputs.player))throw Error("Enter the cover player’s name, or leave it blank to keep the current name.");
+  const by=(id,type)=>{
+   const hits=c.layers.filter(l=>l.id===id);
+   if(hits.length!==1||hits[0].type!==type||hits[0].hidden||hits[0].locked||hits[0].automationProtected)throw Error("A cover field is missing, hidden, locked or protected. Nothing applied.");
+   return hits[0];
+  };
+  const changes=[];
+  const set=(l,key,after,label)=>{
+   if(JSON.stringify(l[key])!==JSON.stringify(after))changes.push({id:l.id,key,before:structuredClone(l[key]),after,label});
+  };
+  const replace=(l,re,after,label)=>{
+   const text=l.text,matched=typeof text==="string"&&text.match(re);
+   if(!matched||!matched[0])throw Error("Can’t safely match "+label+" in the template.");
+   const old=matched[0];
+   if(typeof l.richHtml==="string"&&l.richHtml&&(l.richHtml.split(old).length!==2))throw Error("The formatting of "+label+" needs manual review.");
+   set(l,"text",text.replace(old,()=>after),label);
+   if(typeof l.richHtml==="string"&&l.richHtml)set(l,"richHtml",l.richHtml.replace(old,()=>after.replaceAll("&","&amp;")),label);
+  };
+  const date=new Date(fixture.date+"T12:00:00Z");
+  if(!Number.isFinite(+date)||date.toISOString().slice(0,10)!==fixture.date)throw Error("Invalid fixture date.");
+  const num=date.getUTCDate(),suffix=[11,12,13].includes(num%100)?"th":({1:"st",2:"nd",3:"rd"}[num%10]||"th"),fmt=k=>new Intl.DateTimeFormat("en-GB",{[k]:"long",timeZone:"UTC"}).format(date);
+  const [h,m]=fixture.kickoff.split(":").map(Number);
+  const displayDate=fmt("weekday")+" "+num+suffix+" "+fmt("month"),displayTime=(h%12||12)+":"+String(m).padStart(2,"0")+(h<12?"AM":"PM")+" KO";
+  replace(by(t.opponent,"text"),/^TIVERTON TOWN V .+$/i,("Tiverton Town v "+fixture.away).toUpperCase(),"Fixture");
+  replace(by(t.issue,"text"),/Issue No\\. \\d{1,3}\\b/,"Issue No. "+inputs.issue,"Issue number");
+  replace(by(t.fixture,"text"),/[A-Za-z]+day \\d{1,2}(?:st|nd|rd|th) [A-Za-z]+ \\| \\d{1,2}:\\d{2}(?:AM|PM) KO/i,displayDate+" | "+displayTime,"Date and kick-off");
+  const p=inputs.player?by(t.player,"text"):null;
+  if(p){
+   const art=c.layers.filter(l=>l.id===t.photo&&l.type==="image"&&!l.hidden);
+   if(art.length!==1||!art[0].src)throw Error("Place your chosen cover photo before changing the player name.");
+   replace(p,/^.+$/,inputs.player.toUpperCase(),"Cover player");
+  }
+  const logo=by(t.crest,"image");
+  if(!["contain","cover","fill",undefined].includes(logo.fit))throw Error("The crest frame uses an unsupported treatment.");
+  set(logo,"name",fixture.away+" Logo","Crest label");
+  set(logo,"src",ref,"Opponent crest");
+  const pageName=p?"Cover – "+inputs.player:c.name;
+  return {pageId:c.id,beforeName:c.name,pageName,changes,fixture};
+ }
+ function applyCoverStep(doc,plan){
+  const next=structuredClone(doc),p=next.pages.find(x=>x.id===plan.pageId);
+  if(!p||p.include===false||p.locked||p.signedOff||p.automationProtected||p.name!==plan.beforeName)throw Error("Cover changed since preview.");
+  for(const c of plan.changes){
+   const l=p.layers.find(x=>x.id===c.id);
+   if(!l||l.hidden||l.locked||l.automationProtected||JSON.stringify(l[c.key])!==JSON.stringify(c.before))throw Error("Cover field changed since preview.");
+   l[c.key]=structuredClone(c.after);
+  }
+  p.name=plan.pageName;
+  return next;
+ }
+ let coverPreview=null,coverBusy=false;
+ let fixtureSuggestionToken=0,fixtureSuggestionIssue=null;
+ async function suggestCoverDate(){
+  const token=++fixtureSuggestionToken,issue=copy?.issue.id,field=$("productionDate"),node=$("fixtureSuggestion");
+  if(fixtureSuggestionIssue!==issue){if(fixtureSuggestionIssue!==null)field.value="";fixtureSuggestionIssue=issue}const initial=field.value;
+  node.textContent="Looking up the next home fixture…";
+  try{
+   const {fixture}=await api("/api/sources/next-programme-fixture");
+   if(token!==fixtureSuggestionToken||!$("productionDialog").open||copy?.issue.id!==issue)return;
+   if(!fixture){node.textContent="No unique upcoming league home fixture found. Choose the date manually.";return}
+   node.textContent="Next home fixture: Tiverton Town v "+fixture.opponent+" · "+fixture.date+" · "+fixture.kickoff+". Verified when you preview.";
+   if(!initial&&!field.value){field.value=fixture.date;resetCover(true);productionGate()}
+  }catch{if(token===fixtureSuggestionToken&&$("productionDialog").open)node.textContent="Fixture list unavailable. You can still choose the date manually."}
+ }
+ function coverInput(){return {date:$("productionDate").value,issue:$("coverIssue").value.trim(),player:$("coverPlayer").value.trim().replace(/\\s+/g," ")}}
+ function resetCover(modal=false){coverPreview=null;$("coverApply").disabled=true;$("coverDiff").replaceChildren();$("coverStatus").textContent=modal?"Pick a match date, enter the issue number and preview the cover.":"Values changed. Preview the cover again."}
+ function coverGate(){
+  $("coverPreview").disabled=coverBusy||productionBusy||!productionReady();
+  $("coverApply").disabled=coverBusy||productionBusy||!productionReady()||!coverPreview||coverPreview.issue!==copy.issue.id||coverPreview.v!==copy.version||coverPreview.epoch!==serial||(!coverPreview.plan.changes.length&&coverPreview.plan.beforeName===coverPreview.plan.pageName);
+ }
+ async function readCoverInputs(input){
+  const fixture=coverFixture(await api("/api/sources/live?date="+encodeURIComponent(input.date)),input.date);
+  const assets=await api("/api/library/assets?q="+encodeURIComponent(fixture.away.replace(/\\s+(?:AFC|FC)$/i,"").trim()));
+  return {fixture,ref:coverBadge(assets.items,fixture.away)};
+ }
+ function coverPreviewDisplay(plan){
+  const ul=$("coverDiff");ul.replaceChildren();
+  for(const c of plan.changes.filter(x=>x.key!=="richHtml"&&x.key!=="name")){
+   const li=document.createElement("li");li.textContent=c.label+": "+(c.key==="src"?"use "+plan.fixture.away+" crest":c.before+" → "+c.after);ul.append(li);
+  }
+  if(plan.beforeName!==plan.pageName){const li=document.createElement("li");li.textContent="Page title: "+plan.beforeName+" → "+plan.pageName;ul.append(li)}
+ }
+ $("coverIssue").oninput=$("coverPlayer").oninput=()=>{resetCover();coverGate()};
+ $("coverPreview").onclick=async()=>{
+  resetCover();if(coverBusy||productionBusy||!productionReady())return;
+  const input=coverInput(),issue=copy.issue.id,v=copy.version,epoch=serial;
+  coverBusy=true;productionGate();coverGate();$("coverStatus").textContent="Checking fixture and crest…";
+  try{
+   if(!input.date)throw Error("Choose the match date in Production Centre.");
+   if(!await checkRemote())throw Error("Could not verify the saved cloud revision.");
+   const {fixture,ref}=await readCoverInputs(input);
+   if(!productionReady()||copy.issue.id!==issue||copy.version!==v||serial!==epoch||JSON.stringify(input)!==JSON.stringify(coverInput()))throw Error("The issue or cover inputs changed; preview again.");
+   const plan=planCoverStep(copy.document,fixture,input,ref);
+   coverPreview={issue,v,epoch,input,ref,plan};coverPreviewDisplay(plan);
+   $("coverStatus").textContent=(plan.changes.length||plan.beforeName!==plan.pageName)?"Preview only. The cover photo, crop and other pages will not change.":"Cover already matches. No update needed.";
+  }catch(e){$("coverStatus").textContent=e.message+" No changes made."}
+  finally{coverBusy=false;productionGate();coverGate()}
+ };
+ $("coverApply").onclick=async()=>{
+  coverGate();if($("coverApply").disabled)return;
+  const staged=coverPreview;coverBusy=true;productionGate();coverGate();$("coverStatus").textContent="Rechecking the fixture, crest and saved revision…";
+  const unchanged=()=>productionReady()&&copy.issue.id===staged.issue&&copy.version===staged.v&&serial===staged.epoch&&JSON.stringify(coverInput())===JSON.stringify(staged.input);
+  try{
+   if(!await checkRemote()||!unchanged())throw Error("The issue changed; preview again.");
+   const {fixture,ref}=await readCoverInputs(staged.input);
+   if(JSON.stringify(fixture)!==JSON.stringify(staged.plan.fixture)||JSON.stringify(ref)!==JSON.stringify(staged.ref))throw Error("The fixture or crest changed; preview again.");
+   const image=await fetch("/api/library/assets/"+ref.v3LibraryAsset+"/original",{credentials:"same-origin",cache:"no-store"});
+   if(!image.ok)throw Error("Crest is no longer available.");
+   const bytes=await image.arrayBuffer();
+   if(bytes.byteLength!==ref.size||await hashBytes(bytes)!==ref.sha256)throw Error("Crest did not match its verified original.");
+   if(!await checkRemote()||!unchanged())throw Error("The issue changed; preview again.");
+   const check=planCoverStep(copy.document,fixture,staged.input,ref);
+   if(JSON.stringify(check)!==JSON.stringify(staged.plan))throw Error("The cover changed; preview again.");
+   const next=applyCoverStep(copy.document,check);
+   exportRecovery();copy.document=next;serial++;dirty=true;keepLocal();productionCheck=null;coverPreview=null;
+   setPages();openPage(check.pageId);const ok=await save(false);
+   $("coverStatus").textContent=ok?"Cover updated and cloud verified · v"+copy.version+". Photo and other pages unchanged.":"Cloud save not verified. Recovery preserved; do not reload.";
+  }catch(e){coverPreview=null;$("coverStatus").textContent=e.message}
+  finally{coverBusy=false;productionGate();coverGate()}
  };
  let assistantProposal=null;
  function updateAssistantContext(){const el=$("assistantContext");if(el)el.textContent=copy&&page()?page().name+" · cloud v"+copy.version:"No programme selected"}
@@ -3085,6 +3257,7 @@ export default {
    const vivOriginal=path.match(/^\/api\/sources\/viv\/original\/(\d{6,24})$/);
    if(vivOriginal&&method==="GET"&&allowed(role,"edit"))return vivFlickrOriginal(vivOriginal[1]);
    if(path==="/api/sources/live"&&method==="GET"&&allowed(role,"read"))return existingLiveSources(url);
+   if(path==="/api/sources/next-programme-fixture"&&method==="GET"&&allowed(role,"read"))return programmeFixtureSuggestion();
    const lib=path.match(/^\/api\/library\/assets\/([0-9a-f-]{36})(?:\/(original))?$/);
    if(lib){
     if(method==="GET"&&lib[2]==="original"&&allowed(role,"read"))return libraryOriginal(env,lib[1],isEditorImageRequest(request));

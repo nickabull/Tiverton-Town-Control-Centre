@@ -598,8 +598,37 @@ async function existingLiveSources(url){
   espnConnected:false,data});
 }
 
-// The Match Centre season schedule suggests a date only; cover preview separately
-// checks the official Southern League fixture for that date via the live adapter.
+// Programme cover verification uses the official match feed directly. The live
+// commentary collector remains unchanged; its availability is not a cover dependency.
+function normaliseOfficialProgrammeFixtures(payload,date){
+ if(!Array.isArray(payload?.items)||payload.items.length>100||payload.pagination?.hasNextPage!==false||payload.pagination?.currentPage!==1||payload.pagination?.totalItems!==payload.items.length)throw Error("Incomplete Southern League schedule");
+ const club=s=>String(s||"").trim().toLowerCase().replace(/ (?:afc|fc)$/,"");
+ const matches=[];
+ for(const row of payload.items){
+  if(!row||typeof row!=="object")continue;
+  const home=row.homeTeam?.fullName||row.homeTeamName,away=row.awayTeam?.fullName||row.awayTeamName;
+  if(club(home)!=="tiverton town"&&club(away)!=="tiverton town")continue;
+  const at=new Date(row.dateTime),local=Number.isFinite(+at)&&new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"Europe/London"}).format(at);
+  if(local!==date||row.date&&row.date!==date)throw Error("Official fixture date could not be verified");
+  const kickoff=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:"Europe/London"}).format(at);
+  matches.push({id:String(row.id||row._id||""),home,away,kickoff,status:String(row.status||""),competition:row.competition?.type==="league"&&row.competition?.name==="Division One South"?"onesouth":"other"});
+ }
+ return {ok:true,queriedDate:date,data:{matchday:{date,status:"ok",source:"Southern League public match API",checkedAt:now(),matches}}};
+}
+async function officialProgrammeFixture(url){
+ const date=String(url.searchParams.get("date")||"");
+ if(!/^202[6-9]-\d{2}-\d{2}$/.test(date))return failure("Provide a valid date YYYY-MM-DD",400);
+ const query=new URLSearchParams({period:"Custom",startDate:date+"T00:00:00.000Z",endDate:date+"T23:59:59.999Z",limit:"100",status:"any"});
+ try{
+  const res=await fetch("https://api.southern-football-league.co.uk/matches?"+query,{headers:{"Accept":"application/json","X-TENANT-ID":"sfl","Origin":"https://www.southern-football-league.co.uk","Referer":"https://www.southern-football-league.co.uk/live"},signal:AbortSignal.timeout(5500),cf:{cacheTtl:20,cacheEverything:true}});
+  if(!res.ok)return failure("Southern League fixture API returned HTTP "+res.status,503);
+  const body=await res.text();if(body.length>1000000)return failure("Southern League fixture response too large",502);
+  return json(normaliseOfficialProgrammeFixtures(JSON.parse(body),date));
+ }catch{return failure("The official fixture could not be verified. Try preview again later.",503)}
+}
+
+// The Match Centre season schedule suggests a date only; the cover step
+// independently rechecks the exact fixture via the official programme route.
 function nextProgrammeHomeFixture(fixtures,today){
  if(!Array.isArray(fixtures)||fixtures.length>1000||!/^\d{4}-\d{2}-\d{2}$/.test(today))return null;
  const eligible=fixtures.filter(f=>f&&f.homeAway==="H"&&f.competition==="SLD1S"&&typeof f.date==="string"&&f.date>=today&&/^\d{4}-\d{2}-\d{2}$/.test(f.date)&&typeof f.opposition==="string"&&f.opposition.trim().length>1&&f.opposition.length<=80&&!String(f.result||"").trim()&&!/postponed|cancelled|abandoned/i.test(String(f.status||"")+" "+String(f.notes||""))&&/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(f.kickOff||""));
@@ -2431,7 +2460,7 @@ function planVerifiedTables(pages,data){
   $("coverApply").disabled=coverBusy||productionBusy||!productionReady()||!coverPreview||coverPreview.issue!==copy.issue.id||coverPreview.v!==copy.version||coverPreview.epoch!==serial||(!coverPreview.plan.changes.length&&coverPreview.plan.beforeName===coverPreview.plan.pageName);
  }
  async function readCoverInputs(input){
-  const fixture=coverFixture(await api("/api/sources/live?date="+encodeURIComponent(input.date)),input.date);
+  const fixture=coverFixture(await api("/api/sources/programme-fixture?date="+encodeURIComponent(input.date)),input.date);
   const assets=await api("/api/library/assets?q="+encodeURIComponent(fixture.away.replace(/\\s+(?:AFC|FC)$/i,"").trim()));
   return {fixture,ref:coverBadge(assets.items,fixture.away)};
  }
@@ -3257,6 +3286,7 @@ export default {
    const vivOriginal=path.match(/^\/api\/sources\/viv\/original\/(\d{6,24})$/);
    if(vivOriginal&&method==="GET"&&allowed(role,"edit"))return vivFlickrOriginal(vivOriginal[1]);
    if(path==="/api/sources/live"&&method==="GET"&&allowed(role,"read"))return existingLiveSources(url);
+   if(path==="/api/sources/programme-fixture"&&method==="GET"&&allowed(role,"read"))return officialProgrammeFixture(url);
    if(path==="/api/sources/next-programme-fixture"&&method==="GET"&&allowed(role,"read"))return programmeFixtureSuggestion();
    const lib=path.match(/^\/api\/library\/assets\/([0-9a-f-]{36})(?:\/(original))?$/);
    if(lib){

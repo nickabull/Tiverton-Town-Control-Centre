@@ -68,3 +68,5 @@ Live: explicitly approved deploy [48276580133](https://github.com/nickabull/Tive
 
 
 9 December: Viv’s Flickr picker candidate — see PROJECT-CHANGELOG.md for search, original verification and release status.
+
+Live [48280157326](https://github.com/nickabull/Tiverton-Town-Control-Centre/actions/runs/48280157326) deployed with a validated 9 Dec snapshot fallback after upstream HTTP 503. Authenticated search and credited thumbnail passed; no page or photo writes.

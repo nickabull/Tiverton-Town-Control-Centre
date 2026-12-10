@@ -2235,25 +2235,26 @@ function planVerifiedTables(pages,data){
  return plans;
 }
  
- function planDependentData(pages,data,plans){
+ function planDependentData(pages,data,plans,fixture=null){
  const ordinal=n=>n+([11,12,13].includes(n%100)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));
  const date=new Date(data.date+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).toUpperCase();
- const tiv=data.rows.find(r=>r.club.toLowerCase()==="tiverton town"),marine=data.rows.find(r=>r.club.toLowerCase()==="swindon supermarine");
+ const tiv=data.rows.find(r=>r.club.toLowerCase()==="tiverton town"),visitor=productionVisitorRow(pages,data,fixture);
  const summary=r=>ordinal(r.rank)+" in the league with "+r.pts+" points from "+r.p+" matches (W"+r.w+" D"+r.d+" L"+r.l+").";
  for(const p of pages){
   if(p.include===false||p.locked||p.signedOff)continue;
-  const named=(name,transform)=>{
+  const named=(name,transform,requiresProgrammeFixture=false)=>{
    const hits=p.layers.filter(l=>l.name===name&&l.type==="text"&&!l.hidden&&!l.automationProtected);
    if(hits.length!==1)return;
    const l=hits[0],changes=[];
    for(const key of ["text","richHtml"]){if(typeof l[key]!=="string")continue;const after=transform(l[key]);if(after!==l[key])changes.push({key,before:l[key],after,conflict:false})}
-   if(changes.length)plans.push({pageId:p.id,layerId:l.id,page:p.name,layer:l.name,type:"text",changes,status:"ready"});
+   if(changes.length)plans.push({pageId:p.id,layerId:l.id,page:p.name,layer:l.name,type:"text",changes,status:"ready",requiresProgrammeFixture});
   };
   const table=plans.find(x=>x.pageId===p.id&&["matrix","standings"].includes(x.type)&&["ready","unchanged","manual review required"].includes(x.status)&&!x.changes.some(c=>c.conflict));
   if(table){const label=table.type==="matrix"?"RESULTS DATE · Editable":"TABLE DATE · Editable";named(label,t=>t.replace(/\\b\\d{1,2}\\s+[A-Za-z]+\\s+20\\d{2}\\b/g,date))}
   if(p.name==="Today in 60 Seconds"){
    if(tiv)named("OUR FORM SUMMARY",t=>t.replace(/\\d+(?:st|nd|rd|th) in the league with \\d+ points from \\d+ matches \\(W\\d+ D\\d+ L\\d+\\)\\./g,summary(tiv)));
-   if(marine){named("THE VISITORS SUMMARY",t=>t.replace(/\\d+(?:st|nd|rd|th) in the league with \\d+ points from \\d+ matches \\(W\\d+ D\\d+ L\\d+\\)\\./g,summary(marine)));named("STORY BODY",t=>t.replace(/\\b\\d+(?:st|nd|rd|th)-placed Swindon Supermarine\\b/g,ordinal(marine.rank)+"-placed Swindon Supermarine"))}
+   if(visitor)named("THE VISITORS SUMMARY",t=>t.replace(/\\d+(?:st|nd|rd|th) in the league with \\d+ points from \\d+ matches \\(W\\d+ D\\d+ L\\d+\\)\\./g,summary(visitor)),true);
+   // Do not infer the subject of free-form editorial text from a past fixture.
   }
   if(p.name==="Tivvy at a Glance"&&tiv){
    const fields={"POSITION VALUE":ordinal(tiv.rank),"POINTS VALUE":tiv.pts,"PLAYED VALUE":tiv.p,"WON VALUE":tiv.w,"DRAWN VALUE":tiv.d,"LOST VALUE":tiv.l,"GOALS FOR VALUE":tiv.gf,"GOALS AGAINST VALUE":tiv.ga,"GD VALUE":(tiv.gd>0?"+":"")+tiv.gd};
@@ -2318,6 +2319,7 @@ function planVerifiedTables(pages,data){
  else if(done.length){state="green";label="Data updated · cloud verified";detail=done.map(describe).join(" ")+" Other editorial content not independently checked."}
  else if(items.length){state="green";label="Checked · no change needed";detail=items.map(describe).join(" ")}
  else if(result){label=supported?"No matching fields verified":"Source adapter not connected";detail="Existing content retained; independent review needed."}
+ if(title==="Today in 60 seconds"&&result?.visitorHeld){detail+=(detail?" ":"")+"Visitors’ statistics held: the official fixture, cover and standings must agree."}
  counts[state]++;const color={green:"#64d98a",amber:"#ffd166",red:"#ff7777",grey:"#b8bbc0"}[state],symbol={green:"✓",amber:"!",red:"✕",grey:"○"}[state];
  const card=document.createElement("section");card.style.cssText="border:1px solid "+color+";border-radius:5px;padding:10px;background:#292b30;overflow-wrap:anywhere";const h=document.createElement("strong");h.textContent=symbol+" "+title;h.style.cssText="font-size:18px;color:"+color;const src=document.createElement("p");src.textContent=source;src.style.cssText="font-size:12px;color:#bbb";const status=document.createElement("p");status.textContent=label;status.style.color=color;const d=document.createElement("p");d.textContent=detail;d.style.fontSize="13px";card.append(h,src,status,d);grid.append(card)
  }
@@ -2333,12 +2335,14 @@ function planVerifiedTables(pages,data){
   const plan=productionCheck,original=JSON.stringify(copy.document);productionBusy=true;productionGate();missionReceipt=null;missionStart(5,"LAUNCH · REFRESH IN PROGRESS");
   try{
    if(!await checkRemote())throw Error("Cloud revision unavailable");missionStep("Cloud revision checked");
-   const fresh=await $("frame").contentWindow.TivvyMatrix.verifiedFeed();
+   const needsFixture=plan.tablePreview.plans.some(p=>p.requiresProgrammeFixture);
+   const [fresh,fixture]=await Promise.all([$("frame").contentWindow.TivvyMatrix.verifiedFeed(),needsFixture?readProductionFixture(plan.date):null]);
+   if(needsFixture&&(JSON.stringify(fixture)!==JSON.stringify(plan.fixture)||!productionVisitorRow(copy.document.pages,fresh,fixture)))throw Error("This issue’s verified opponent changed or could not be confirmed; rerun preview.");
    if(!productionReady()||copy.issue.id!==plan.issue||copy.version!==plan.version||serial!==plan.serial||JSON.stringify(copy.document)!==original||$("productionDate").value!==plan.date||fresh.revision!==plan.data.revision)throw Error("Source or document changed; rerun preview");
    missionStep("League feed reverified: "+fresh.count+" results through "+fresh.date);const result=buildVerifiedTableUpdate(copy.document,fresh,plan.tablePreview.plans);
    if(!result.changed.length)throw Error("No eligible changes");
    exportRecovery();missionStep("Recovery JSON generated");copy.document=result.next;serial++;dirty=true;keepLocal();productionCheck=null;missionStep("Approved changes applied to "+result.changed.length+" pages");
-   setPages();openPage(pageId);const ok=await save(false);missionStep(ok?"Cloud save verified: v"+copy.version:"Cloud save not verified");if(ok){missionReceipt={issue:copy.issue.id,version:copy.version,serial,plans:plan.tablePreview.plans.filter(p=>["ready","manual review required"].includes(p.status)&&p.changes.length&&!p.changes.some(c=>c.conflict))};productionRows({tablePreview:{plans:planDependentData(copy.document.pages,fresh,planVerifiedTables(copy.document.pages,fresh))}});missionStatus("REFRESH VERIFIED · PUBLICATION HOLD","#ffd166")}else{productionRows(null);missionStatus("NO-GO · SAVE NOT VERIFIED","#ff7777")}
+   setPages();openPage(pageId);const ok=await save(false);missionStep(ok?"Cloud save verified: v"+copy.version:"Cloud save not verified");if(ok){missionReceipt={issue:copy.issue.id,version:copy.version,serial,plans:plan.tablePreview.plans.filter(p=>["ready","manual review required"].includes(p.status)&&p.changes.length&&!p.changes.some(c=>c.conflict))};productionRows({visitorHeld:plan.visitorHeld,tablePreview:{plans:planDependentData(copy.document.pages,fresh,planVerifiedTables(copy.document.pages,fresh),fixture)}});missionStatus("REFRESH VERIFIED · PUBLICATION HOLD","#ffd166")}else{productionRows(null);missionStatus("NO-GO · SAVE NOT VERIFIED","#ff7777")}
    $("productionStatus").textContent=ok?"Verified programme data saved to cloud v"+copy.version+"; rerun checks. Other sections need manual review.":"Cloud save not verified; recovery retained.";
   }catch(e){missionStatus("NO-GO · REFRESH STOPPED","#ff7777");$("productionStatus").textContent=e.message}
   finally{productionBusy=false;productionGate()}
@@ -2351,13 +2355,14 @@ function planVerifiedTables(pages,data){
   const issue=copy.issue.id,version=copy.version,at=serial;productionBusy=true;productionCheck=null;$("productionApproval").checked=false;productionGate();missionStart(4,"CHECKING SOURCES");$("productionStatus").textContent="Checking verified revision, live source and editorial findings...";
   try{
    if(!await checkRemote())throw Error("Cloud revision could not be verified");missionStep("Cloud revision checked: v"+version);
-   const engine=$("frame").contentWindow?.TivvyMatrix;const track=(p,fn,fail)=>p.then(v=>{missionStep(fn(v));return v},e=>{missionStep(fail);throw e});const [feed,proof,tables]=await Promise.allSettled([track(api("/api/sources/live?date="+encodeURIComponent(date)),()=>"Matchday source responded; fixture still unverified","Matchday source unavailable"),track(api(API+encodeURIComponent(issue)+"/editorial?version="+version),v=>"Editorial check: "+v.blocking+" blocking findings","Editorial check unavailable"),track(Promise.resolve().then(()=>{if(!loaded||typeof engine?.verifiedFeed!=="function")throw Error("Native verified results engine not ready");return engine.verifiedFeed()}),v=>"Southern League verified: "+v.count+" results through "+v.date,"League source failed")]);
+   const engine=$("frame").contentWindow?.TivvyMatrix;const track=(p,fn,fail)=>p.then(v=>{missionStep(fn(v));return v},e=>{missionStep(fail);throw e});const [feed,proof,tables]=await Promise.allSettled([track(readProductionFixture(date),v=>"Southern League home fixture verified: "+v.away,"Official home fixture unavailable or ambiguous"),track(api(API+encodeURIComponent(issue)+"/editorial?version="+version),v=>"Editorial check: "+v.blocking+" blocking findings","Editorial check unavailable"),track(Promise.resolve().then(()=>{if(!loaded||typeof engine?.verifiedFeed!=="function")throw Error("Native verified results engine not ready");return engine.verifiedFeed()}),v=>"Southern League verified: "+v.count+" results through "+v.date,"League source failed")]);
    if(!productionReady()||copy.issue.id!==issue||copy.version!==version||serial!==at||$("productionDate").value!==date)throw Error("Revision or date changed during checks");
-   const league=feed.status==="fulfilled"?feed.value.data?.matchday:null;
-   const sourceOK=!!(league&&league.checkedAt&&((Array.isArray(league.matches)&&league.matches.length)||league.featured)&&!["error","unavailable","failed"].includes(String(league.status).toLowerCase()));
+   const fixture=feed.status==="fulfilled"&&productionFixtureMatchesCover(copy.document.pages,feed.value)?feed.value:null;
    const proofOK=proof.status==="fulfilled"&&Number(proof.value.blocking)===0;
-   const tablePreview=tables.status==="fulfilled"?{date:tables.value.date,count:tables.value.count,revision:tables.value.revision,plans:planDependentData(copy.document.pages,tables.value,planVerifiedTables(copy.document.pages,tables.value))}:{error:"Verified results unavailable: "+String(tables.reason?.message||tables.reason)};showVerifiedTables(tablePreview);productionCheck={issue,version,serial:at,sourceOK:sourceOK&&!tablePreview.error,proofOK,tablePreview,data:tables.status==="fulfilled"?tables.value:null,date};productionRows(productionCheck);missionStatus(tablePreview.error?"NO-GO · LEAGUE SOURCE FAILED":tablePreview.plans.some(p=>p.changes.length&&["ready","manual review required"].includes(p.status)&&!p.changes.some(c=>c.conflict))?"GO FOR APPROVED REFRESH · PUBLICATION HOLD":"CHECKS COMPLETE · PUBLICATION HOLD",tablePreview.error?"#ff7777":"#ffd166");
-   $("productionStatus").textContent="Source: "+(sourceOK?"league response with match data; verify facts manually":"unverified or no match data")+" · Editorial: "+(proof.status==="fulfilled"?proof.value.blocking+" blocking findings":"check unavailable")+" · No programme pages altered.";
+   const tablePreview=tables.status==="fulfilled"?{date:tables.value.date,count:tables.value.count,revision:tables.value.revision,plans:planDependentData(copy.document.pages,tables.value,planVerifiedTables(copy.document.pages,tables.value),fixture)}:{error:"Verified results unavailable: "+String(tables.reason?.message||tables.reason)};
+   const sourceOK=!!fixture&&!tablePreview.error,visitorHeld=!sourceOK||!productionVisitorRow(copy.document.pages,tables.value,fixture);
+   showVerifiedTables(tablePreview);productionCheck={issue,version,serial:at,sourceOK,proofOK,tablePreview,data:tables.status==="fulfilled"?tables.value:null,date,fixture,visitorHeld};productionRows(productionCheck);missionStatus(tablePreview.error?"NO-GO · LEAGUE SOURCE FAILED":tablePreview.plans.some(p=>p.changes.length&&["ready","manual review required"].includes(p.status)&&!p.changes.some(c=>c.conflict))?"GO FOR APPROVED REFRESH · PUBLICATION HOLD":"CHECKS COMPLETE · PUBLICATION HOLD",tablePreview.error?"#ff7777":"#ffd166");
+   $("productionStatus").textContent="Source: "+(sourceOK?"official fixture matches cover ("+fixture.away+")":"official fixture or issue match unverified")+(visitorHeld?" · Visitors’ statistics held; existing text retained":"")+" · Editorial: "+(proof.status==="fulfilled"?proof.value.blocking+" blocking findings":"check unavailable")+" · No programme pages altered.";
   }catch(e){missionStatus("NO-GO · CHECKS STOPPED","#ff7777");showVerifiedTables(null);productionRows({sourceOK:false});$("productionStatus").textContent=e.message+" · no changes made."}
   finally{productionBusy=false;productionGate()}
  };
@@ -2376,6 +2381,38 @@ function planVerifiedTables(pages,data){
   }
   if(matches.size!==1)throw Error("Expected exactly one verified Tiverton fixture.");
   return [...matches.values()][0];
+ }
+ function coverFixturePresentation(fixture){
+  const date=new Date(fixture.date+"T12:00:00Z");
+  if(!Number.isFinite(+date)||date.toISOString().slice(0,10)!==fixture.date)throw Error("Invalid fixture date.");
+  const num=date.getUTCDate(),suffix=[11,12,13].includes(num%100)?"th":({1:"st",2:"nd",3:"rd"}[num%10]||"th"),fmt=k=>new Intl.DateTimeFormat("en-GB",{[k]:"long",timeZone:"UTC"}).format(date);
+  const [h,m]=fixture.kickoff.split(":").map(Number);
+  const displayDate=fmt("weekday")+" "+num+suffix+" "+fmt("month"),displayTime=(h%12||12)+":"+String(m).padStart(2,"0")+(h<12?"AM":"PM")+" KO";
+  return {displayDate,displayTime};
+ }
+ function productionFixtureMatchesCover(pages,fixture){
+  if(!fixture||!Array.isArray(pages))return false;
+  const cover=pages.find(p=>p.include!==false);
+  if(cover?.id!==COVER_TEMPLATE.page||!Array.isArray(cover.layers))return false;
+  const words=v=>String(v||"").trim().replace(/\\s+/g," ");
+  const layerText=id=>{
+   const hits=cover.layers.filter(l=>l.id===id&&l.type==="text"&&!l.hidden);
+   return hits.length===1?words(hits[0].text):"";
+  };
+  const title=layerText(COVER_TEMPLATE.opponent).match(/^TIVERTON TOWN V (.+)$/i);
+  if(!title||coverClub(title[1])!==coverClub(fixture.away))return false;
+  const {displayDate,displayTime}=coverFixturePresentation(fixture);
+  const strip=layerText(COVER_TEMPLATE.fixture).split("|").map(x=>words(x).toLowerCase());
+  return strip.filter((value,i)=>value===displayDate.toLowerCase()&&strip[i+1]===displayTime.toLowerCase()).length===1;
+ }
+ function productionVisitorRow(pages,data,fixture){
+  if(!productionFixtureMatchesCover(pages,fixture))return null;
+  const wanted=coverClub(fixture.away);
+  const rows=data.rows.filter(row=>coverClub(row.club)===wanted);
+  return rows.length===1?rows[0]:null;
+ }
+ async function readProductionFixture(date){
+  return coverFixture(await api("/api/sources/programme-fixture?date="+encodeURIComponent(date)),date);
  }
  function coverBadge(assets,opponent){
   const wanted=coverClub(opponent);
@@ -2407,11 +2444,7 @@ function planVerifiedTables(pages,data){
    set(l,"text",text.replace(old,()=>after),label);
    if(typeof l.richHtml==="string"&&l.richHtml)set(l,"richHtml",l.richHtml.replace(old,()=>after.replaceAll("&","&amp;")),label);
   };
-  const date=new Date(fixture.date+"T12:00:00Z");
-  if(!Number.isFinite(+date)||date.toISOString().slice(0,10)!==fixture.date)throw Error("Invalid fixture date.");
-  const num=date.getUTCDate(),suffix=[11,12,13].includes(num%100)?"th":({1:"st",2:"nd",3:"rd"}[num%10]||"th"),fmt=k=>new Intl.DateTimeFormat("en-GB",{[k]:"long",timeZone:"UTC"}).format(date);
-  const [h,m]=fixture.kickoff.split(":").map(Number);
-  const displayDate=fmt("weekday")+" "+num+suffix+" "+fmt("month"),displayTime=(h%12||12)+":"+String(m).padStart(2,"0")+(h<12?"AM":"PM")+" KO";
+  const {displayDate,displayTime}=coverFixturePresentation(fixture);
   replace(by(t.opponent,"text"),/^TIVERTON TOWN V .+$/i,("Tiverton Town v "+fixture.away).toUpperCase(),"Fixture");
   replace(by(t.issue,"text"),/Issue No\\. \\d{1,3}\\b/,"Issue No. "+inputs.issue,"Issue number");
   replace(by(t.fixture,"text"),/[A-Za-z]+day \\d{1,2}(?:st|nd|rd|th) [A-Za-z]+ \\| \\d{1,2}:\\d{2}(?:AM|PM) KO/i,displayDate+" | "+displayTime,"Date and kick-off");
@@ -2460,7 +2493,7 @@ function planVerifiedTables(pages,data){
   $("coverApply").disabled=coverBusy||productionBusy||!productionReady()||!coverPreview||coverPreview.issue!==copy.issue.id||coverPreview.v!==copy.version||coverPreview.epoch!==serial||(!coverPreview.plan.changes.length&&coverPreview.plan.beforeName===coverPreview.plan.pageName);
  }
  async function readCoverInputs(input){
-  const fixture=coverFixture(await api("/api/sources/programme-fixture?date="+encodeURIComponent(input.date)),input.date);
+  const fixture=await readProductionFixture(input.date);
   const assets=await api("/api/library/assets?q="+encodeURIComponent(fixture.away.replace(/\\s+(?:AFC|FC)$/i,"").trim()));
   return {fixture,ref:coverBadge(assets.items,fixture.away)};
  }

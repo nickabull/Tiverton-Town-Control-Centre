@@ -1,7 +1,19 @@
 /** The screen edition is a separate native Designer issue, never a print export mode. */
 export const SCREEN_WIDTH=1280, SCREEN_HEIGHT=720, SCREEN_ASPECT="screen-16x9";
-const eligible=p=>p?.include!==false && Array.isArray(p?.layers) && p.layers.some(l=>!l.hidden && (["text","standings","matrix"].includes(l.type) || (l.type==="image"&&l.src))) && !/preview|review|last time out|pen pics|opposition (history|player)|potted history|non.league paper|nlp|chairman|editorial/i.test(p.name);
-const pickOrder=[/cover/i,/60 seconds|60 secs/i,/tivvy at a glance/i,/on this day/i,/league table|standings/i,/fixtures|coming up/i,/team sheet|squads/i,/sponsor/i,/poster/i,/appeal/i];
+const pickOrder=[
+ /\b(?:front |programme )?cover\b/i,
+ /\b(?:today|tivvy|matchday) in 60 (?:seconds|secs)\b/i,
+ /\bleague table\b|\bstandings\b/i,
+ /\btivvy at a glance\b/i,
+ /\bon this day\b/i,
+ /\bnext away (?:trip|match)\b/i,
+ /\b(?:matchday )?(?:team ?sheet|squads?|line[ -]?ups?)\b/i
+];
+const excluded=/\b(?:ads?|adverts?|advertisements?|sponsors?|sponsorship|matrix|league so far|preview|review|last time out|pen pics|potted history|non.league paper|nlp|chairman|editorial|fundraising appeal)\b|opposition (?:history|player)/i;
+const eligible=p=>p?.include!==false && !excluded.test(p?.name||"") && Array.isArray(p?.layers) &&
+ !p.layers.some(l=>!l.hidden&&l.type==="matrix") &&
+ p.layers.some(l=>!l.hidden && (["text","standings"].includes(l.type) || (l.type==="image"&&l.src))) &&
+ (pickOrder.some(r=>r.test(p.name)) || p.layers.filter(l=>!l.hidden&&l.type==="text").every(l=>String(l.text||"").length<=320));
 export function screenCandidates(pages){
  let n=0;
  return pages.flatMap(p=>{if(p.include===false)return [];n++;return eligible(p)?[{id:p.id,name:p.name,n,priority:pickOrder.findIndex(re=>re.test(p.name))}]:[]});

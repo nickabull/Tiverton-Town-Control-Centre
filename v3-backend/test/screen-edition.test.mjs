@@ -64,3 +64,14 @@ test('reuse the exact same shirt art reference on every selected slide',()=>{
  assert.ok(copy.pages.every(page=>page.layers.some(l=>l.id==='tv-shirt'&&l.fit==='cover'&&l.src.v3CloudAsset===src.v3CloudAsset)));
  assert.throws(()=>makeScreenCopy(original,{...opt,backdrop:{pageId:'spare',layerId:'invalid'}}));
 });
+
+test('glanceable preset includes the seven requested sections, excluding adverts, matrices and long copy',()=>{
+ const names=['Front Cover','Today in 60 Secs','League So Far','League Table','Tivvy at a Glance','On This Day in History','Next Away Trip','Matchday Team Sheet','Club Sponsors','Van Man Advert','Match Review','In the News','Generic Results'];
+ const pages=names.map((name,i)=>p('p'+i,name));
+ pages[11].layers=[{...headline,text:'a'.repeat(450)}];
+ pages[12].layers=[...pages[12].layers,{id:'grid',type:'matrix'}];
+ assert.deepEqual(screenCandidates(pages).map(x=>[x.name,x.priority]),[
+ ['Front Cover',0],['Today in 60 Secs',1],['League Table',2],['Tivvy at a Glance',3],
+ ['On This Day in History',4],['Next Away Trip',5],['Matchday Team Sheet',6]]);
+ assert.throws(()=>makeScreenCopy({...print,pages},{...opt,ids:['p2']}));
+});

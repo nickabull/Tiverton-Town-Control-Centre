@@ -136,8 +136,49 @@ button.x-expand:hover{background:#554b6b}
 .back-to-match-centre{display:inline-flex;align-items:center;gap:6px;background:#ffdb00;color:#101010;text-decoration:none;font:700 15px Antonio,Impact,Arial,sans-serif;padding:8px 12px;border-radius:4px;white-space:nowrap}.back-to-match-centre:hover,.back-to-match-centre:focus-visible{background:#fff;color:#101010}.back-to-match-centre:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:480px){.back-to-match-centre{padding:7px 9px;font-size:13px}}
 .timeline-cluster .event.feed-sl{border-left-color:#65db9c}.event.feed-sl .source-label{color:#65db9c}.timeline-cluster .x-post.feed-x{border-left-color:#c6a2ff}.x-post.feed-x .x-post-header{color:#c6a2ff}.timeline-cluster .x-post.feed-fb{border-left-color:#72baff}.x-post.feed-fb .x-post-header{color:#72baff}.event.feed-sl .sub-on{color:#65db9c}.event.feed-sl .sub-off{color:#ff7078}
+
+/* Shared Tivvy widget masthead. Scoped to the primary title, not panels or controls. */
+body > header.tivvy-widget-title {
+  background:#17191c;
+  color:#fff;
+  border:0;
+  border-bottom:3px solid #ffd800;
+  padding:14px 18px;
+  gap:12px;
+}
+body > header.tivvy-widget-title::after {content:none}
+.tivvy-widget-title__copy {min-width:0}
+.tivvy-widget-title h1 {
+  margin:0;
+  color:#ffd800;
+  font:700 38px/1.05 "Antonio","Arial Narrow",Arial,sans-serif;
+  letter-spacing:.15px;
+  overflow-wrap:break-word;
+}
+.tivvy-widget-title h1 em {color:inherit}
+.tivvy-widget-title__subtitle {
+  margin:6px 0 0;
+  color:#fff;
+  font:400 14px/1.35 Arial,Helvetica,sans-serif;
+}
+@media(max-width:650px) {
+  body > header.tivvy-widget-title {padding:12px;gap:9px}
+  .tivvy-widget-title h1 {font-size:28px}
+  .tivvy-widget-title__subtitle {font-size:13px}
+}
+
+.tivvy-widget-title__copy {flex:1 1 340px}
+.tivvy-widget-title .tivvy-widget-title__beta {
+  display:inline-block;
+  background:#ffd800;
+  color:#17191c;
+  font:700 12px/1.2 "Antonio",Arial,sans-serif;
+  padding:3px 7px;
+  vertical-align:middle;
+}
+.tivvy-widget-title #fixtureTitle {margin-top:4px}
 </style></head>
-<body><header><h1>TIVVY <em>LIVE</em> · AS IT HAPPENS <span style="font:700 12px Antonio,Arial,sans-serif;color:#0d0d0d;background:#ffdb00;padding:3px 7px;vertical-align:middle">BETA</span></h1><small id="fixtureTitle">Checking the fixture schedule…</small><div style="font-size:12px;color:#f2e29b;padding-top:6px">BETA · Live data may be delayed or incomplete. Have a play and let us know what you think!</div><a class="back-to-match-centre" href="https://www.tivertontownfc.uk/match-centre" target="_top" rel="noopener" aria-label="Back to Tiverton Town Match Centre">← BACK TO MATCH CENTRE</a></header>
+<body><header class="tivvy-widget-title"><div class="tivvy-widget-title__copy"><h1>TIVVY <em>LIVE</em> · AS IT HAPPENS <span class="tivvy-widget-title__beta">BETA</span></h1><small id="fixtureTitle">Checking the fixture schedule…</small><p class="tivvy-widget-title__subtitle">BETA · Live data may be delayed or incomplete. Have a play and let us know what you think!</p></div><a class="back-to-match-centre" href="https://www.tivertontownfc.uk/match-centre" target="_top" rel="noopener" aria-label="Back to Tiverton Town Match Centre">← BACK TO MATCH CENTRE</a></header>
 <main>
 <div id="health" class="health">Checking published source snapshots…</div>
 <div class="mobile-switch" role="tablist" aria-label="Mobile match centre section"><button type="button" data-panel="featured" aria-selected="true">FEATURED MATCH</button><button type="button" data-panel="leagues" aria-selected="false">OTHER LEAGUES</button></div>

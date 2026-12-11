@@ -1,3 +1,5 @@
+import { SCREEN_ASPECT, adaptScreenEditor, screenBackdrops, screenCandidates, makeScreenCopy, screenPickerPortal } from "./screen-edition.js";
+import { buildScreenMp4, encodeScreenSlides } from "./screen-mp4.js";
 import britishWords from "./editorial-lexicon.generated.js";
 const editorialLexicon=new Set(britishWords);
 // Tivvy Programme Designer V3.2 storage API.
@@ -1663,7 +1665,12 @@ async function originalFullEditorFrame(url,env){
    if(code.length<1000||code.length>200000||!code.includes(d.marker)||/<\/script/i.test(code))throw Error("Renderer dependency failed integrity checks: "+d.file);
    return code;
   }));
-  for(let i=0;i<dependencies.length;i++){
+   if(url.searchParams.get("aspect")===SCREEN_ASPECT){
+   const row=await env.DB.prepare("SELECT json_extract(snapshot_json,'$.format') AS format FROM issue_revisions WHERE issue_id=? AND version=?").bind(issueId,issue.current_version).first();
+   if(row?.format!==SCREEN_ASPECT)return failure("Widescreen is only available on a separate screen issue",400);
+   html=adaptScreenEditor(html);
+  }
+ for(let i=0;i<dependencies.length;i++){
    if(html.split(dependencies[i].tag).length!==2)throw Error("Native editor renderer dependency tag changed");
    html=html.replace(dependencies[i].tag,()=>"<script>"+scripts[i]+"</script>");
   }
@@ -1729,7 +1736,7 @@ function fullDesignerTrialPortal(){
  <button id="open">OPEN</button><select id="pages" disabled><option value="">Choose page</option></select>
  <button id="save" class="gold" disabled>SAVE CLOUD REVISION</button>
  <span id="cloudStatus" role="status" style="font-weight:700;color:#ffd27d">Cloud not opened</span><button id="backupNow" disabled>DOWNLOAD RECOVERY JSON</button><button id="refresh" disabled>RELOAD CLOUD COPY</button><button id="check" disabled>CHECK FOR OTHER EDITS</button>
- <button id="downloadProgramme" class="gold" disabled>DOWNLOAD PROGRAMME</button><button id="proofOpen" disabled>EDITORIAL CHECK</button><button id="reviewArtwork" disabled>ARTWORK INVENTORY</button><a id="referenceMigrationLink" href="/reference-migration">REFERENCE PAGES</a>
+ <label>Edition <select id="edition" disabled><option value="print">A4 print programme</option><option value="screen">16:9 screen copy…</option></select></label><button id="downloadProgramme" class="gold" disabled>DOWNLOAD PROGRAMME</button><button id="proofOpen" disabled>EDITORIAL CHECK</button><button id="reviewArtwork" disabled>ARTWORK INVENTORY</button><a id="referenceMigrationLink" href="/reference-migration">REFERENCE PAGES</a>
  <button id="viewReference" disabled>VIEW SOURCE PDF PAGE</button>
  <a href="/cloud-workspace">Previous cloud trial</a></header>
  <div id="state" role="status">Verifying cloud access and listing working copies…</div>
@@ -1757,7 +1764,7 @@ function fullDesignerTrialPortal(){
  let artworkContext=null,artworkBusy=false,artworkMode="new",chosenArtwork=null,verifiedUpload=null,artworkSearchSerial=0,navBusy=false,previewObserver=null;
  const navButtons=new Map();
  function sourcePdfPage(p){
-  if(!p)return 0;
+  if(!p||copy?.document?.format==="screen-16x9")return 0;
   if(p.matchContinuation)return 0;
   const direct=Number(p.source||p.masterSource||0);
   if(Number.isInteger(direct)&&direct>=1&&direct<=54)return direct;
@@ -1770,7 +1777,7 @@ function fullDesignerTrialPortal(){
   return inferred>=1&&inferred<=54?inferred:0;
  }
  function renderCloudStatus(){
-  const el=$("cloudStatus");$("backupNow").disabled=!copy;$("reviewArtwork").disabled=!copy;$("downloadProgramme").disabled=!copy||dirty||saving||blocked||conflictDetected||!!pendingSave||!!connectionWarning;updatePageManagement();
+  const el=$("cloudStatus");$("backupNow").disabled=!copy;$("reviewArtwork").disabled=!copy;$("downloadProgramme").disabled=!copy||dirty||saving||blocked||conflictDetected||!!pendingSave||!!connectionWarning; const screen=copy?.document?.format==="screen-16x9"; $("edition").disabled=$("downloadProgramme").disabled||screen; $("edition").options[0].textContent=screen?"16:9 screen edition":"A4 print programme"; $("downloadProgramme").textContent=screen?"EXPORT SCREEN EDITION":"DOWNLOAD PROGRAMME"; updatePageManagement();
   if(!copy){el.textContent="Cloud not opened";el.style.color="#ffd27d";return}
   const opt=Array.from($("working").options).find(o=>o.value===copy.issue.id);
   if(opt)opt.textContent=copy.issue.title+" · v"+copy.version;
@@ -2068,7 +2075,7 @@ function fullDesignerTrialPortal(){
   $("liveProofAlert").hidden=true;pageId=id;frameReady=false;loaded=false;$("frame").style.pointerEvents="";$("pages").value=id;renderNavigation();
   const pdfPage=sourcePdfPage(page());
   $("viewReference").disabled=!(pdfPage>=1&&pdfPage<=54&&referencePages.has(pdfPage));$("initial").hidden=true;$("frame").hidden=false;
-  $("frame").src="/full-editor-frame?page="+encodeURIComponent(id)+"&cloudTrial=1&cloudIssue="+encodeURIComponent(copy.issue.id);
+  $("frame").src="/full-editor-frame?page="+encodeURIComponent(id)+"&cloudTrial=1&cloudIssue="+encodeURIComponent(copy.issue.id)+(copy.document.format==="screen-16x9"?"&aspect=screen-16x9":"");
   state("Loading original V3 editor for "+page().name+
    (pdfPage>=1&&referencePages.has(pdfPage)?" · PDF reference page "+pdfPage+" available":
     " · No matching original PDF reference on this page"),"");
@@ -2234,6 +2241,11 @@ function fullDesignerTrialPortal(){
   const pdfPage=sourcePdfPage(page());
   if(!referencePages.has(pdfPage)){state("Original PDF reference not migrated for page "+pdfPage,"bad");return}
   window.open(referenceUrl(pdfPage),"_blank","noopener,noreferrer");
+ };
+ $("edition").onchange=()=>{
+  if($("edition").value!=="screen")return;$("edition").value="print";
+  if(!copy||dirty||saving||blocked||conflictDetected||pendingSave||connectionWarning||copy.document.format==="screen-16x9")return;
+  window.open("/screen-edition?issue="+encodeURIComponent(copy.issue.id)+"&version="+copy.version,"_blank","noopener,noreferrer");
  };
  $("downloadProgramme").onclick=()=>{if(!copy||dirty||saving||blocked||conflictDetected||pendingSave||connectionWarning)return;window.open("/programme-export?issue="+encodeURIComponent(copy.issue.id)+"&version="+copy.version+"&page="+encodeURIComponent(pageId),"_blank","noopener,noreferrer")};
  $("check").onclick=async()=>{if(await checkRemote())state("No newer cloud revision found · current copy v"+copy.version,"good")};
@@ -2527,7 +2539,7 @@ function programmeExportPortal(){
  const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tivvy · Download programme</title>
  <style>*{box-sizing:border-box}body{background:#18191b;color:#eee;font:15px system-ui,Arial;max-width:780px;margin:35px auto;padding:18px}h1,h2,a{color:#ffda00}section{padding:20px;background:#222428;border:1px solid #555;border-radius:6px;margin:18px 0}label{display:block;margin:10px 0}select,input,button{font:inherit;color:#eee;background:#303238;border:1px solid #777;border-radius:4px;padding:10px}input[type=text]{width:100%}button{cursor:pointer}button.gold{background:#ffda00;color:#111;font-weight:700;border-color:#ffda00}button:disabled{opacity:.45;cursor:default}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row label{margin:0}#status{white-space:pre-wrap;line-height:1.5;color:#ffd27d}#selection{color:#ddd;line-height:1.5}#preview{max-height:240px;overflow:auto;font-size:12px;line-height:1.5}.offscreen{position:fixed;left:-20000px;top:0;width:1200px;height:1300px;border:0;pointer-events:none}progress{width:100%}[hidden]{display:none!important}</style>
  <h1>TIVVY · DOWNLOAD PROGRAMME</h1><p id="revision">Loading verified cloud revision…</p>
- <section><label>Export purpose <select id="purpose"><option value="proof">Proof — editorial checks advisory</option><option value="final">Final programme — blocking findings must be resolved</option></select></label><label>File type <select id="format"><option value="pdf">PDF — native text / print</option><option value="png">PNG — individual images / ZIP</option></select></label>
+ <section><label>Export purpose <select id="purpose"><option value="proof">Proof — editorial checks advisory</option><option value="final">Final programme — blocking findings must be resolved</option></select></label><label>File type <select id="format"><option value="pdf">PDF — native text / print</option><option value="png">PNG — individual images / ZIP</option><option value="mp4" hidden>MP4 — 1920 × 1080 screen loop</option></select></label><label id="timingRow" hidden>Seconds per slide <input id="slideSeconds" type="number" min="3" max="15" step="1" value="7"></label>
  <label id="qualityRow" hidden>PNG resolution <select id="quality"><option value="150">Digital · 150 dpi</option><option value="300">High resolution · 300 dpi</option></select></label>
  <h2>Select pages</h2><div class="row"><label><input name="scope" type="radio" value="all" checked> All included</label><label><input name="scope" type="radio" value="current" id="currentRadio"> Current page</label><label><input name="scope" type="radio" value="custom"> Custom</label></div>
  <label id="rangeRow" hidden>Page numbers or ranges, e.g. 1, 3, 5-8<input id="range" type="text" placeholder="1-5, 10, 12-14" maxlength="500"></label><p id="selection"></p><details><summary>Selected pages</summary><div id="preview"></div></details>
@@ -2540,6 +2552,8 @@ function programmeExportPortal(){
  const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),issue=params.get("issue")||"",version=Number(params.get("version")),current=params.get("page")||"";
  let doc=null,included=[],busy=false,cancelled=false,prepared=null,activeURL="",fontPromise=null,renderReady=false;
  const imageData=new Map(),MAX_BYTES=500000000;let cachedBytes=0;
+ const buildScreenMp4=${buildScreenMp4.toString()}; const encodeScreenSlides=${encodeScreenSlides.toString()};
+ const wide=()=>doc?.format==="screen-16x9";
  function say(x){$("status").textContent=x}
  function need(ok,msg){if(!ok)throw Error(msg)}
  async function api(path){const r=await fetch(path,{credentials:"same-origin",cache:"no-store"});let j;try{j=await r.json()}catch{throw Error("HTTP "+r.status)}if(!r.ok||!j.ok)throw Error(j.error||"HTTP "+r.status);return j}
@@ -2552,13 +2566,13 @@ function programmeExportPortal(){
   need(set.size,"No pages selected");return included.filter(x=>set.has(x.number))
  }
  function dispose(){prepared=null;$("print").hidden=true;$("download").hidden=true;try{$("printFrame").contentDocument?.getElementById("printPages")?.replaceChildren()}catch{};if(activeURL){URL.revokeObjectURL(activeURL);activeURL=""}}
- function update(){if(busy)return;dispose();$("rangeRow").hidden=scope()!=="custom";$("qualityRow").hidden=$("format").value!=="png";$("preview").replaceChildren();
+ function update(){if(busy)return;dispose();$("rangeRow").hidden=scope()!=="custom";$("qualityRow").hidden=wide()||$("format").value!=="png";$("timingRow").hidden=$("format").value!=="mp4";$("preview").replaceChildren();
   try{const list=selected();$("selection").textContent=list.length+" page(s) selected · "+(doc.pages.length-included.length)+" floated records excluded";for(const p of list){const line=document.createElement("div");line.textContent=p.number+". "+p.page.name;$("preview").append(line)}$("prepare").disabled=!doc||!list.length;say("")}catch(e){$("selection").textContent=e.message;$("prepare").disabled=true}
  }
  function sourceURL(ref){if(typeof ref==="string")return ref;if(ref?.v3LibraryAsset)return "/api/library/assets/"+encodeURIComponent(ref.v3LibraryAsset)+"/original";if(ref?.v3CloudAsset)return "/api/issues/"+encodeURIComponent(doc.assetSourceIssueId||doc.derivedFromArchive||issue)+"/assets/"+encodeURIComponent(ref.v3CloudAsset);throw Error("Unknown artwork reference")}
  function exportLayers(p){const visible=(p.layers||[]).filter(l=>!l.hidden);need(visible.length&&visible.some(l=>l.id!=="map"),"No visible content beyond the default background; review this page in Designer");return structuredClone(visible).map(l=>{if(l.type==="image")l.src=sourceURL(l.src);return l})}
  function timed(p,ms,msg){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(msg)),ms)})]).finally(()=>clearTimeout(timer))}
- async function loadRenderer(p){if(renderReady)return;const frame=$("renderer");await timed(new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=()=>reject(Error("Renderer unavailable"));frame.src="/full-editor-frame?cloudTrial=1&exportOnly=1&cloudIssue="+encodeURIComponent(issue)+"&page="+encodeURIComponent(p.id)}),45000,"Renderer load timed out");need(typeof frame.contentWindow.tivvyRenderExportPage==="function","Native read-only renderer not available; check latest deployment");renderReady=true}
+ async function loadRenderer(p){if(renderReady)return;const frame=$("renderer");await timed(new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=()=>reject(Error("Renderer unavailable"));frame.src="/full-editor-frame?cloudTrial=1&exportOnly=1&cloudIssue="+encodeURIComponent(issue)+"&page="+encodeURIComponent(p.id)+(wide()?"&aspect=screen-16x9":"")}),45000,"Renderer load timed out");need(typeof frame.contentWindow.tivvyRenderExportPage==="function","Native read-only renderer not available; check latest deployment");renderReady=true}
  async function waitImages(root){const images=[...root.querySelectorAll("img")].filter(x=>x.getClientRects().length&&getComputedStyleFor(x).visibility!=="hidden");await timed(Promise.all(images.map(async im=>{try{await im.decode()}catch{throw Error("Artwork failed to load: "+(im.alt||im.getAttribute("src")||"image").slice(0,100))}need(im.naturalWidth>0,"Blank image: "+im.alt)})),60000,"Artwork decoding timed out")}
  function getComputedStyleFor(node){return node.ownerDocument.defaultView.getComputedStyle(node)}
  function blobData(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)})}
@@ -2592,8 +2606,8 @@ function programmeExportPortal(){
  const printCSS="@page{size:A4 portrait;margin:0}html,body{margin:0!important;padding:0!important;background:white!important;color:#111!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}#printPages{margin:0;padding:0}.exportSheet{position:relative;width:210mm;height:297mm;overflow:hidden;break-after:page;page-break-after:always;background:white}.exportSheet:last-child{break-after:auto;page-break-after:auto}#printPages .paper{position:absolute!important;left:0!important;top:0!important;width:595px!important;height:842px!important;transform:scale(1.33391,1.33316)!important;transform-origin:top left!important;box-shadow:none!important}#printPages .artlayer{outline:none!important}#printPages .mx-handle{display:none!important}";
  function preparePrintDoc(css){const d=$("printFrame").contentDocument;d.open();d.write("<!doctype html><html><head><meta charset=utf-8><title>Tivvy programme</title></head><body><main id=printPages></main></body></html>");d.close();const style=d.createElement("style");style.textContent=css+"\\n"+printCSS;d.head.append(style);return d}
  async function renderPNG(clone,css,fonts,dpi){
-  const width=Math.round(210/25.4*dpi),height=Math.round(297/25.4*dpi);const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("width",String(width));svg.setAttribute("height",String(height));svg.setAttribute("viewBox","0 0 595 842");
-  const foreign=document.createElementNS(svg.namespaceURI,"foreignObject");foreign.setAttribute("width","595");foreign.setAttribute("height","842");const wrap=document.createElementNS("http://www.w3.org/1999/xhtml","div");wrap.setAttribute("style","width:595px;height:842px;position:relative;overflow:hidden;background:white;color:#111");const style=document.createElementNS("http://www.w3.org/1999/xhtml","style");style.textContent=fonts+"\\n"+css+"\\n.paper{transform:none!important;left:0!important;top:0!important;box-shadow:none!important}.artlayer{outline:none!important}.mx-handle{display:none!important}";wrap.append(style,document.importNode(clone,true));foreign.append(wrap);svg.append(foreign);
+  const w=wide()?1280:595,h=wide()?720:842,width=wide()?1920:Math.round(210/25.4*dpi),height=wide()?1080:Math.round(297/25.4*dpi);const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("width",String(width));svg.setAttribute("height",String(height));svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  const foreign=document.createElementNS(svg.namespaceURI,"foreignObject");foreign.setAttribute("width",String(w));foreign.setAttribute("height",String(h));const wrap=document.createElementNS("http://www.w3.org/1999/xhtml","div");wrap.setAttribute("style","width:"+w+"px;height:"+h+"px;position:relative;overflow:hidden;background:white;color:#111");const style=document.createElementNS("http://www.w3.org/1999/xhtml","style");style.textContent=fonts+"\\n"+css+"\\n.paper{transform:none!important;left:0!important;top:0!important;box-shadow:none!important}.artlayer{outline:none!important}.mx-handle{display:none!important}";wrap.append(style,document.importNode(clone,true));foreign.append(wrap);svg.append(foreign);
   const svgData=await blobData(new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml;charset=utf-8"}));const im=new Image();im.src=svgData;await timed(im.decode(),45000,"PNG renderer timed out");
   const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;const ctx=canvas.getContext("2d");ctx.fillStyle="white";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);
   const blob=await new Promise((resolve,reject)=>{try{canvas.toBlob(b=>b?resolve(b):reject(Error("PNG encoding failed")),"image/png")}catch(e){reject(e)}});canvas.width=canvas.height=1;return blob
@@ -2608,22 +2622,30 @@ function programmeExportPortal(){
  }
  function toggleBusy(value){busy=value;$("prepare").disabled=value;$("cancel").disabled=!value;for(const el of document.querySelectorAll('input,select'))el.disabled=value;if(!value)$("currentRadio").disabled=!included.some(x=>x.page.id===current)}
  $("prepare").onclick=async()=>{if(busy)return;dispose();let list;try{list=selected()}catch(e){say(e.message);return}const format=$("format").value,dpi=Number($("quality").value);cancelled=false;toggleBusy(true);$("progress").hidden=false;$("progress").max=list.length;$("progress").value=0;
-  try{if($("purpose").value==="final"){need(scope()==="all"&&format==="pdf","Final programme requires all included pages as PDF");const review=await api("/api/issues/"+encodeURIComponent(issue)+"/editorial?version="+version);need(review.blocking===0,review.blocking+" blocking editorial findings. Return to Designer to correct or override them.")}say("Loading native renderer and typography…");const fonts=format==="png"?await fontCSS():"";let printDoc=null,printStyle=null,files=[],total=0,printFontReady=null;
-   for(let i=0;i<list.length;i++){need(!cancelled,"Export cancelled");const p=list[i];say("Rendering "+(i+1)+" / "+list.length+" · page "+p.number+" · "+p.page.name);try{const result=await clonePage(p,format==="png");need(!cancelled,"Export cancelled");
+  try{if($("purpose").value==="final"){need(scope()==="all"&&format==="pdf","Final programme requires all included pages as PDF");const review=await api("/api/issues/"+encodeURIComponent(issue)+"/editorial?version="+version);need(review.blocking===0,review.blocking+" blocking editorial findings. Return to Designer to correct or override them.")}say("Loading native renderer and typography…");const fonts=format!=="pdf"?await fontCSS():"";let printDoc=null,printStyle=null,files=[],total=0,printFontReady=null;
+   for(let i=0;i<list.length;i++){need(!cancelled,"Export cancelled");const p=list[i];say("Rendering "+(i+1)+" / "+list.length+" · page "+p.number+" · "+p.page.name);try{const result=await clonePage(p,format!=="pdf");need(!cancelled,"Export cancelled");
     if(format==="pdf"){if(!printDoc){printDoc=preparePrintDoc(result.styles);printStyle=result.styles;printFontReady=timed(new Promise((resolve,reject)=>{const link=printDoc.createElement("link");link.rel="stylesheet";link.href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&display=swap";link.onload=resolve;link.onerror=()=>reject(Error("Print typography unavailable"));printDoc.head.append(link)}),25000,"Print stylesheet timed out");printFontReady.catch(()=>{})}else if(result.styles!==printStyle){const style=printDoc.createElement("style");style.textContent=result.styles+"\\n"+printCSS;printDoc.head.append(style);printStyle=result.styles}const sheet=printDoc.createElement("section");sheet.className="exportSheet";sheet.append(printDoc.importNode(result.clone,true));printDoc.getElementById("printPages").append(sheet)}
     else{const blob=await renderPNG(result.clone,result.styles,fonts,dpi);total+=blob.size;need(total<=MAX_BYTES,"PNG batch exceeds 500 MB; choose a smaller range");files.push({name:"Tivvy-v"+version+"-page-"+String(p.number).padStart(2,"0")+".png",blob})}
    }catch(e){throw Error("Page "+p.number+" ("+p.page.name+"): "+e.message)}$("progress").value=i+1}
    need(!cancelled,"Export cancelled");
    if(format==="pdf"){await printFontReady;await timed(printDoc.fonts.ready,30000,"Print fonts timed out");if(printDoc.querySelector(".textbox"))need([...printDoc.fonts].some(f=>f.family.replace(/[\'"]/g,"")==="Antonio"&&f.status==="loaded"),"Antonio print font not loaded");await waitImages(printDoc.getElementById("printPages"));need(printDoc.querySelectorAll(".exportSheet").length===list.length,"Print page count mismatch");prepared={format,count:list.length};$("print").hidden=false;say("Ready: "+list.length+" A4 pages from verified v"+version+". Click SAVE AS PDF, choose Save as PDF and enable background graphics.")}
+   else if(format==="mp4"){
+    const seconds=Number($("slideSeconds").value);need(wide()&&Number.isInteger(seconds)&&seconds>=3&&seconds<=15&&files.length<=12,"Choose 1–12 screen slides and 3–15 seconds per slide");
+    say("Encoding the 1080p screen loop…");const blob=await encodeScreenSlides(files.map(x=>x.blob),seconds);need(!cancelled,"Export cancelled");
+    prepared={format,blob,name:"Tivvy-Screen-v"+version+".mp4"};$("download").textContent="DOWNLOAD MP4";$("download").hidden=false;say("Ready: "+files.length+" slides · "+files.length*seconds+" seconds · 1920 × 1080 MP4");
+   }
    else{const blob=files.length===1?files[0].blob:await zipStore(files);prepared={format,blob,name:files.length===1?files[0].name:"Tivvy-v"+version+"-PNG-"+files.length+"-pages.zip"};$("download").textContent=files.length===1?"DOWNLOAD PNG":"DOWNLOAD PNG ZIP";$("download").hidden=false;say("Ready: "+files.length+" PNG image(s) from verified v"+version+".")}
   }catch(e){dispose();say("EXPORT STOPPED · "+e.message+". No programme changes made.");$("printFrame").contentDocument?.getElementById("printPages")?.replaceChildren()}
   finally{toggleBusy(false);$("progress").hidden=true;imageData.clear();cachedBytes=0}
  };
  $("cancel").onclick=()=>{cancelled=true;say("Cancelling after current operation…")};
  $("print").onclick=async()=>{if(prepared?.format!=="pdf")return;try{if($("purpose").value==="final"){const review=await api("/api/issues/"+encodeURIComponent(issue)+"/editorial?version="+version);need(review.blocking===0,"Blocking findings remain; reopen Designer")} $("printFrame").contentWindow.print()}catch(e){say("FINAL EXPORT BLOCKED · "+e.message)}};
- $("download").onclick=()=>{if(prepared?.format!=="png")return;if(activeURL)URL.revokeObjectURL(activeURL);activeURL=URL.createObjectURL(prepared.blob);const a=document.createElement("a");a.href=activeURL;a.download=prepared.name;a.click()};
+ $("download").onclick=()=>{if(!["png","mp4"].includes(prepared?.format))return;if(activeURL)URL.revokeObjectURL(activeURL);activeURL=URL.createObjectURL(prepared.blob);const a=document.createElement("a");a.href=activeURL;a.download=prepared.name;a.click()};
  for(const el of document.querySelectorAll("input,select"))el.addEventListener(el.id==="range"?"input":"change",update);
- (async()=>{try{need(/^work_[a-f0-9]{32}$/.test(issue)&&Number.isSafeInteger(version)&&version>0,"Open export from a verified working copy in Designer");const r=await api("/api/issues/"+encodeURIComponent(issue)+"/revisions/"+version);need(r.revision?.version===version&&r.document?.migrationState==="CLOUD_EDIT_TRIAL"&&Array.isArray(r.document.pages),"Invalid saved revision");doc=r.document;included=doc.pages.filter(p=>p.include!==false).map((page,i)=>({page,number:i+1}));need(included.length,"No included pages");$("revision").textContent="Verified cloud revision v"+version+" · "+included.length+" included pages";$("currentRadio").disabled=!included.some(x=>x.page.id===current);update()}catch(e){say("Cannot open export: "+e.message)}})();
+ (async()=>{try{need(/^work_[a-f0-9]{32}$/.test(issue)&&Number.isSafeInteger(version)&&version>0,"Open export from a verified working copy in Designer");const r=await api("/api/issues/"+encodeURIComponent(issue)+"/revisions/"+version);need(r.revision?.version===version&&r.document?.migrationState==="CLOUD_EDIT_TRIAL"&&Array.isArray(r.document.pages),"Invalid saved revision");doc=r.document;if(wide()){
+  const fmt=$("format");fmt.querySelector('[value="pdf"]').remove();fmt.querySelector('[value="mp4"]').hidden=false;fmt.value="mp4";
+  $("purpose").closest("label").hidden=true;$("note").textContent="Screen edition only. MP4 is a silent 1080p video; turn on repeat in your player. PNG exports are 1920 × 1080.";
+ }included=doc.pages.filter(p=>p.include!==false).map((page,i)=>({page,number:i+1}));need(included.length,"No included pages");$("revision").textContent="Verified cloud revision v"+version+" · "+included.length+" included pages";$("currentRadio").disabled=!included.some(x=>x.page.id===current);update()}catch(e){say("Cannot open export: "+e.message)}})();
  })();
  </script></html>`;
  return new Response(html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src 'self' data: blob: https://raw.githubusercontent.com/nickabull/Tiverton-Town-Get-Player-Info/main/assets/locked-crests/; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://raw.githubusercontent.com/nickabull/Tiverton-Town-Get-Player-Info/main/assets/locked-crests/; frame-src 'self' about:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}});
@@ -2648,6 +2670,7 @@ export default {
    if(path==="/cloud-vault"&&method==="GET")return storagePortal();
     if(path==="/cloud-import"&&method==="GET"&&allowed(role,"edit"))return cloudImportPortal();
     if(path==="/cloud-workspace"&&method==="GET"&&allowed(role,"read"))return cloudWorkspacePortal();
+    if(path==="/screen-edition"&&method==="GET"&&allowed(role,"edit"))return screenPickerPortal();
     if(path==="/full-designer"&&method==="GET"&&allowed(role,"edit"))return fullDesignerTrialPortal();
     if(path==="/programme-export"&&method==="GET"&&allowed(role,"edit"))return programmeExportPortal();
     if(path==="/native-page-rebuild"&&method==="GET"&&allowed(role,"edit"))return nativePagePatchPortal();
@@ -2682,6 +2705,23 @@ export default {
    const m=path.match(/^\/api\/issues\/([A-Za-z0-9_-]{1,90})(?:\/(.*))?$/);if(!m)return failure("Not found",404);
    const id=m[1],section=m[2]||"";
    if(!allowed(role,"read"))return failure("Forbidden",403);
+   if((section==="screen-candidates"&&method==="GET"||section==="screen-copy"&&method==="POST")&&allowed(role,"edit")){
+    if(!/^work_[a-f0-9]{32}$/.test(id))return failure("Use a verified print issue");
+    const input=method==="POST"?await payload(request,20000):null;
+    const version=input?input.version:Number(url.searchParams.get("version"));
+    if(!Number.isSafeInteger(version)||version<1)return failure("Select a saved print revision");
+    const issue=await requireIssue(env,id);
+    if(!issue)return failure("Print issue not found",404);
+    if(issue.current_version!==version)return failure("Print issue changed. Reopen the screen picker from the latest saved version",409);
+    const rev=await env.DB.prepare("SELECT snapshot_json FROM issue_revisions WHERE issue_id=? AND version=?").bind(id,version).first();
+    if(!rev)return failure("Print revision not found",404);
+    const original=JSON.parse(rev.snapshot_json);
+    if(original.format===SCREEN_ASPECT||original.migrationState!=="CLOUD_EDIT_TRIAL")return failure("Select a print issue");
+    if(!input)return json({ok:true,title:issue.title,pages:screenCandidates(original.pages),backdrops:screenBackdrops(original.pages)});
+    if(!input.backdrop)return failure("Choose the shared shirt artwork first");
+    let document;try{document=makeScreenCopy(original,{sourceIssue:id,sourceVersion:version,title:issue.title,ids:input.ids,backdrop:input.backdrop,uuid:()=>uid()})}catch(e){return failure(e.message)}
+    return createIssue(env,actor,new Request(request.url,{method:"POST",body:JSON.stringify({id:"work_"+uid().replaceAll("-",""),title:issue.title+" · 16:9 Screen Edition",document})}));
+   }
    if(section==="editorial"&&method==="GET"&&allowed(role,"edit")){const review=await editorialReview(env,id,Number(url.searchParams.get("version")));return review?json(review):failure("Current revision required",409)}
    if(section==="editorial"&&method==="POST"&&allowed(role,"edit"))return await editorialAction(env,actor,id,request);
    if(section==="reference-pages"&&method==="GET")return listReferencePages(env,id);

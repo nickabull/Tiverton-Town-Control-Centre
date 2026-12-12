@@ -291,6 +291,11 @@ footer{position:relative;z-index:5;background:#080909;padding:0 .35vw;border-top
 .broadcastbar .club{line-height:1.22;padding:.12em 0 .16em;align-self:center;overflow:visible}
 .broadcastbar .matchline{box-sizing:border-box}
 .tv-event.goal,.tv-event.yellow,.tv-event.red,.tv-event.sub,.tv-event{border-left-color:#65db9c}.tv-feed-sl{color:#65db9c;font:700 1.05vw Antonio,Impact,Arial,sans-serif;white-space:nowrap}.tv-event-main{flex-wrap:wrap;gap:.15vw .65vw}.tv-post.feed-x{border-left-color:#c6a2ff}.tv-post.feed-x .tv-post-label{color:#c6a2ff}.tv-post.feed-fb{border-left-color:#72baff}.tv-post.feed-fb .tv-post-label{color:#72baff}.tv-event-detail .on{color:#65db9c}.tv-event-detail .off{color:#ff7078}.tv-event.sub .tv-event-type{color:#65db9c}
+/* Matchday artwork is confined to the empty timeline; the broadcast bars keep their geometry. */
+.tv-holding-art{position:absolute;top:.35vw;right:1vw;bottom:.35vw;left:1vw;display:flex;align-items:center;justify-content:center}
+.tv-holding-frame{width:100%;max-width:136vh}
+.tv-holding-crop{position:relative;height:0;padding-bottom:50%;overflow:hidden}
+.tv-holding-crop img{position:absolute;top:0;left:0;width:100%;height:auto;display:block}
 </style></head><body><main id="tv">
 <svg class="broadcast-ribbon top" viewBox="0 0 1600 88" preserveAspectRatio="none" aria-hidden="true">
 <defs><linearGradient id="broadcastGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#bd8600" stop-opacity="0"/><stop offset="31%" stop-color="#ffdb00"/><stop offset="53%" stop-color="#fff5a3"/><stop offset="76%" stop-color="#ffd000"/><stop offset="100%" stop-color="#b27d00" stop-opacity="0"/></linearGradient></defs>
@@ -597,10 +602,23 @@ function openClubArtwork(src,alt,caption){
  viewer.classList.add("open");
 }
 function fitTimeline(){const root=$("events");root.classList.toggle("tight",root.scrollHeight>root.clientHeight+1)}
+let holdingFinished=false;
+function drawWaiting(root,message,status){
+ const eligible=!holdingFinished&&!demoMode&&focusMinute===null&&date==="2026-12-12"&&
+  !!config.home&&matchday.sameFixture(config,{home:"Tiverton Town",away:"Slimbridge"})&&
+  !/full[ _-]*time|postponed|cancelled|abandoned/i.test(String(status||""));
+ if(!eligible){root.appendChild(element("div","unknown",message));return}
+ const holder=element("div","tv-holding-art"),frame=element("div","tv-holding-frame"),crop=element("div","tv-holding-crop");
+ const artwork=element("img");
+ artwork.alt="Tiverton Town v Slimbridge, Saturday 12 December, 3pm, Slee Blackwell Solicitors Stadium";
+ artwork.onerror=function(){if(holder.parentNode===root)root.replaceChild(element("div","unknown",message),holder)};
+ artwork.src="live/artwork/2026-12-12-slimbridge-holding.jpg";
+ crop.appendChild(artwork);frame.appendChild(crop);holder.appendChild(frame);root.appendChild(holder);
+}
 function drawTimeline(){
  const root=$("events");while(root.firstChild)root.removeChild(root.firstChild);root.classList.remove("tight");
  const match=safeGet(payload,"matchday","featured");
- if(!match){root.append(element("div","unknown","Waiting for the verified featured fixture."));return}
+ if(!match){drawWaiting(root,"Waiting for the verified featured fixture.");return}
  const groups=timelineGroups(),teamIds=teamMap(match),all=timelineItems();
  for(const group of groups){
   const cluster=element("section","tv-moment");
@@ -624,7 +642,8 @@ function drawTimeline(){
   // compact official incident rows; zero manual scrolling.
   if(root.scrollHeight>root.clientHeight+1){cluster.remove();break}
  }
- if(!all.length)root.append(element("div","unknown","Awaiting official match incidents and club commentary."));
+ if(all.some(x=>!x.demo))holdingFinished=true;
+ if(!all.length)drawWaiting(root,"Awaiting official match incidents and club commentary.",match.status);
  fitTimeline();
  $("eventFoot").textContent=all.filter(x=>x.kind==="incident").length+" official incidents · "+all.filter(x=>x.kind==="post"&&!x.demo).length+" club posts";
  $("pageCount").textContent=grubbReplay?"AS IT HAPPENED · GRUBB 28′ + EARLIER REAL MATCH MOMENTS · NO SCROLL":focusMinute!==null?"HISTORICAL PREVIEW · 39′ GOAL + VERIFIED X"+focusMinute+"′ · NO SCROLL":"MOST RECENT MATCH MOMENTS · NO SCROLL";
@@ -719,7 +738,7 @@ function refresh(){
     });
   }
 function clock(){ $("now").textContent=grubbReplay?"Sat 15:34:00 · REPLAY":matchday.uk(Date.now(),true)}
-clock();updateHeader();setInterval(()=>{clock();updateHeader()},1000);
+drawTimeline();clock();updateHeader();setInterval(()=>{clock();updateHeader()},1000);
 function poll(){refresh().then(function(){setTimeout(poll,matchday.refreshPeriod(config,safeGet(payload,"matchday","featured","status")));},function(){setTimeout(poll,20000);});}
 poll();
 window.addEventListener("resize",()=>{if(payload)drawTimeline()});

@@ -1,9 +1,467 @@
 {
-  "date": "2026-12-11",
-  "checkedAt": "2026-12-11T08:20:32.481Z",
+  "date": "2026-12-12",
+  "checkedAt": "2026-12-12T08:36:21.230Z",
   "source": "Southern League public match API",
   "status": "ok",
-  "matches": [],
-  "unclassified": [],
-  "apiMatches": 0
+  "matches": [
+    {
+      "id": "6a5a1d2ace9ef452b61f4592",
+      "home": "Tiverton Town",
+      "away": "Slimbridge AFC",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onesouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4567",
+      "home": "Anstey Nomads",
+      "away": "Racing Club Warwick",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiercentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4569",
+      "home": "Leamington",
+      "away": "Bishop's Stortford",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiercentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f456b",
+      "home": "Leiston",
+      "away": "Banbury United",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiercentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f456c",
+      "home": "Redditch United",
+      "away": "Real Bedford",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiercentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f456d",
+      "home": "Rushall Olympic",
+      "away": "Peterborough Sports",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiercentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f456e",
+      "home": "Stamford",
+      "away": "Alvechurch",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiercentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f456f",
+      "home": "Stourbridge FC",
+      "away": "Hitchin Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiercentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4571",
+      "home": "Worcester City",
+      "away": "Needham Market",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiercentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4572",
+      "home": "Basingstoke Town",
+      "away": "Yate Town FC",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4573",
+      "home": "Bracknell Town",
+      "away": "Bath City",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4574",
+      "home": "Chertsey Town",
+      "away": "Havant & Waterlooville",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4575",
+      "home": "Chichester City",
+      "away": "Taunton Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4576",
+      "home": "Chippenham Town",
+      "away": "Hanwell Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4577",
+      "home": "Evesham United",
+      "away": "Wimborne Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4578",
+      "home": "Gloucester City",
+      "away": "Gosport Borough",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4579",
+      "home": "Malvern Town",
+      "away": "Poole Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f457a",
+      "home": "Plymouth Parkway",
+      "away": "Berkhamsted",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f457b",
+      "home": "Sholing FC",
+      "away": "Hanworth Villa",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f457c",
+      "home": "Uxbridge",
+      "away": "Frome Town",
+      "kickoff": "15:00",
+      "status": "Postponed",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f457e",
+      "home": "Biggleswade FC",
+      "away": "Flackwell Heath",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f457f",
+      "home": "Didcot Town",
+      "away": "Potters Bar Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4580",
+      "home": "Hadley",
+      "away": "Haringey Borough",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4581",
+      "home": "Hertford Town",
+      "away": "Thame United",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4582",
+      "home": "Leverstock Green",
+      "away": "Winslow United",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4583",
+      "home": "Marlow",
+      "away": "Welwyn Garden City",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4584",
+      "home": "Milton Keynes Irish",
+      "away": "Barton Rovers",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4585",
+      "home": "Royston Town",
+      "away": "London Lions",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4586",
+      "home": "Waltham Abbey",
+      "away": "Biggleswade Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4587",
+      "home": "Ware",
+      "away": "Beaconsfield Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4588",
+      "home": "Bideford AFC",
+      "away": "Hungerford Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onesouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4589",
+      "home": "Bishops Cleeve",
+      "away": "Paulton Rovers",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onesouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f458a",
+      "home": "Dorchester Town",
+      "away": "Bristol Manor Farm",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onesouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f458b",
+      "home": "Falmouth Town",
+      "away": "Westbury United",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onesouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f458d",
+      "home": "Larkhall Athletic",
+      "away": "Barnstaple Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onesouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f458e",
+      "home": "Melksham Town",
+      "away": "Shaftesbury",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onesouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f458f",
+      "home": "Portland United",
+      "away": "Worcester Raiders",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onesouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4590",
+      "home": "Sporting Club Inkberrow",
+      "away": "Willand Rovers",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onesouth"
+    },
+    {
+      "id": "6a5a1d2ace9ef452b61f4591",
+      "home": "Swindon Supermarine",
+      "away": "Exmouth Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onesouth"
+    },
+    {
+      "id": "6a5a1f90ce9ef452b61f47ec",
+      "home": "Stotfold",
+      "away": "Aylesbury United",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6afbea937f24808886e8f45d",
+      "home": "Scarborough Athletic",
+      "away": "Kettering Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "unclassified"
+    },
+    {
+      "id": "6afbea937f24808886e8f45f",
+      "home": "Halesowen Town",
+      "away": "Hednesford Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "unclassified"
+    },
+    {
+      "id": "6afbea937f24808886e8f471",
+      "home": "Weymouth FC",
+      "away": "Uxbridge",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "unclassified"
+    },
+    {
+      "id": "6afbea937f24808886e8f472",
+      "home": "Eastleigh",
+      "away": "Bromsgrove Sporting",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "unclassified"
+    }
+  ],
+  "unclassified": [
+    {
+      "home": "Scarborough Athletic",
+      "away": "Kettering Town"
+    },
+    {
+      "home": "Halesowen Town",
+      "away": "Hednesford Town"
+    },
+    {
+      "home": "Weymouth FC",
+      "away": "Uxbridge"
+    },
+    {
+      "home": "Eastleigh",
+      "away": "Bromsgrove Sporting"
+    }
+  ],
+  "apiMatches": 44
 }

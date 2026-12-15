@@ -32,7 +32,12 @@ def get(url):
 
 def key(value):
     normal = re.sub(r"[^a-z0-9]", "", str(value).lower())
-    aliases = {"swindonsm": "swindonsupermarine",
+    # The Results Centre and Match Centre use different labels for the same clubs.
+    aliases = {"slimbridgeafc": "slimbridge",
+               "bidefordafc": "bideford",
+               "westburyunited": "westbury",
+               "weymouthfc": "weymouth",
+               "swindonsm": "swindonsupermarine",
                "dorchestertown": "dorchester",
                "portlandutd": "portlandunited",
                "hartpuryfc": "hartpury",

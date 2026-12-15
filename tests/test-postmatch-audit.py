@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline regression test for full-time publication gate."""
+import copy
 import datetime as dt
 import importlib.util
 from pathlib import Path
@@ -30,4 +31,32 @@ assert report["status"] == "REVIEW_REQUIRED" and any("Programme" in q for q in r
 del data["results"]["results"][0]
 report = mod.inspect(now, data)
 assert any("results matrix" in q for q in report["problems"])
+# The real Slimbridge fixture uses the short name in the Match Centre
+# and the full AFC name in the published Results Centre.
+slim_now = dt.datetime(2026, 12, 15, 11, 8, tzinfo=dt.timezone.utc)
+slim = copy.deepcopy(data)
+slim["schedule"]["fixtures"] = [
+    {"date": "2026-12-12", "kickOff": "15:00", "opposition": "SLIMBRIDGE",
+     "homeAway": "H", "competition": "SLD1S", "result": "W 1-0"}]
+slim["players"]["fixtures"][0].update(date="2026-12-12", venue="H",
+    opponent="Slimbridge", result="1-0")
+slim["results"].update(updated="2026-12-15 09:45:00 UTC", results=[
+    {"date": "2026-12-12", "home": "Tiverton Town", "away": "Slimbridge AFC", "score": "1-0"}])
+slim["programme"].update(matchDate="2026-12-12", verified=True, score={"home": 1, "away": 0})
+assert mod.inspect(slim_now, slim)["status"] == "PASS", mod.inspect(slim_now, slim)
+
+# Recognise the same club without relaxing the score, date or uniqueness checks.
+for change in ({"score": "0-1"}, {"date": "2026-12-11"}, {"away": "Shaftesbury"}, {}):
+    bad = copy.deepcopy(slim)
+    if change:
+        bad["results"]["results"][0].update(change)
+    else:
+        bad["results"]["results"].append(dict(bad["results"]["results"][0], away="Slimbridge"))
+    report = mod.inspect(slim_now, bad)
+    assert report["status"] == "REVIEW_REQUIRED", report
+    assert any("results matrix" in problem for problem in report["problems"]), report
+
+for short, full in (("Bideford", "Bideford AFC"), ("Westbury", "Westbury United"),
+                    ("Weymouth", "Weymouth FC")):
+    assert mod.key(short) == mod.key(full)
 print("Post-match audit regression tests PASS")

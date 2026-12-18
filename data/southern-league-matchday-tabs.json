@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "checkedAt": "2026-12-18T00:19:12.681Z",
+  "checkedAt": "2026-12-18T20:55:59.170Z",
   "source": "Southern League public match API",
   "status": "ok",
   "matches": [
@@ -9,7 +9,7 @@
       "home": "Berkhamsted",
       "away": "Malvern Town",
       "kickoff": "19:45",
-      "status": "NotKickedOff",
+      "status": "Postponed",
       "homeScore": 0,
       "awayScore": 0,
       "competition": "premiersouth"

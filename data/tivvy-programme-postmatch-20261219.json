@@ -4,7 +4,7 @@
   "status": "FullTime",
   "verified": true,
   "source": "Southern League public API through Tivvy Live collector",
-  "sourceCheckedAt": "2026-12-19T19:19:19.734Z",
+  "sourceCheckedAt": "2026-12-19T21:01:47.394Z",
   "sourceMatchUrl": "https://www.southern-football-league.co.uk/match/6a5a1da9ce9ef452b61f45b5",
   "competition": "SLD1S",
   "home": "Bristol Manor Farm",
@@ -19,121 +19,122 @@
   "incidents": {
     "goals": [
       {
+        "eventType": "GOAL",
         "minute": 9,
         "player": "Harlee Emanuel Vozza",
         "teamId": "6a0adf9eda5d0d0847a0241e",
         "score": {
           "home": 1,
           "away": 0
-        },
-        "eventType": "GOAL"
+        }
       },
       {
+        "eventType": "GOAL",
         "minute": 29,
         "player": "Jacob Everton Hodgson",
         "teamId": "6a0adf9eda5d0d0847a0241e",
         "score": {
           "home": 2,
           "away": 0
-        },
-        "eventType": "GOAL"
+        }
       },
       {
+        "eventType": "GOAL",
         "minute": 45,
         "player": "Louis Jagger Cane",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 2,
           "away": 1
-        },
-        "eventType": "GOAL"
+        }
       },
       {
+        "eventType": "GOAL_FROM_PENALTY",
         "minute": 56,
         "player": "Bailey Croome",
         "teamId": "6a0adf9eda5d0d0847a0241e",
         "score": {
           "home": 3,
           "away": 1
-        },
-        "eventType": "GOAL_FROM_PENALTY"
+        }
       },
       {
+        "eventType": "GOAL",
         "minute": 63,
         "player": "Owen Howe",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 3,
           "away": 2
-        },
-        "eventType": "GOAL"
+        }
       }
     ],
     "yellowCards": [
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 19,
         "player": "Jacob Everton Hodgson",
         "teamId": "6a0adf9eda5d0d0847a0241e",
         "score": {
           "home": 1,
           "away": 0
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 55,
         "player": "Louis Smith",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 2,
           "away": 1
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 61,
         "player": "Lewis Mark Saunders",
         "teamId": "6a0adf9eda5d0d0847a0241e",
         "score": {
           "home": 3,
           "away": 1
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 79,
         "player": "Owen Howe",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 3,
           "away": 2
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 86,
         "player": "Ben Clark",
         "teamId": "6a0adf9eda5d0d0847a0241e",
         "score": {
           "home": 3,
           "away": 2
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 91,
         "player": "Ryan John Anthony Cainey",
         "teamId": "6a0adf9eda5d0d0847a0241e",
         "score": {
           "home": 3,
           "away": 2
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       }
     ],
     "redCards": [],
     "substitutions": [
       {
+        "eventType": "SUBSTITUTION",
         "minute": 27,
         "player": "Pawel Kalkowski",
         "teamId": "6a0adf9eda5d0d0847a0241e",
@@ -141,10 +142,10 @@
           "home": 1,
           "away": 0
         },
-        "eventType": "SUBSTITUTION",
         "off": "Harlee Emanuel Vozza"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 33,
         "player": "Aaron Wellington",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -152,10 +153,10 @@
           "home": 2,
           "away": 0
         },
-        "eventType": "SUBSTITUTION",
         "off": "Joshua William Bissett"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 62,
         "player": "Owen Howe",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -163,10 +164,10 @@
           "home": 3,
           "away": 1
         },
-        "eventType": "SUBSTITUTION",
         "off": "Toby Stephens"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 69,
         "player": "Ryan Richard Keates",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -174,10 +175,10 @@
           "home": 3,
           "away": 2
         },
-        "eventType": "SUBSTITUTION",
         "off": "Mason Winter"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 74,
         "player": "Spike Ollie Weaver",
         "teamId": "6a0adf9eda5d0d0847a0241e",
@@ -185,10 +186,10 @@
           "home": 3,
           "away": 2
         },
-        "eventType": "SUBSTITUTION",
         "off": "Tom Chaplin"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 84,
         "player": "Finn Roberts",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -196,19 +197,273 @@
           "home": 3,
           "away": 2
         },
-        "eventType": "SUBSTITUTION",
         "off": "Corey Hayden Koerner"
       }
     ],
     "other": []
   },
-  "lineupsVerified": false,
-  "starters": [],
-  "substitutes": [],
+  "lineupsVerified": true,
+  "starters": [
+    {
+      "name": "Louis Smith",
+      "number": 1,
+      "captain": false,
+      "position": "GK",
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [
+        {
+          "type": "first_yellow_card",
+          "minute": "55"
+        }
+      ],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Mason Winter",
+      "number": 2,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "69",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Corey Koerner",
+      "number": 3,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "84",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Louie Slough",
+      "number": 4,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Josh Bissett",
+      "number": 7,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "33",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Dan Koita",
+      "number": 9,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Louis Jagger Cane",
+      "number": 10,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 1,
+      "goalMinutes": [
+        "45"
+      ],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": [
+        {
+          "minute": "45",
+          "type": "normal"
+        }
+      ]
+    },
+    {
+      "name": "Jacob Wellington",
+      "number": 11,
+      "captain": true,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Jack Kennell",
+      "number": 14,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Toby Stephens",
+      "number": 15,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "62",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Evander Grubb",
+      "number": 18,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    }
+  ],
+  "substitutes": [
+    {
+      "name": "Matt Wood",
+      "number": 5,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": false,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Finn Roberts",
+      "number": 12,
+      "captain": false,
+      "position": null,
+      "onMinute": "84",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Owen Howe",
+      "number": 19,
+      "captain": false,
+      "position": null,
+      "onMinute": "62",
+      "offMinute": "",
+      "goalCount": 1,
+      "goalMinutes": [
+        "63"
+      ],
+      "sub": true,
+      "used": true,
+      "cards": [
+        {
+          "type": "first_yellow_card",
+          "minute": "79"
+        }
+      ],
+      "officialGoalEvents": [
+        {
+          "minute": "63",
+          "type": "normal"
+        }
+      ]
+    },
+    {
+      "name": "Aaron Wellington",
+      "number": 21,
+      "captain": false,
+      "position": null,
+      "onMinute": "33",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Ryan Keates",
+      "number": 30,
+      "captain": false,
+      "position": null,
+      "onMinute": "69",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    }
+  ],
   "editorialReview": {
     "leagueTable": "Obtain verified season standings from Results Centre; do not infer from this one match",
     "resultsMatrix": "Import full season league fixture grid separately",
     "matchReport": "Await Darren's reviewed editorial copy",
     "programmeArtwork": "Never overwritten by this export"
-  }
+  },
+  "attendance": 267,
+  "referee": "Lewis Ward",
+  "halfTime": "1-2",
+  "incidentSource": "https://www.southern-football-league.co.uk/match/6a5a1da9ce9ef452b61f45b5",
+  "verificationNotes": "Full-time and match metadata verified against the Southern League. Starting XI and named bench from the official line-up supplied by the club editor and corroborated by Football Web Pages. Substitutions, goals and cards checked against the official incidents."
 }

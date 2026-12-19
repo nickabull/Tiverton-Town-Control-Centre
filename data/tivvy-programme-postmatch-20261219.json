@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "matchDate": "2026-12-19",
+  "status": "FullTime",
+  "verified": true,
+  "source": "Southern League public API through Tivvy Live collector",
+  "sourceCheckedAt": "2026-12-19T19:19:19.734Z",
+  "sourceMatchUrl": "https://www.southern-football-league.co.uk/match/6a5a1da9ce9ef452b61f45b5",
+  "competition": "SLD1S",
+  "home": "Bristol Manor Farm",
+  "away": "Tiverton Town",
+  "kickoff": "15:00",
+  "score": {
+    "home": 3,
+    "away": 2
+  },
+  "venueForTiverton": "A",
+  "opponent": "Bristol Manor Farm",
+  "incidents": {
+    "goals": [
+      {
+        "minute": 9,
+        "player": "Harlee Emanuel Vozza",
+        "teamId": "6a0adf9eda5d0d0847a0241e",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "eventType": "GOAL"
+      },
+      {
+        "minute": 29,
+        "player": "Jacob Everton Hodgson",
+        "teamId": "6a0adf9eda5d0d0847a0241e",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "eventType": "GOAL"
+      },
+      {
+        "minute": 45,
+        "player": "Louis Jagger Cane",
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "eventType": "GOAL"
+      },
+      {
+        "minute": 56,
+        "player": "Bailey Croome",
+        "teamId": "6a0adf9eda5d0d0847a0241e",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "eventType": "GOAL_FROM_PENALTY"
+      },
+      {
+        "minute": 63,
+        "player": "Owen Howe",
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "eventType": "GOAL"
+      }
+    ],
+    "yellowCards": [
+      {
+        "minute": 19,
+        "player": "Jacob Everton Hodgson",
+        "teamId": "6a0adf9eda5d0d0847a0241e",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "eventType": "FIRST_YELLOW_CARD"
+      },
+      {
+        "minute": 55,
+        "player": "Louis Smith",
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "eventType": "FIRST_YELLOW_CARD"
+      },
+      {
+        "minute": 61,
+        "player": "Lewis Mark Saunders",
+        "teamId": "6a0adf9eda5d0d0847a0241e",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "eventType": "FIRST_YELLOW_CARD"
+      },
+      {
+        "minute": 79,
+        "player": "Owen Howe",
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "eventType": "FIRST_YELLOW_CARD"
+      },
+      {
+        "minute": 86,
+        "player": "Ben Clark",
+        "teamId": "6a0adf9eda5d0d0847a0241e",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "eventType": "FIRST_YELLOW_CARD"
+      },
+      {
+        "minute": 91,
+        "player": "Ryan John Anthony Cainey",
+        "teamId": "6a0adf9eda5d0d0847a0241e",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "eventType": "FIRST_YELLOW_CARD"
+      }
+    ],
+    "redCards": [],
+    "substitutions": [
+      {
+        "minute": 27,
+        "player": "Pawel Kalkowski",
+        "teamId": "6a0adf9eda5d0d0847a0241e",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "eventType": "SUBSTITUTION",
+        "off": "Harlee Emanuel Vozza"
+      },
+      {
+        "minute": 33,
+        "player": "Aaron Wellington",
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "eventType": "SUBSTITUTION",
+        "off": "Joshua William Bissett"
+      },
+      {
+        "minute": 62,
+        "player": "Owen Howe",
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "eventType": "SUBSTITUTION",
+        "off": "Toby Stephens"
+      },
+      {
+        "minute": 69,
+        "player": "Ryan Richard Keates",
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "eventType": "SUBSTITUTION",
+        "off": "Mason Winter"
+      },
+      {
+        "minute": 74,
+        "player": "Spike Ollie Weaver",
+        "teamId": "6a0adf9eda5d0d0847a0241e",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "eventType": "SUBSTITUTION",
+        "off": "Tom Chaplin"
+      },
+      {
+        "minute": 84,
+        "player": "Finn Roberts",
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "eventType": "SUBSTITUTION",
+        "off": "Corey Hayden Koerner"
+      }
+    ],
+    "other": []
+  },
+  "lineupsVerified": false,
+  "starters": [],
+  "substitutes": [],
+  "editorialReview": {
+    "leagueTable": "Obtain verified season standings from Results Centre; do not infer from this one match",
+    "resultsMatrix": "Import full season league fixture grid separately",
+    "matchReport": "Await Darren's reviewed editorial copy",
+    "programmeArtwork": "Never overwritten by this export"
+  }
+}

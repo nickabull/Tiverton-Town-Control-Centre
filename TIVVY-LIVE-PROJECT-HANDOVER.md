@@ -4,6 +4,15 @@
 
 **Checkpoint · 25 November 2026, UK**
 
+## Match report embeds · As It Happened standard (19 December 2026)
+
+Use the Slimbridge home dropdown as the visual reference for future match-report HTML embeds. Keep the existing match summary, team sheet and buttons above it. In the expandable timeline, use an **AS IT HAPPENED** title with a gold top rule, both crests and a centred home–away score in a yellow box. Show **FULL TIME · LATEST FIRST** for completed matches, put FT at the top, and use yellow minute badges and a connected yellow timeline. Keep the timeline scrollable on phone and desktop.
+
+- Purple = official Tiverton X post: source header and UK timestamp, short preview, a separate **Read full post** disclosure when the archived text is available, and **Open on X** linked to that exact post.
+- Green = Southern League official data: team on each card, goals in blue, yellow bookings and green ON / red OFF for substitutions. Blue = manual Facebook updates only when a real sourced post exists. Feed colour and incident colour are independent.
+- Keep distinct match events even when both feeds cover them; deduplicate repeat copies of the same club post. Set official minutes and lineups from the verified league record; preserve the original club-post text and timestamp rather than silently rewriting them. For 19 Dec at Manor Farm, Finn Roberts replaced **Corey Koerner at 84′** in both sources; Dan Koita stayed on and won the late penalty.
+- Deliver the full paste-ready HTML in one fenced code block when requested; do not publish the Wix article or change live fixtures from an embed-formatting request. QA the opened dropdown as well as its closed state, not just the summary above it.
+
 ## Confirmed in production
 
 - **Next fixture:** Hartpury FC v Tiverton Town, Saturday 28 November, 15:00. Cloudflare returned the official league fixture, ID `6a5a1cc3ce9ef452b61f4533`. [Southern League](https://slc-www.southern-football-league.co.uk/match/6a5a1cc3ce9ef452b61f4533)

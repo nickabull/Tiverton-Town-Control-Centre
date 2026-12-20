@@ -4,3 +4,5 @@ User approved compact startup and registers. Both original handovers archived wi
 
 ## 2 December 2026 — Project Hub restart prompt
 Updated project-hub.html Tivvy Programme Designer restart prompt to compact handover, both branches, registers and archives; commit 0b96e8d92b6c4435f73292940dcd8d2b78399535. Both inline scripts parsed successfully. Other restart prompts unchanged. [Project Hub](https://nickabull.github.io/Tiverton-Town-Control-Centre/project-hub.html#handovers). GitHub Pages publication/browser QA not verified at commit time; no Worker or programme changes.
+## 20 December 2026 — Last Time Out scorecard standard
+Willand Rovers working copy page 29: restored the original two-column colour scorecard with the verified 19 December Bristol Manor Farm result (3–2), attendance and Tiverton line-up. Reused the prior Swindon scorecard as the visual reference; kept prior image and fallback layers hidden. Verified both columns, badges, final row and absence of overlaps in the live Designer; cloud autosave verified v181. No other page edited and no Worker deployment. Standard and proof checklist added to PROJECT-HANDOVER.md.

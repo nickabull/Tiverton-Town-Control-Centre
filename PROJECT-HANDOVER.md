@@ -1,5 +1,5 @@
 # Tivvy Programme Designer — START HERE
-Updated 2 December 2026. Operation Can'tva. Keep this file under 15 KB.
+Updated 20 December 2026. Operation Can'tva. Keep this file under 15 KB.
 
 ## Startup
 Read this file on main AND active branch [v3.7-operation-cantva](https://github.com/nickabull/Tiverton-Town-Control-Centre/tree/v3.7-operation-cantva), fetch actual HEADs and latest verified commits. Then read [architecture](PROJECT-ARCHITECTURE.md), [backlog](PROJECT-BACKLOG.md), [QA](PROJECT-QA.md), [assets](PROJECT-ASSETS.md), [automation](PROJECT-AUTOMATION.md) and [dated log](PROJECT-CHANGELOG.md). Read relevant archived history in bounded chunks; do not claim unseen entries reviewed.
@@ -16,6 +16,11 @@ Preserve original artwork bytes, browser drafts, masters, manual edits, deleted-
 ## Archive
 [Production original](handover-archive/2026-12-02-main-original.md), blob db79b5dc205030f537463aa24671f8bccd7e1939.
 [Development original](handover-archive/2026-12-02-v3.7-original.md), blob 8b490ba6519b5707844ac144dcd0de81eb34fd4c; includes full main history plus V3.7 entries. Preserve immutable archive; latest verified source supersedes historical states.
+
+## Last Time Out — match details scorecard
+Use the **original two-column match card** as the visual template, not a black rectangle with prose or a plain list. The reference is the Swindon home scorecard layer on page 29; the verified away example is **Willand Rovers 261226, page 29**, “Bristol Manor Farm · colour match details” (cloud v181, 20 December 2026). The two crests go above the gold date/HOME or AWAY/division/kick-off strap; use Antonio for the score, Tivvy’s tally in red and the other tally in white, then a separate white attendance line. Use gold **STARTING XI** and **SUBSTITUTES** heads, white underlined player names, gold GK/captain labels and yellow cards, red ▼ off, green ▲ on, and blue goal minutes beside the ball. Keep unused substitutes muted and only mark appearances, cards and goals that actually happened. Use familiar player names without spurious middle names.
+
+Check the exact fixture and official line-up/timeline before rendering; match the reference visually at programme size and check the final row is clear of trim. Leave the report, photos, neighbouring pages and previous issue untouched. Hide superseded artwork rather than deleting it, and verify the saved cloud revision and the visible page. Do not substitute the As It Happened web embed for this print scorecard.
 
 ## Maintenance
 After changes append dated record in PROJECT-CHANGELOG.md with files, commits, workflow runs, static tests, actual browser QA, gaps and durable links; update relevant register and short startup checkpoint. Rotate log at ~15 KB into dated archive; never delete prior records. Check both branches every startup.

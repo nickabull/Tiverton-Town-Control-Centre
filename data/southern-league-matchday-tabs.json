@@ -1,9 +1,20 @@
 {
-  "date": "2026-12-20",
-  "checkedAt": "2026-12-20T23:47:23.394Z",
+  "date": "2026-12-21",
+  "checkedAt": "2026-12-21T02:43:59.652Z",
   "source": "Southern League public match API",
   "status": "ok",
-  "matches": [],
+  "matches": [
+    {
+      "id": "6a5a1b79ce9ef452b61f43c5",
+      "home": "Redditch United",
+      "away": "Worcester City",
+      "kickoff": "19:45",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiercentral"
+    }
+  ],
   "unclassified": [],
-  "apiMatches": 0
+  "apiMatches": 1
 }

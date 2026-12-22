@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "checkedAt": "2026-12-22T04:04:43.308Z",
+  "checkedAt": "2026-12-22T21:48:37.045Z",
   "source": "Southern League public match API",
   "status": "ok",
   "matches": [
@@ -9,9 +9,9 @@
       "home": "Taunton Town",
       "away": "Frome Town",
       "kickoff": "19:45",
-      "status": "NotKickedOff",
-      "homeScore": 0,
-      "awayScore": 0,
+      "status": "FullTime",
+      "homeScore": 2,
+      "awayScore": 2,
       "competition": "premiersouth"
     },
     {
@@ -19,9 +19,9 @@
       "home": "Falmouth Town",
       "away": "Bristol Manor Farm",
       "kickoff": "19:45",
-      "status": "NotKickedOff",
+      "status": "FullTime",
       "homeScore": 0,
-      "awayScore": 0,
+      "awayScore": 2,
       "competition": "onesouth"
     }
   ],

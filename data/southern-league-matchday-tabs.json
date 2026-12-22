@@ -1,20 +1,30 @@
 {
-  "date": "2026-12-21",
-  "checkedAt": "2026-12-21T23:27:42.983Z",
+  "date": "2026-12-22",
+  "checkedAt": "2026-12-22T04:04:43.308Z",
   "source": "Southern League public match API",
   "status": "ok",
   "matches": [
     {
-      "id": "6a5a1b79ce9ef452b61f43c5",
-      "home": "Redditch United",
-      "away": "Worcester City",
+      "id": "6a5a1bf6ce9ef452b61f441c",
+      "home": "Taunton Town",
+      "away": "Frome Town",
       "kickoff": "19:45",
-      "status": "FullTime",
-      "homeScore": 1,
-      "awayScore": 2,
-      "competition": "premiercentral"
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1cc3ce9ef452b61f4532",
+      "home": "Falmouth Town",
+      "away": "Bristol Manor Farm",
+      "kickoff": "19:45",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onesouth"
     }
   ],
   "unclassified": [],
-  "apiMatches": 1
+  "apiMatches": 2
 }

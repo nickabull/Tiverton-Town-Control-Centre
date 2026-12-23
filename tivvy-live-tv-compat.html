@@ -665,6 +665,17 @@ function drawTimeline(){
   if(root.scrollHeight>root.clientHeight+1&&focusMinute===null){
    for(const existing of root.children)compactTVMoment(existing);
   }
+  // If a whole combined moment cannot fit at the bottom, retain its newest
+  // complete incident/card rather than discarding the entire moment. Stop
+  // there: history remains a contiguous newest-first stack.
+  if(root.scrollHeight>root.clientHeight+1&&focusMinute===null){
+   const cards=[...cluster.querySelectorAll(".tv-event,.tv-post")];
+   while(cards.length>1&&root.scrollHeight>root.clientHeight+1){
+    const tail=cards.pop(),parent=tail.parentNode;
+    tail.remove();if(!parent.children.length)parent.remove();
+   }
+   if(root.scrollHeight<=root.clientHeight+1)break;
+  }
   if(root.scrollHeight>root.clientHeight+1){cluster.remove();break}
  }
  if(all.some(x=>!x.demo))holdingFinished=true;

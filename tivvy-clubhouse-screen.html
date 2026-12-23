@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tivvy Clubhouse Screen</title>
+<style>
+html,body{height:100%;width:100%;margin:0;padding:0;overflow:hidden;background:#000;color:#fff;font-family:Arial,sans-serif}
+#screen{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:contain;background:#000}
+#start{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid #ffdb00;background:#101010;color:#ffdb00;padding:1em 1.5em;border-radius:8px;font-size:clamp(18px,2.5vw,36px);font-weight:bold;cursor:pointer}
+#start[hidden]{display:none}
+#screen,body{cursor:none}
+body.waiting,#start{cursor:default}
+</style></head>
+<body><video id="screen" autoplay muted playsinline loop preload="auto" aria-label="Tiverton Town v Willand Rovers, Boxing Day clubhouse display">
+<source src="https://video.wixstatic.com/video/8aa829_52c5ab79cd0f4cc28a9a45e1e47533ce/file" type="video/mp4">
+</video>
+<button id="start" hidden type="button">Press OK to start Tivvy TV</button>
+<script>
+(function(){
+ var video=document.getElementById("screen"),button=document.getElementById("start");
+ var retry=0,timer=null;
+ function waiting(message){button.textContent=message;button.hidden=false;document.body.className="waiting";button.focus()}
+ function start(){video.muted=true;video.loop=true;
+  try{var result=video.play();if(result&&result.catch)result.catch(function(){waiting("Press OK to start the clubhouse screen")});}
+  catch(e){waiting("Press OK to start the clubhouse screen")}
+ }
+ function playing(){button.hidden=true;document.body.className="";retry=0;if(timer){clearTimeout(timer);timer=null}}
+ button.onclick=function(){if(video.error){video.load()}start()};
+ video.addEventListener("playing",playing);
+ video.addEventListener("ended",function(){video.currentTime=0;start()});
+ video.addEventListener("error",function(){
+  waiting("Video unavailable — press OK to retry");
+  if(retry<3){retry++;timer=setTimeout(function(){video.load();start()},retry*10000)}
+ });
+ window.addEventListener("online",function(){if(video.error){video.load();start()}});
+ start();
+})();
+</script></body></html>

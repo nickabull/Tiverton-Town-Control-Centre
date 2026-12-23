@@ -370,11 +370,19 @@ function timelineItems(){
   key:"event:"+String(event._id||event.id||[event.minute,event.eventType,event.teamId,event.person?.name,event.personOff?.name].join("|"))
  }));
  const minutes=entries.map(e=>e.minute).filter(m=>m!==null);
+ // Two reissued club posts with the same substantive text are one TV moment.
+ // Keep the most recent version, including its artwork; distinct commentary
+ // and sources stay separate. Short reactions and different match minutes remain.
+ const seenPostCopy=new Set();
  for(const p of postsForMatch()){
   const claimed=postMinute(p);
    const postedAt=Date.parse(p.createdAt||"");
    // Historical view cannot include posts published after its displayed time.
    if(grubbReplay&&(!Number.isFinite(postedAt)||postedAt<kickoffAt||postedAt>replayCutoff||(claimed!==null&&claimed>replayMinute)))continue;
+  const normalized=String(p.text||"").replace(/https?:\/\/t\.co\/\S+/gi,"").replace(/\s+/g," ").trim();
+  const postCopyKey=String(p.source||"x")+"|"+normalized;
+  if(normalized.length>=60&&seenPostCopy.has(postCopyKey))continue;
+  if(normalized.length>=60)seenPostCopy.add(postCopyKey);
   const nearest=claimed===null?[]:minutes.filter(m=>Math.abs(m-claimed)<=2).sort((a,b)=>Math.abs(a-claimed)-Math.abs(b-claimed));
   entries.push({kind:"post",minute:nearest.length?nearest[0]:claimed,claimedMinute:claimed,
     post:p,key:"x:"+String(p.id||p.url),grouped:nearest.length>0});

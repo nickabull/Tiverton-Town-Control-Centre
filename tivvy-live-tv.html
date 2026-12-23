@@ -274,6 +274,13 @@ footer{position:relative;z-index:5;background:#080909;padding:0 .35vw;border-top
 .tv-holding-frame{width:100%;max-width:136vh}
 .tv-holding-crop{position:relative;height:0;padding-bottom:50%;overflow:hidden}
 .tv-holding-crop img{position:absolute;top:0;left:0;width:100%;height:auto;display:block}
+/* Recent TV history: reserve stable artwork geometry before images load. */
+.tv-post-artwork{height:min(23vh,13vw);max-height:23vh}
+.tv-moment.compact-history .tv-post.has-media,
+.tv-moment.compact-history .tv-moment-content.only-post .tv-post.has-media{grid-template-columns:15% minmax(0,1fr) minmax(0,16%)}
+.tv-moment.compact-history .tv-post-artwork{height:min(8vh,4.5vw);max-height:8vh}
+.tv-moment.compact-history .tv-post-viewhint{display:none}
+.tv-moment.compact-history .tv-post-copy{font-size:1.03vw;line-height:1.2}
 </style></head><body><main id="tv">
 <svg class="broadcast-ribbon top" viewBox="0 0 1600 88" preserveAspectRatio="none" aria-hidden="true">
 <defs><linearGradient id="broadcastGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#bd8600" stop-opacity="0"/><stop offset="31%" stop-color="#ffdb00"/><stop offset="53%" stop-color="#fff5a3"/><stop offset="76%" stop-color="#ffd000"/><stop offset="100%" stop-color="#b27d00" stop-opacity="0"/></linearGradient></defs>
@@ -402,10 +409,9 @@ function timelineGroups(){
   else standalone.push(item);
  }
  const groups=[...grouped.values()].sort((a,b)=>(b.minute??-1)-(a.minute??-1));
- // One latest standalone club post gets a high-visibility moment; remaining
- // unlinked posts must not monopolise the non-scrolling screen.
+ // Retain all verified standalone posts; the viewport decides how many fit.
  standalone.sort((a,b)=>Date.parse(b.post.createdAt)-Date.parse(a.post.createdAt));
- const standaloneCount=grubbReplay?standalone.length:Math.min(1,standalone.length);
+ const standaloneCount=standalone.length;
  for(let i=0;i<standaloneCount;i++){
   const p=standalone[i];
   groups.push({minute:p.claimedMinute,items:[p],order:p.minute??postMoment(p.post),standalone:true});
@@ -510,6 +516,14 @@ function drawWaiting(root,message,status){
  artwork.src="live/artwork/2026-12-12-slimbridge-holding.jpg";
  crop.appendChild(artwork);frame.appendChild(crop);holder.appendChild(frame);root.appendChild(holder);
 }
+// Keep the latest moment prominent, then pack older moments below it.
+function compactTVMoment(cluster){
+ cluster.classList.add("compact-history");
+ for(const card of cluster.querySelectorAll(".tv-post-copy")){
+  const value=card.textContent;
+  if(value.length>240)card.textContent=value.slice(0,237).replace(/\s+$/,"")+"…";
+ }
+}
 function drawTimeline(){
  const root=$("events");root.replaceChildren();root.classList.remove("tight");
  const match=payload?.matchday?.featured;
@@ -533,8 +547,11 @@ function drawTimeline(){
   }
   if(!ev.length)content.classList.add("only-post");
   cluster.append(minute,content);root.append(cluster);
-  // Fit content incrementally. A later huge post must never hide earlier
-  // compact official incident rows; zero manual scrolling.
+  // Preserve the newest moment, then fit older compact moments below it.
+  if(focusMinute===null&&root.children.length>1)compactTVMoment(cluster);
+  if(root.scrollHeight>root.clientHeight+1&&focusMinute===null){
+   for(const existing of root.children)compactTVMoment(existing);
+  }
   if(root.scrollHeight>root.clientHeight+1){cluster.remove();break}
  }
  if(all.some(x=>!x.demo))holdingFinished=true;

@@ -2,7 +2,11 @@
 
 **Start here when resuming in a new chat.** This is the current status and restart point. The [detailed project history](live/PROJECT-HANDOVER.md) and the [original snapshot](https://github.com/nickabull/Tiverton-Town-Control-Centre/blob/a24b41065d21f11ab86b637013db23b8400bf6b7/TIVVY-LIVE-PROJECT-HANDOVER.md) preserve earlier decisions and evidence. The root `PROJECT-HANDOVER.md` covers the separate programme designer.
 
-**Checkpoint · 25 November 2026, UK**
+**Checkpoint · 23 December 2026, UK**
+
+## 23 December 2026 · Boxing Day readiness and production presentation
+
+Both public entry points `https://www.tivertontownfc.uk/tivvy-live-as-it-happens` and `https://www.tivertontownfc.uk/tv` selected Tiverton Town v Willand Rovers, 26 December, 12:00 GMT; current official collector returned fixture `6a5a1da9ce9ef452b61f45ea`, NotKickedOff, no incidents, and ten other Division One South fixtures. No fabricated posts or results. X is normally pending before matchday. Retire the public beta badge and invitation on the As It Happens embed; retain source health, latest check time and genuine delay warnings. Permanent URLs unchanged. TV standard and compatibility pages must retain all verified standalone X/manual posts in date-scoped newest-first chronological history, not `Math.min(1, standalone.length)`. Keep recent official incidents and posts in the fixed-height no-scroll area, compact old commentary/artwork as needed, and drop only moments that do not fit. Existing header/footer, feed colours and source attribution are preserved. Actual 19 December collector replay in isolated Node grouping test: previous standalone-only count 1; corrected count 30 (all match-date posts); full combined grouping 18 → 31. Inline JavaScript syntax passes in all three variants. No collector or programme edits. Browser visual and publication verification follow deployment; matchday live ingestion can only be confirmed when real events arrive.
 
 ## Match report embeds · As It Happened standard (19 December 2026)
 

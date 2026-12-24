@@ -49,12 +49,16 @@
       return prior ? {date: requested, home: prior[0], away: prior[1], kickoff: prior[2],
         competition: "Southern League D1 South"} : {date: requested};
     }
-    const next = rows.filter(f => f.date >= today && f.competition !== "PSF" &&
-        !String(f.result || "").trim() && !/postponed|cancelled|abandoned|rearranged/i.test(f.status || ""))
-      .sort((a, b) => a.date.localeCompare(b.date) || String(a.kickOff).localeCompare(String(b.kickOff)))[0];
-    if (next) return configFromFixture(next);
-    const completedToday = rows.find(f => f.date === today && /^[WDL]\s+\d/i.test(f.result || ""));
-    return completedToday ? configFromFixture(completedToday) : {date: today};
+    const eligible = rows.filter(f => f.date >= today && f.competition !== "PSF" &&
+      !/postponed|cancelled|abandoned|rearranged/i.test(f.status || "") &&
+      !/postponed|cancelled|abandoned|rearranged|^P-P$/i.test(String(f.result || "").trim()));
+    const unfinished = eligible.filter(f => !String(f.result || "").trim())
+      .sort((a,b) => a.date.localeCompare(b.date) || String(a.kickOff).localeCompare(String(b.kickOff)));
+    const todayUpcoming = unfinished.find(f => f.date === today);
+    if (todayUpcoming) return configFromFixture(todayUpcoming);
+    const completedToday = eligible.find(f => f.date === today && /^[WDL]\s+\d/i.test(f.result || ""));
+    if (completedToday) return configFromFixture(completedToday);
+    return unfinished[0] ? configFromFixture(unfinished[0]) : {date: today};
   }
 
   async function live(date) {

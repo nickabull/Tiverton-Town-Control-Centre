@@ -2,7 +2,14 @@
 
 **Start here when resuming in a new chat.** This is the current status and restart point. The [detailed project history](live/PROJECT-HANDOVER.md) and the [original snapshot](https://github.com/nickabull/Tiverton-Town-Control-Centre/blob/a24b41065d21f11ab86b637013db23b8400bf6b7/TIVVY-LIVE-PROJECT-HANDOVER.md) preserve earlier decisions and evidence. The root `PROJECT-HANDOVER.md` covers the separate programme designer.
 
-**Checkpoint · 23 December 2026, UK**
+**Checkpoint · 24 December 2026, UK**
+
+## 24 December 2026 · Club-domain verification and January rearrangement
+
+- The two Wix hidden pages are now native club-domain destinations: `/tv` redirects to `/tivvy-live-tv` (embeds the existing LG-compatible ticker), `/clubhouse` to `/clubhouse-tv` (Wix-hosted approved silent 213-second MP4). Both bare short URLs returned HTTP 200 on 24 Dec and remained on the club domain. Browser observed the TV and public `/tivvy-live-as-it-happens` live pages: correct Willand noon kickoff, fresh official source, no beta badge, no pre-match incidents (expected), 10 other league fixtures. /tv old redirect cache has cleared in fresh external request; old clients may still cache it. No Wix/MP4/QuickPost changes on 24 Dec.
+- Bideford home league rearrangement verified through official collector fixture `6a5a1b97ce9ef452b61f43ea` and opponent match card, Tue 12 Jan 2027 19:30. Player-Info registry commit `1dfd880fc0f986c05451c636efc2f153277b5848` uses the established reschedule pattern: preserves original Oct postponed record with updated note, creates one active January row, leaves St Luke's Cup and Feb away intact. Both workflows succeeded; public JSON verified; both selectors tested Jan 9, 10, 12, 13, selecting Shaftesbury→Bideford→Worcester. Existing Willand issue untouched.
+- Current default selector deliberately rolls to the next fixture after today's result lands (original intentional commit `3441894`). A candidate retains today's final until UK midnight, with correct pre-match, next day rollover, archive pin and postponement behaviour (six isolated tests per selector). Not deployed; get Nick's preference before reversing intended rollover. Pinned source links can show the final, but no claim a Wix query passes through its static embed.
+- Separate Get Results publisher last successful 23 Dec 10:06 UTC, 246 unique ordered league pairs; Falmouth 0–2 Bristol Manor Farm verified. Subsequent match-grid parse failures have left prior safe snapshot intact. API staging 24 Dec 06:03 matched all 246 scores and ordered pairs, but 12 dates differ; two independently verified date-only differences (Hungerford v Portland and Paulton v Melksham both 19 Dec), not additional results. Do not promote staging blindly. Boxing Day results sweep and pre-kickoff check scheduled. No edits to production results updater, approved issue, or QuickPost. SMTP unconfigured, use reviewed HTML in chat if needed.
 
 ## 23 December 2026 · Boxing Day readiness and production presentation
 

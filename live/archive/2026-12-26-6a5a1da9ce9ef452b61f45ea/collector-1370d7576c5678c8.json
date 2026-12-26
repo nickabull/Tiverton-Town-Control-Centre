@@ -1,0 +1,3297 @@
+{
+  "schemaVersion": 1,
+  "matchDate": "2026-12-26",
+  "archivedAt": "2026-12-26T14:48:47.866542+00:00",
+  "sourceCheckedAt": "2026-12-26T14:48:46.405Z",
+  "officialFixture": {
+    "id": "6a5a1da9ce9ef452b61f45ea",
+    "home": "Tiverton Town",
+    "away": "Willand Rovers",
+    "homeTeamId": "6a0adf9eda5d0d0847a02400",
+    "awayTeamId": "6a0adf9eda5d0d0847a02441",
+    "competition": "onesouth",
+    "status": "FullTime",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "events": [
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 10,
+        "phase": "FirstHalf",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "FIRST_YELLOW_CARD",
+        "person": {
+          "id": "3bb38abc-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Finley James Rooke",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a808c54f3cafeb650525985"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02441",
+        "createdAt": "2026-12-26T12:13:08.300Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 11,
+        "phase": "FirstHalf",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "GOAL",
+        "person": {
+          "id": "3be2ecb5-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Dan Koita",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a7751d2f3cafeb6505237a2"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "createdAt": "2026-12-26T12:13:08.300Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 27,
+        "phase": "FirstHalf",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "GOAL",
+        "person": {
+          "id": "3bb609af-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Bailey Jai Kempster",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a7b88e2f3cafeb650524525"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02441",
+        "createdAt": "2026-12-26T12:29:08.193Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 29,
+        "phase": "FirstHalf",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "FIRST_YELLOW_CARD",
+        "person": {
+          "id": "3b9db886-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Owen Howe",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a775429f3cafeb650523e5e"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "createdAt": "2026-12-26T12:32:08.692Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 42,
+        "phase": "FirstHalf",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "GOAL_FROM_PENALTY",
+        "person": {
+          "id": "3bb609af-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Bailey Jai Kempster",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a7b88e2f3cafeb650524525"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02441",
+        "createdAt": "2026-12-26T12:44:08.374Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 48,
+        "phase": "FirstHalf",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "FIRST_YELLOW_CARD",
+        "person": {
+          "id": "3bb3c3fa-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Archie Reay",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a7b88a6f3cafeb6505243b2"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02441",
+        "createdAt": "2026-12-26T13:06:08.312Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 49,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "SECOND_YELLOW_CARD",
+        "person": {
+          "id": "3bb38abc-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Finley James Rooke",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a808c54f3cafeb650525985"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02441",
+        "createdAt": "2026-12-26T13:07:08.613Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 50,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "GOAL_FROM_PENALTY",
+        "person": {
+          "id": "3b9db886-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Owen Howe",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a775429f3cafeb650523e5e"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "createdAt": "2026-12-26T13:08:08.346Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 55,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "SUBSTITUTION",
+        "person": {
+          "id": "d5f91376-d6a3-11f1-b56e-0204f6006b57",
+          "name": "Preston Troy Dean Hopwood",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6aea5400f3cafeb65053f0d5"
+        },
+        "personOff": {
+          "id": "3bb69b06-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Harvey Francis Dorothy",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a7b88e3f3cafeb650524535"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02441",
+        "createdAt": "2026-12-26T13:14:08.771Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 67,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "SUBSTITUTION",
+        "person": {
+          "id": "3bfd48ba-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Aiden Lee Horne",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a775429f3cafeb650523e57"
+        },
+        "personOff": {
+          "id": "3be7b4de-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Charlie Thomas Bateson",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a7b88e2f3cafeb650524532"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02441",
+        "createdAt": "2026-12-26T13:25:08.350Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 70,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "SUBSTITUTION",
+        "person": {
+          "id": "3be4114d-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Ryan Richard Keates",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a775429f3cafeb650523e5b"
+        },
+        "personOff": {
+          "id": "3b9db886-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Owen Howe",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a775429f3cafeb650523e5e"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "createdAt": "2026-12-26T13:28:01.720Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 79,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "FIRST_YELLOW_CARD",
+        "person": {
+          "id": "3bbf7153-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Calum Thomas",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a7b88e2f3cafeb650524520"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02441",
+        "createdAt": "2026-12-26T13:37:01.821Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 80,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "RED_CARD",
+        "person": {
+          "id": "3bac39ff-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Louie Slough",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a775429f3cafeb650523e4d"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "createdAt": "2026-12-26T13:39:02.044Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 86,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "SECOND_YELLOW_CARD",
+        "person": {
+          "id": "3bbf7153-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Calum Thomas",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a7b88e2f3cafeb650524520"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02441",
+        "createdAt": "2026-12-26T13:44:02.217Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 87,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "SUBSTITUTION",
+        "person": {
+          "id": "3b93f479-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "James Robert Richards",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a7b88e2f3cafeb650524528"
+        },
+        "personOff": {
+          "id": "3bb609af-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Bailey Jai Kempster",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a7b88e2f3cafeb650524525"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02441",
+        "createdAt": "2026-12-26T13:45:01.805Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 90,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "GOAL",
+        "person": {
+          "id": "3be2ecb5-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Dan Koita",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a7751d2f3cafeb6505237a2"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "createdAt": "2026-12-26T13:49:03.885Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 92,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "SUBSTITUTION",
+        "person": {
+          "id": "3bbbd95d-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Toby Stephens",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6aca6018f3cafeb650536fb5"
+        },
+        "personOff": {
+          "id": "3bf40a79-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Evander Marvin Grubb",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6ab2e895f3cafeb65052fdd7"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "createdAt": "2026-12-26T13:50:02.216Z"
+      },
+      {
+        "competition": "69d0bdf9b616bafb97331d41",
+        "match": "6a5a1da9ce9ef452b61f45ea",
+        "externalMatchId": "78f7c8bb-81d9-11f1-886a-0204f6006b57",
+        "minute": 94,
+        "phase": "SecondHalf",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "kickOffDate": "2026-12-26",
+        "kickOffTime": "12:00",
+        "eventType": "SUBSTITUTION",
+        "person": {
+          "id": "3bf2dbf0-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Finn Roberts",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a775429f3cafeb650523e53"
+        },
+        "personOff": {
+          "id": "3b941f13-6ee9-11f0-aa15-02eebc336bd5",
+          "name": "Louis Jagger Cane",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "createdAt": "2026-12-26T14:18:01.912Z",
+          "updatedAt": "2026-12-26T14:18:01.912Z",
+          "profileId": "6a775429f3cafeb650523e30"
+        },
+        "teamId": "6a0adf9eda5d0d0847a02400",
+        "createdAt": "2026-12-26T13:52:01.684Z"
+      }
+    ],
+    "kickoff": "12:00",
+    "isFeatured": true
+  },
+  "verifiedPostmatch": {
+    "schemaVersion": 1,
+    "matchDate": "2026-12-26",
+    "status": "FullTime",
+    "verified": true,
+    "source": "Southern League public API through Tivvy Live collector",
+    "sourceCheckedAt": "2026-12-26T14:48:25.657Z",
+    "sourceMatchUrl": "https://www.southern-football-league.co.uk/match/6a5a1da9ce9ef452b61f45ea",
+    "competition": "SLD1S",
+    "home": "Tiverton Town",
+    "away": "Willand Rovers",
+    "kickoff": "12:00",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venueForTiverton": "H",
+    "opponent": "Willand Rovers",
+    "incidents": {
+      "goals": [
+        {
+          "minute": 11,
+          "player": "Dan Koita",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "eventType": "GOAL"
+        },
+        {
+          "minute": 27,
+          "player": "Bailey Jai Kempster",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "eventType": "GOAL"
+        },
+        {
+          "minute": 42,
+          "player": "Bailey Jai Kempster",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "score": {
+            "home": 1,
+            "away": 2
+          },
+          "eventType": "GOAL_FROM_PENALTY"
+        },
+        {
+          "minute": 50,
+          "player": "Owen Howe",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "eventType": "GOAL_FROM_PENALTY"
+        },
+        {
+          "minute": 90,
+          "player": "Dan Koita",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "eventType": "GOAL"
+        }
+      ],
+      "yellowCards": [
+        {
+          "minute": 10,
+          "player": "Finley James Rooke",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "eventType": "FIRST_YELLOW_CARD"
+        },
+        {
+          "minute": 29,
+          "player": "Owen Howe",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "score": {
+            "home": 1,
+            "away": 1
+          },
+          "eventType": "FIRST_YELLOW_CARD"
+        },
+        {
+          "minute": 48,
+          "player": "Archie Reay",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "score": {
+            "home": 1,
+            "away": 2
+          },
+          "eventType": "FIRST_YELLOW_CARD"
+        },
+        {
+          "minute": 79,
+          "player": "Calum Thomas",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "eventType": "FIRST_YELLOW_CARD"
+        }
+      ],
+      "redCards": [
+        {
+          "minute": 49,
+          "player": "Finley James Rooke",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "score": {
+            "home": 1,
+            "away": 2
+          },
+          "eventType": "SECOND_YELLOW_CARD"
+        },
+        {
+          "minute": 80,
+          "player": "Louie Slough",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "eventType": "RED_CARD"
+        },
+        {
+          "minute": 86,
+          "player": "Calum Thomas",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "eventType": "SECOND_YELLOW_CARD"
+        }
+      ],
+      "substitutions": [
+        {
+          "minute": 55,
+          "player": "Preston Troy Dean Hopwood",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "eventType": "SUBSTITUTION",
+          "off": "Harvey Francis Dorothy"
+        },
+        {
+          "minute": 67,
+          "player": "Aiden Lee Horne",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "eventType": "SUBSTITUTION",
+          "off": "Charlie Thomas Bateson"
+        },
+        {
+          "minute": 70,
+          "player": "Ryan Richard Keates",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "eventType": "SUBSTITUTION",
+          "off": "Owen Howe"
+        },
+        {
+          "minute": 87,
+          "player": "James Robert Richards",
+          "teamId": "6a0adf9eda5d0d0847a02441",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "eventType": "SUBSTITUTION",
+          "off": "Bailey Jai Kempster"
+        },
+        {
+          "minute": 92,
+          "player": "Toby Stephens",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "eventType": "SUBSTITUTION",
+          "off": "Evander Marvin Grubb"
+        },
+        {
+          "minute": 94,
+          "player": "Finn Roberts",
+          "teamId": "6a0adf9eda5d0d0847a02400",
+          "score": {
+            "home": 3,
+            "away": 2
+          },
+          "eventType": "SUBSTITUTION",
+          "off": "Louis Jagger Cane"
+        }
+      ],
+      "other": []
+    },
+    "lineupsVerified": false,
+    "starters": [],
+    "substitutes": [],
+    "editorialReview": {
+      "leagueTable": "Obtain verified season standings from Results Centre; do not infer from this one match",
+      "resultsMatrix": "Import full season league fixture grid separately",
+      "matchReport": "Await Darren's reviewed editorial copy",
+      "programmeArtwork": "Never overwritten by this export"
+    }
+  },
+  "audit": {
+    "status": "ok",
+    "date": "2026-12-26",
+    "events": [
+      {
+        "at": "2026-12-26T14:48:25.657Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Falmouth Town v Exmouth Town · 92' · SUBSTITUTION · Malachi Kane Davy"
+      },
+      {
+        "at": "2026-12-26T14:48:25.657Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 89' · SUBSTITUTION · Joao Soares Rangel"
+      },
+      {
+        "at": "2026-12-26T14:46:25.578Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Bishop's Stortford v Leighton Town · 88' · SUBSTITUTION · Fabio Virciglio"
+      },
+      {
+        "at": "2026-12-26T14:45:25.565Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Hanworth Villa v Hanwell Town · 67' · FIRST_YELLOW_CARD · Harry Seabrook"
+      },
+      {
+        "at": "2026-12-26T14:45:25.565Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Bishop's Stortford v Leighton Town · 87' · FIRST_YELLOW_CARD · Dean Forbes"
+      },
+      {
+        "at": "2026-12-26T14:44:19.430Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 84' · SUBSTITUTION · Daniel Tagoe"
+      },
+      {
+        "at": "2026-12-26T14:44:19.430Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 83' · SUBSTITUTION · Frankie Joe Sampford"
+      },
+      {
+        "at": "2026-12-26T14:44:19.430Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 83' · SUBSTITUTION · Hussein Issa"
+      },
+      {
+        "at": "2026-12-26T14:44:19.430Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 86' · SUBSTITUTION · Godlove Oppong"
+      },
+      {
+        "at": "2026-12-26T14:44:19.430Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 84' · SUBSTITUTION · Marcel Lewis"
+      },
+      {
+        "at": "2026-12-26T14:44:19.430Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 84' · SUBSTITUTION · Kellen Fiddy"
+      },
+      {
+        "at": "2026-12-26T14:44:19.430Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Bishop's Stortford v Leighton Town · 78' · SUBSTITUTION · Marcel Guzynski"
+      },
+      {
+        "at": "2026-12-26T14:43:24.548Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Larkhall Athletic v Paulton Rovers · 85' · SUBSTITUTION · Ciaran Andrew O'donnell"
+      },
+      {
+        "at": "2026-12-26T14:43:24.548Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Bishop's Stortford v Leighton Town · 78' · SUBSTITUTION · Euan Warlow"
+      },
+      {
+        "at": "2026-12-26T14:42:23.924Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 84' · SUBSTITUTION · Jeanmal Propser"
+      },
+      {
+        "at": "2026-12-26T14:41:23.325Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Larkhall Athletic v Paulton Rovers · 83' · SUBSTITUTION · Lenny Johnson"
+      },
+      {
+        "at": "2026-12-26T14:41:23.325Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 83' · GOAL · Jeffrey Sekyere"
+      },
+      {
+        "at": "2026-12-26T14:41:23.325Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 83' · FIRST_YELLOW_CARD · Matt Kerbey"
+      },
+      {
+        "at": "2026-12-26T14:41:23.325Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Berkhamsted v Bracknell Town · 1-1 -> 2-1"
+      },
+      {
+        "at": "2026-12-26T14:40:22.718Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Larkhall Athletic v Paulton Rovers · 81' · SUBSTITUTION · Harvey Flippance"
+      },
+      {
+        "at": "2026-12-26T14:40:22.718Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Hanworth Villa v Hanwell Town · 62' · SUBSTITUTION · Harry Seabrook"
+      },
+      {
+        "at": "2026-12-26T14:39:21.966Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Larkhall Athletic v Paulton Rovers · 81' · SUBSTITUTION · Will Banks"
+      },
+      {
+        "at": "2026-12-26T14:39:21.966Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 78' · SUBSTITUTION · Nile Ranger"
+      },
+      {
+        "at": "2026-12-26T14:38:21.440Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Royston Town v Barton Rovers · 80' · SUBSTITUTION · Kian Wilkes"
+      },
+      {
+        "at": "2026-12-26T14:38:21.440Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Bishop's Stortford v Leighton Town · 62' · SUBSTITUTION · James Dobson"
+      },
+      {
+        "at": "2026-12-26T14:37:21.034Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 78' · SUBSTITUTION · Jeffrey Sekyere"
+      },
+      {
+        "at": "2026-12-26T14:37:21.034Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 78' · OWN_GOAL"
+      },
+      {
+        "at": "2026-12-26T14:37:21.034Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Needham Market v Leiston · 3-2 -> 4-2"
+      },
+      {
+        "at": "2026-12-26T14:37:21.034Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Tiverton Town v Willand Rovers · SecondHalf -> FullTime"
+      },
+      {
+        "at": "2026-12-26T14:36:19.975Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Bishop's Stortford v Leighton Town · 78' · SUBSTITUTION · Dylan Colletti"
+      },
+      {
+        "at": "2026-12-26T14:36:19.975Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Bishop's Stortford v Leighton Town · 68' · FIRST_YELLOW_CARD · James Dobson"
+      },
+      {
+        "at": "2026-12-26T14:35:18.687Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Falmouth Town v Exmouth Town · 76' · SUBSTITUTION · Aarron Christopher Denny"
+      },
+      {
+        "at": "2026-12-26T14:35:18.687Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Falmouth Town v Exmouth Town · 76' · SUBSTITUTION · Ace Aaron High"
+      },
+      {
+        "at": "2026-12-26T14:35:18.687Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 77' · FIRST_YELLOW_CARD · Charlie Horlock"
+      },
+      {
+        "at": "2026-12-26T14:35:18.687Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 77' · GOAL · Bradley Wilson"
+      },
+      {
+        "at": "2026-12-26T14:35:18.687Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 76' · FIRST_YELLOW_CARD · Lewis Rolfe"
+      },
+      {
+        "at": "2026-12-26T14:35:18.687Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Berkhamsted v Bracknell Town · 1-0 -> 1-1"
+      },
+      {
+        "at": "2026-12-26T14:35:18.687Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 75' · GOAL · Harvey Sayer"
+      },
+      {
+        "at": "2026-12-26T14:34:17.433Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Needham Market v Leiston · 3-1 -> 3-2"
+      },
+      {
+        "at": "2026-12-26T14:34:17.433Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Bishop's Stortford v Leighton Town · 75' · FIRST_YELLOW_CARD · Tyrone Baker"
+      },
+      {
+        "at": "2026-12-26T14:33:16.116Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Larkhall Athletic v Paulton Rovers · 75' · GOAL · Joe Paul Smith"
+      },
+      {
+        "at": "2026-12-26T14:33:16.116Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Larkhall Athletic v Paulton Rovers · 2-0 -> 2-1"
+      },
+      {
+        "at": "2026-12-26T14:33:16.116Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 74' · SUBSTITUTION · Luke Ingram"
+      },
+      {
+        "at": "2026-12-26T14:33:16.116Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Bishop's Stortford v Leighton Town · 74' · SUBSTITUTION · Tom Bender"
+      },
+      {
+        "at": "2026-12-26T14:32:14.716Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 72' · GOAL · Oliver Saunders"
+      },
+      {
+        "at": "2026-12-26T14:32:14.716Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Needham Market v Leiston · 2-1 -> 3-1"
+      },
+      {
+        "at": "2026-12-26T14:32:14.716Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Milton Keynes Irish v Stotfold · SecondHalf -> FullTime"
+      },
+      {
+        "at": "2026-12-26T14:31:13.254Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 70' · SUBSTITUTION · Florian Kastrati"
+      },
+      {
+        "at": "2026-12-26T14:31:13.254Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Needham Market v Leiston · 2-0 -> 2-1"
+      },
+      {
+        "at": "2026-12-26T14:30:11.797Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 70' · FIRST_YELLOW_CARD · Ibs  Nagheeb"
+      },
+      {
+        "at": "2026-12-26T14:30:11.797Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 72' · SUBSTITUTION · Jake Coomes"
+      },
+      {
+        "at": "2026-12-26T14:30:11.797Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 71' · GOAL · Seth Chambers"
+      },
+      {
+        "at": "2026-12-26T14:30:11.797Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Milton Keynes Irish v Stotfold · 95' · SUBSTITUTION · Calum Drewe"
+      },
+      {
+        "at": "2026-12-26T14:29:10.454Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 69' · RED_CARD · Leigh Rose"
+      },
+      {
+        "at": "2026-12-26T14:29:10.454Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 69' · RED_CARD · Tom Baggaley"
+      },
+      {
+        "at": "2026-12-26T14:28:08.723Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Bishop's Stortford v Leighton Town · 70' · SUBSTITUTION · Aaron Greene"
+      },
+      {
+        "at": "2026-12-26T14:28:08.723Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Milton Keynes Irish v Stotfold · 93' · GOAL_FROM_PENALTY · James Meadows"
+      },
+      {
+        "at": "2026-12-26T14:28:08.723Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Milton Keynes Irish v Stotfold · 1-2 -> 2-2"
+      },
+      {
+        "at": "2026-12-26T14:27:07.054Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Larkhall Athletic v Paulton Rovers · 68' · SUBSTITUTION · Alfie Jack Kelleher"
+      },
+      {
+        "at": "2026-12-26T14:27:07.054Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 69' · FIRST_YELLOW_CARD · Charlie Stallard"
+      },
+      {
+        "at": "2026-12-26T14:26:05.613Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Larkhall Athletic v Paulton Rovers · 68' · SUBSTITUTION · Joe Paul Smith"
+      },
+      {
+        "at": "2026-12-26T14:26:05.613Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Milton Keynes Irish v Stotfold · 91' · SUBSTITUTION · Matthew Haworth"
+      },
+      {
+        "at": "2026-12-26T14:25:04.256Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 67' · SUBSTITUTION · Adam  Watkins"
+      },
+      {
+        "at": "2026-12-26T14:24:02.648Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Larkhall Athletic v Paulton Rovers · 66' · GOAL · Ryan Beckinsale"
+      },
+      {
+        "at": "2026-12-26T14:24:02.648Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Larkhall Athletic v Paulton Rovers · 1-0 -> 2-0"
+      },
+      {
+        "at": "2026-12-26T14:24:02.648Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Hanworth Villa v Hanwell Town · HalfTime -> SecondHalf"
+      },
+      {
+        "at": "2026-12-26T14:24:02.648Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 66' · SUBSTITUTION · Jack Tompkins"
+      },
+      {
+        "at": "2026-12-26T14:23:21.326Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 64' · SUBSTITUTION · Ryan Miles"
+      },
+      {
+        "at": "2026-12-26T14:22:19.967Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 63' · SUBSTITUTION · Joojo Akyerem Ampah"
+      },
+      {
+        "at": "2026-12-26T14:19:14.794Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Falmouth Town v Exmouth Town · 63' · FIRST_YELLOW_CARD · Oliver Senzo Walker"
+      },
+      {
+        "at": "2026-12-26T14:19:14.794Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 59' · SUBSTITUTION · Blaaze Lawrence"
+      },
+      {
+        "at": "2026-12-26T14:18:12.830Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Royston Town v Barton Rovers · 60' · FIRST_YELLOW_CARD · Michael Buckmaster"
+      },
+      {
+        "at": "2026-12-26T14:18:12.830Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 58' · GOAL · Liam Pearce"
+      },
+      {
+        "at": "2026-12-26T14:18:12.830Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Needham Market v Leiston · 1-0 -> 2-0"
+      },
+      {
+        "at": "2026-12-26T14:17:11.286Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 58' · SUBSTITUTION · Seth Chambers"
+      },
+      {
+        "at": "2026-12-26T14:17:11.286Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Milton Keynes Irish v Stotfold · 81' · SUBSTITUTION · William Ademiluyi"
+      },
+      {
+        "at": "2026-12-26T14:16:09.670Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Royston Town v Barton Rovers · 57' · SUBSTITUTION · Jamie Judge"
+      },
+      {
+        "at": "2026-12-26T14:16:09.670Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 56' · SUBSTITUTION · Adam Marriott"
+      },
+      {
+        "at": "2026-12-26T14:16:09.670Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Bishop's Stortford v Leighton Town · 56' · GOAL · Sam Ayolie"
+      },
+      {
+        "at": "2026-12-26T14:16:09.670Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Bishop's Stortford v Leighton Town · 1-0 -> 2-0"
+      },
+      {
+        "at": "2026-12-26T14:16:09.670Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Milton Keynes Irish v Stotfold · 81' · SUBSTITUTION · Jake Tibbetts"
+      },
+      {
+        "at": "2026-12-26T14:15:08.035Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Larkhall Athletic v Paulton Rovers · 57' · SUBSTITUTION · Jacob Cameron Hammonds-Barclay"
+      },
+      {
+        "at": "2026-12-26T14:15:08.035Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Royston Town v Barton Rovers · 57' · SUBSTITUTION · Brandon Annous"
+      },
+      {
+        "at": "2026-12-26T14:15:08.035Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Royston Town v Barton Rovers · 57' · SUBSTITUTION · Jackson Chukwu-Nsofor"
+      },
+      {
+        "at": "2026-12-26T14:14:06.680Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Royston Town v Barton Rovers · 56' · SUBSTITUTION · James Brighton"
+      },
+      {
+        "at": "2026-12-26T14:12:03.830Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 54' · GOAL · Luke  Andrews"
+      },
+      {
+        "at": "2026-12-26T14:12:03.830Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Berkhamsted v Bracknell Town · 0-0 -> 1-0"
+      },
+      {
+        "at": "2026-12-26T14:11:02.235Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 51' · SUBSTITUTION · Jack Taylor"
+      },
+      {
+        "at": "2026-12-26T14:11:02.235Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 14' · FIRST_YELLOW_CARD · Harvey Sayer"
+      },
+      {
+        "at": "2026-12-26T14:10:21.202Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Falmouth Town v Exmouth Town · 46' · SUBSTITUTION · Jack Joseph Webber"
+      },
+      {
+        "at": "2026-12-26T14:10:21.202Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Milton Keynes Irish v Stotfold · 75' · SUBSTITUTION · Daniel Kemp"
+      },
+      {
+        "at": "2026-12-26T14:09:19.705Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Falmouth Town v Exmouth Town · 46' · SUBSTITUTION · Oliver Senzo Walker"
+      },
+      {
+        "at": "2026-12-26T14:07:16.876Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Falmouth Town v Exmouth Town · HalfTime -> SecondHalf"
+      },
+      {
+        "at": "2026-12-26T14:07:16.876Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Hanworth Villa v Hanwell Town · FirstHalf -> HalfTime"
+      },
+      {
+        "at": "2026-12-26T14:07:16.876Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Milton Keynes Irish v Stotfold · 72' · SUBSTITUTION · Hugo Valencia Gomez"
+      },
+      {
+        "at": "2026-12-26T14:06:15.311Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 46' · SUBSTITUTION · Josh Okotcha"
+      },
+      {
+        "at": "2026-12-26T14:06:15.311Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 46' · GOAL · Ayo Quadri"
+      },
+      {
+        "at": "2026-12-26T14:06:15.311Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Ware v Potters Bar Town · 0-2 -> 0-3"
+      },
+      {
+        "at": "2026-12-26T14:06:15.311Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Milton Keynes Irish v Stotfold · 71' · SUBSTITUTION · Kyle Boyce"
+      },
+      {
+        "at": "2026-12-26T14:05:13.885Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Ware v Potters Bar Town · HalfTime -> SecondHalf"
+      },
+      {
+        "at": "2026-12-26T14:04:12.219Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Needham Market v Leiston · HalfTime -> SecondHalf"
+      },
+      {
+        "at": "2026-12-26T14:04:12.219Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Bishop's Stortford v Leighton Town · HalfTime -> SecondHalf"
+      },
+      {
+        "at": "2026-12-26T14:03:10.514Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Larkhall Athletic v Paulton Rovers · HalfTime -> SecondHalf"
+      },
+      {
+        "at": "2026-12-26T14:03:10.514Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Berkhamsted v Bracknell Town · HalfTime -> SecondHalf"
+      },
+      {
+        "at": "2026-12-26T14:02:09.168Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136824785992626611 · Full time here at an absolute soaking Slee Blackwell Solicitors Stadium and we are VICTORIOUS!!!!\n\nBoxing Day Derby. 3 Red Cards. 5 goals. Koita last minute derby day winner AGAIN."
+      },
+      {
+        "at": "2026-12-26T14:02:08.971Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Royston Town v Barton Rovers · HalfTime -> SecondHalf"
+      },
+      {
+        "at": "2026-12-26T13:57:22.535Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Hanworth Villa v Hanwell Town · 41' · FIRST_YELLOW_CARD · Ade Olumuyiwa"
+      },
+      {
+        "at": "2026-12-26T13:56:21.251Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Milton Keynes Irish v Stotfold · 60' · SUBSTITUTION · Nathan Amaning"
+      },
+      {
+        "at": "2026-12-26T13:52:57.093Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136822481230975014 · 90+3 WHAT A SAVE!!! 🧤\n\nSmith with an absolute fantastic save! Sliding away from the ball, he still manages to fly down to his right and gather the ball!\n\n🟡TIVVY⚫️ 3-2 🟢 @Willand"
+      },
+      {
+        "at": "2026-12-26T13:52:16.136Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 94' · SUBSTITUTION · Finn Roberts"
+      },
+      {
+        "at": "2026-12-26T13:51:14.999Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Ware v Potters Bar Town · FirstHalf -> HalfTime"
+      },
+      {
+        "at": "2026-12-26T13:51:14.999Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Hanworth Villa v Hanwell Town · 36' · FIRST_YELLOW_CARD · George Knight"
+      },
+      {
+        "at": "2026-12-26T13:51:14.999Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Needham Market v Leiston · FirstHalf -> HalfTime"
+      },
+      {
+        "at": "2026-12-26T13:50:54.585Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136821867562340561 · 90+1' ABSOLUTE SCENES!!!! KOOOOITTTAAAA\n\nKoita has bagged his brace after an absolute scramble! Come on!!!¡\n\n🟡TIVVY⚫️ 3-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @Diamo"
+      },
+      {
+        "at": "2026-12-26T13:50:13.480Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 92' · SUBSTITUTION · Toby Stephens"
+      },
+      {
+        "at": "2026-12-26T13:49:11.994Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 90' · GOAL · Dan Koita"
+      },
+      {
+        "at": "2026-12-26T13:49:11.994Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Tiverton Town v Willand Rovers · 2-2 -> 3-2"
+      },
+      {
+        "at": "2026-12-26T13:48:10.353Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Larkhall Athletic v Paulton Rovers · FirstHalf -> HalfTime"
+      },
+      {
+        "at": "2026-12-26T13:48:10.353Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Falmouth Town v Exmouth Town · FirstHalf -> HalfTime"
+      },
+      {
+        "at": "2026-12-26T13:48:10.353Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Berkhamsted v Bracknell Town · FirstHalf -> HalfTime"
+      },
+      {
+        "at": "2026-12-26T13:47:49.776Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136821116995870768 · 90' \n\nThe referee has indicated a minimum of 5 additonal minutes\n\n🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1"
+      },
+      {
+        "at": "2026-12-26T13:47:08.485Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Royston Town v Barton Rovers · FirstHalf -> HalfTime"
+      },
+      {
+        "at": "2026-12-26T13:47:08.485Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Bishop's Stortford v Leighton Town · FirstHalf -> HalfTime"
+      },
+      {
+        "at": "2026-12-26T13:45:45.663Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136820474499809338 · 86' 🟥 Red card\n\nThomas has now been given his marching orders after he brings down Keates.\n\nWilland down to 9\n\n🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @Di"
+      },
+      {
+        "at": "2026-12-26T13:45:05.516Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 87' · SUBSTITUTION · James Robert Richards"
+      },
+      {
+        "at": "2026-12-26T13:44:03.872Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 86' · SECOND_YELLOW_CARD · Calum Thomas"
+      },
+      {
+        "at": "2026-12-26T13:42:21.082Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 40' · FIRST_YELLOW_CARD · Samuel Mayuma"
+      },
+      {
+        "at": "2026-12-26T13:41:19.642Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Milton Keynes Irish v Stotfold · 46' · GOAL · James Meadows"
+      },
+      {
+        "at": "2026-12-26T13:41:19.642Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Milton Keynes Irish v Stotfold · 0-2 -> 1-2"
+      },
+      {
+        "at": "2026-12-26T13:40:38.769Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136819196784730136 · 81' 🟥 Red Card\n\nSlough has been given his marching orders after a tangle of legs with Horne. \n\nWilland with a dangerous free kick.\n\nFree kick taken and sails over the bar.\n\n🟡TIVV"
+      },
+      {
+        "at": "2026-12-26T13:40:18.061Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Royston Town v Barton Rovers · 39' · GOAL · Rawn Seale"
+      },
+      {
+        "at": "2026-12-26T13:40:18.061Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Royston Town v Barton Rovers · 0-1 -> 0-2"
+      },
+      {
+        "at": "2026-12-26T13:40:18.061Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 38' · FIRST_YELLOW_CARD · Ben Purcell"
+      },
+      {
+        "at": "2026-12-26T13:40:18.061Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Milton Keynes Irish v Stotfold · HalfTime -> SecondHalf"
+      },
+      {
+        "at": "2026-12-26T13:39:16.543Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 80' · RED_CARD · Louie Slough"
+      },
+      {
+        "at": "2026-12-26T13:38:15.247Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Falmouth Town v Exmouth Town · 20' · FIRST_YELLOW_CARD · Oliver John David Evans"
+      },
+      {
+        "at": "2026-12-26T13:38:15.247Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 37' · FIRST_YELLOW_CARD · Jake Dye"
+      },
+      {
+        "at": "2026-12-26T13:37:13.845Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Falmouth Town v Exmouth Town · 36' · GOAL · Oliver William Knowles"
+      },
+      {
+        "at": "2026-12-26T13:37:13.845Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Falmouth Town v Exmouth Town · 1-0 -> 1-1"
+      },
+      {
+        "at": "2026-12-26T13:37:13.845Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 79' · FIRST_YELLOW_CARD · Calum Thomas"
+      },
+      {
+        "at": "2026-12-26T13:36:12.534Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Bishop's Stortford v Leighton Town · 36' · GOAL · Jordan Greenidge"
+      },
+      {
+        "at": "2026-12-26T13:36:12.534Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Bishop's Stortford v Leighton Town · 0-0 -> 1-0"
+      },
+      {
+        "at": "2026-12-26T13:35:11.279Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 34' · FIRST_YELLOW_CARD · Herbie Townsend"
+      },
+      {
+        "at": "2026-12-26T13:33:28.695Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136817580820119625 · 75' 🟨Booking\n\nThe Willand manager has had his name taken after his protest. \n\n🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @So"
+      },
+      {
+        "at": "2026-12-26T13:33:07.967Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Royston Town v Barton Rovers · 32' · GOAL · George Joyce"
+      },
+      {
+        "at": "2026-12-26T13:33:07.967Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Royston Town v Barton Rovers · 0-0 -> 0-1"
+      },
+      {
+        "at": "2026-12-26T13:31:05.014Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Hanworth Villa v Hanwell Town · 16' · FIRST_YELLOW_CARD · Guy Ansah-Palmer"
+      },
+      {
+        "at": "2026-12-26T13:28:21.505Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136816327117422644 · 70' Substitution \n\n↩️No.19 Howe\n↪️No.30 Keates\n\n🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |"
+      },
+      {
+        "at": "2026-12-26T13:28:21.293Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 70' · SUBSTITUTION · Ryan Richard Keates"
+      },
+      {
+        "at": "2026-12-26T13:27:20.190Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136815886128255446 · @WillandRovers @sleeblackwell @DiamondTiverton @VX3apparel @SouthernLeague1 https://t.co/tKw4W8AOhS"
+      },
+      {
+        "at": "2026-12-26T13:26:18.684Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136815656158773344 · 68'\n\nA mixed reaction from the spectators as Horne enters the field of play. \n\n🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @So"
+      },
+      {
+        "at": "2026-12-26T13:26:18.499Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Falmouth Town v Exmouth Town · 25' · FIRST_YELLOW_CARD · Alex Cairo"
+      },
+      {
+        "at": "2026-12-26T13:26:18.499Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Hanworth Villa v Hanwell Town · 11' · FIRST_YELLOW_CARD · Haydon Vaughan"
+      },
+      {
+        "at": "2026-12-26T13:25:17.070Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Larkhall Athletic v Paulton Rovers · 24' · GOAL · Harvey Pritchard"
+      },
+      {
+        "at": "2026-12-26T13:25:17.070Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Larkhall Athletic v Paulton Rovers · 0-0 -> 1-0"
+      },
+      {
+        "at": "2026-12-26T13:25:17.070Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 22' · FIRST_YELLOW_CARD · Josh Brooking"
+      },
+      {
+        "at": "2026-12-26T13:25:17.070Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 67' · SUBSTITUTION · Aiden Lee Horne"
+      },
+      {
+        "at": "2026-12-26T13:24:15.404Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Needham Market v Leiston · 23' · GOAL · Liam Pearce"
+      },
+      {
+        "at": "2026-12-26T13:24:15.404Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Needham Market v Leiston · 0-0 -> 1-0"
+      },
+      {
+        "at": "2026-12-26T13:23:13.938Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Berkhamsted v Bracknell Town · 21' · SUBSTITUTION · Bradley Wilson"
+      },
+      {
+        "at": "2026-12-26T13:23:13.938Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Milton Keynes Irish v Stotfold · FirstHalf -> HalfTime"
+      },
+      {
+        "at": "2026-12-26T13:21:10.779Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Milton Keynes Irish v Stotfold · 46' · GOAL_FROM_PENALTY · Taylor Rhiney"
+      },
+      {
+        "at": "2026-12-26T13:21:10.779Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Milton Keynes Irish v Stotfold · 0-1 -> 0-2"
+      },
+      {
+        "at": "2026-12-26T13:20:09.097Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 19' · GOAL · Ayo Quadri"
+      },
+      {
+        "at": "2026-12-26T13:20:09.097Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Ware v Potters Bar Town · 0-1 -> 0-2"
+      },
+      {
+        "at": "2026-12-26T13:19:28.148Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Falmouth Town v Exmouth Town · 12' · GOAL · Oscar Massey"
+      },
+      {
+        "at": "2026-12-26T13:19:28.148Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Falmouth Town v Exmouth Town · 0-0 -> 1-0"
+      },
+      {
+        "at": "2026-12-26T13:18:05.675Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136813663046517171 · 59'\n\nTivvy certainly piling on the pressure. It's just been attack after attack! \n\nPitch has become a new version of strictly come dancing, players sliding everyone.\n\n🟡TIVVY⚫️ 2-2"
+      },
+      {
+        "at": "2026-12-26T13:15:23.361Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Hanworth Villa v Hanwell Town · NotKickedOff -> FirstHalf"
+      },
+      {
+        "at": "2026-12-26T13:14:22.128Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 13' · FIRST_YELLOW_CARD · Max Granville"
+      },
+      {
+        "at": "2026-12-26T13:14:22.128Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 55' · SUBSTITUTION · Preston Troy Dean Hopwood"
+      },
+      {
+        "at": "2026-12-26T13:10:57.250Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136811862763184195 · 52' HOOWWEEEE!\n\nHowe equalises from the spot! Come on!!! 💛\n\n🟡TIVVY⚫️ 2-2 🟢 @WillandRovers🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 | htt"
+      },
+      {
+        "at": "2026-12-26T13:10:16.058Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Falmouth Town v Exmouth Town · 7' · RED_CARD · Max Cook"
+      },
+      {
+        "at": "2026-12-26T13:09:55.534Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136811680478728609 · 52' HOOWWEEEE!\n\nHowe equalises from the spot! Come on!!! 💛\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 | https://t.co/3Yu5ZrcOeH"
+      },
+      {
+        "at": "2026-12-26T13:09:14.423Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Ware v Potters Bar Town · 8' · GOAL · Johnny Allotey"
+      },
+      {
+        "at": "2026-12-26T13:09:14.423Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Ware v Potters Bar Town · 0-0 -> 0-1"
+      },
+      {
+        "at": "2026-12-26T13:08:12.904Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 50' · GOAL_FROM_PENALTY · Owen Howe"
+      },
+      {
+        "at": "2026-12-26T13:08:12.904Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Tiverton Town v Willand Rovers · 1-2 -> 2-2"
+      },
+      {
+        "at": "2026-12-26T13:07:52.370Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136811025038987572 · 50' 🟥 RED CARD.\n\nROOKE has been given his marching orders and concedes a penalty \n\n🟡TIVVY⚫️ 1-2 🟢 @WillandRovers\n🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel "
+      },
+      {
+        "at": "2026-12-26T13:07:11.323Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 49' · SECOND_YELLOW_CARD · Finley James Rooke"
+      },
+      {
+        "at": "2026-12-26T13:06:09.710Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 48' · FIRST_YELLOW_CARD · Archie Reay"
+      },
+      {
+        "at": "2026-12-26T13:03:25.508Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Tiverton Town v Willand Rovers · HalfTime -> SecondHalf"
+      },
+      {
+        "at": "2026-12-26T13:02:44.936Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136809788168163349 · 45' SECOND HALF KICK OFF!\n\nHere we go for the second half!\n\nCome on you Yellows! 💛\n\n🟡TIVVY⚫️ 1-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel"
+      },
+      {
+        "at": "2026-12-26T13:02:24.226Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Berkhamsted v Bracknell Town · NotKickedOff -> FirstHalf"
+      },
+      {
+        "at": "2026-12-26T13:02:24.226Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Milton Keynes Irish v Stotfold · 27' · FIRST_YELLOW_CARD · Plamedi Bomolo"
+      },
+      {
+        "at": "2026-12-26T13:01:22.679Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Larkhall Athletic v Paulton Rovers · NotKickedOff -> FirstHalf"
+      },
+      {
+        "at": "2026-12-26T13:01:22.679Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Falmouth Town v Exmouth Town · NotKickedOff -> FirstHalf"
+      },
+      {
+        "at": "2026-12-26T13:01:22.679Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Ware v Potters Bar Town · NotKickedOff -> FirstHalf"
+      },
+      {
+        "at": "2026-12-26T13:01:22.679Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Royston Town v Barton Rovers · NotKickedOff -> FirstHalf"
+      },
+      {
+        "at": "2026-12-26T13:01:22.679Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Needham Market v Leiston · NotKickedOff -> FirstHalf"
+      },
+      {
+        "at": "2026-12-26T13:00:21.035Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Bishop's Stortford v Leighton Town · NotKickedOff -> FirstHalf"
+      },
+      {
+        "at": "2026-12-26T12:53:30.488Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136807378544652605 · Half-time here at an all of a sudden very wet and windy Slee Blackwell Solicitors Stadium. The visitors with the lead but Tivvy certainly not out of this. 💛\n\nAll to play for in th"
+      },
+      {
+        "at": "2026-12-26T12:53:09.798Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Biggleswade FC v Biggleswade Town · SecondHalf -> FullTime"
+      },
+      {
+        "at": "2026-12-26T12:52:28.672Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136807131592433956 · Half-time here at an all of a sudden very wet and windy Slee Blackwell Solicitors Stadium. The visitors with the lead but Tivvy certainly not out of this. \n\nAll to play for in the "
+      },
+      {
+        "at": "2026-12-26T12:49:24.552Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136806313866793195 · 45' \n\nMy word, the Heavens really have opened. As we are approach the half-time mark. \n\nThe referee has indicated a minimum of 2 additional minutes\n\n🟡TIVVY⚫️ 1-2 🟢 @WillandRovers"
+      },
+      {
+        "at": "2026-12-26T12:49:24.355Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Milton Keynes Irish v Stotfold · 14' · GOAL · Taylor Rhiney"
+      },
+      {
+        "at": "2026-12-26T12:49:24.355Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Milton Keynes Irish v Stotfold · 0-0 -> 0-1"
+      },
+      {
+        "at": "2026-12-26T12:49:24.355Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Tiverton Town v Willand Rovers · FirstHalf -> HalfTime"
+      },
+      {
+        "at": "2026-12-26T12:45:19.321Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136805404348711202 · 43' Goal\n\nThe visitors are awarded a penalty and Kempster tucks the ball home.\n\n🟡TIVVY⚫️ 1-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @S"
+      },
+      {
+        "at": "2026-12-26T12:44:17.895Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 42' · GOAL_FROM_PENALTY · Bailey Jai Kempster"
+      },
+      {
+        "at": "2026-12-26T12:44:17.895Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Tiverton Town v Willand Rovers · 1-1 -> 1-2"
+      },
+      {
+        "at": "2026-12-26T12:43:16.740Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Biggleswade FC v Biggleswade Town · 84' · FIRST_YELLOW_CARD · Rio Martucci"
+      },
+      {
+        "at": "2026-12-26T12:41:14.233Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Biggleswade FC v Biggleswade Town · 82' · SUBSTITUTION · Lord Kwaku Munsoh"
+      },
+      {
+        "at": "2026-12-26T12:40:13.166Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136804046082080812 · 37' CHANCE!\n\nIt's another chance for J.Wellington as an absolute scramble around the penalty spot eventually finds Wellington. Low driven shot towards the far corner and only just "
+      },
+      {
+        "at": "2026-12-26T12:40:12.985Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Biggleswade FC v Biggleswade Town · 79' · SUBSTITUTION · Bradley Bell"
+      },
+      {
+        "at": "2026-12-26T12:38:10.582Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Biggleswade FC v Biggleswade Town · 79' · SUBSTITUTION · Liam Daniel Andrews"
+      },
+      {
+        "at": "2026-12-26T12:37:09.464Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Biggleswade FC v Biggleswade Town · 78' · SUBSTITUTION · Alexander Coppin"
+      },
+      {
+        "at": "2026-12-26T12:35:27.419Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Milton Keynes Irish v Stotfold · NotKickedOff -> FirstHalf"
+      },
+      {
+        "at": "2026-12-26T12:32:23.165Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 29' · FIRST_YELLOW_CARD · Owen Howe"
+      },
+      {
+        "at": "2026-12-26T12:32:02.585Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136802118396698782 · 30' 🟨Booking\n\nHowe enters the Referee's note book after a cruncher of a challenge. \n\n🟡TIVVY⚫️ 1-1 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3appare"
+      },
+      {
+        "at": "2026-12-26T12:31:01.022Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136801866612605223 · 28' Goal\n\nFormer Yellows player Kempster has equalised after a brilliant through ball is played to him, rounds Smith and fires into the far corner. \n\n🟡TIVVY⚫️ 1-1 🟢 @WillandRover"
+      },
+      {
+        "at": "2026-12-26T12:29:18.438Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 27' · GOAL · Bailey Jai Kempster"
+      },
+      {
+        "at": "2026-12-26T12:29:18.438Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Tiverton Town v Willand Rovers · 1-0 -> 1-1"
+      },
+      {
+        "at": "2026-12-26T12:28:57.927Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136801192055321045 · 25' \n\nAs the rain starts to come down on a brilliant start for a Mid-Devon Derby. Play has been end-to-end, Willand has had chances but not been clinical. Kennell has been superb i"
+      },
+      {
+        "at": "2026-12-26T12:23:10.009Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Biggleswade FC v Biggleswade Town · 63' · SUBSTITUTION · Eniola Agemoh-Davies"
+      },
+      {
+        "at": "2026-12-26T12:18:43.719Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136798570632118421 · 15' CHANCE!\n\nIt's a lovely chance for J.Wellington as some superb play down the right side gets fired into the six yard box. Wellington couldn't quite sort his feet out and the bal"
+      },
+      {
+        "at": "2026-12-26T12:18:43.719Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136798669810610384 · 12' KKOOOIITTTTTTAAAAAA!!!!!!\n\nHere we go! Koita has opened the scoring with a superb low driven shot into the far corner. Grubb with a lovely spin and a lay off to create the goal"
+      },
+      {
+        "at": "2026-12-26T12:18:23.082Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Biggleswade FC v Biggleswade Town · 59' · FIRST_YELLOW_CARD · Brett Longden"
+      },
+      {
+        "at": "2026-12-26T12:15:38.389Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136797827674120565 · 12' KKOOOIITTTTTTAAAAAA!!!!!!\n\nHere we go! \"Koita has opened the scoring with a superb low driven shot into the far corner. Grubb with a lovely spin and a lay off to create the goa"
+      },
+      {
+        "at": "2026-12-26T12:13:15.840Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 11' · GOAL · Dan Koita"
+      },
+      {
+        "at": "2026-12-26T12:13:15.840Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Tiverton Town v Willand Rovers · 10' · FIRST_YELLOW_CARD · Finley James Rooke"
+      },
+      {
+        "at": "2026-12-26T12:13:15.840Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Tiverton Town v Willand Rovers · 0-0 -> 1-0"
+      },
+      {
+        "at": "2026-12-26T12:10:12.241Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Biggleswade FC v Biggleswade Town · 51' · GOAL · Chinedu Osadebe"
+      },
+      {
+        "at": "2026-12-26T12:10:12.241Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Biggleswade FC v Biggleswade Town · 1-0 -> 1-1"
+      },
+      {
+        "at": "2026-12-26T12:04:25.094Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Biggleswade FC v Biggleswade Town · HalfTime -> SecondHalf"
+      },
+      {
+        "at": "2026-12-26T12:02:22.439Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136794510155759790 · 00' KICK OFF!\n\nHERE WE GO!!!! https://t.co/nJ5brlu1kb"
+      },
+      {
+        "at": "2026-12-26T12:02:22.245Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Tiverton Town v Willand Rovers · NotKickedOff -> FirstHalf"
+      },
+      {
+        "at": "2026-12-26T11:48:23.568Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Biggleswade FC v Biggleswade Town · FirstHalf -> HalfTime"
+      },
+      {
+        "at": "2026-12-26T11:48:02.998Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136790887745175942 · 🌲PRE-MATCH WARM UP🌲\n\n🥊BOXING DAY, MID DEVON DERBY! 🥊\n\n☁️Gloomy sky's but the Yellows are out in a bright and hopeful Christmas spirit to brighten the day.☁️\n\n😀3 points up for "
+      },
+      {
+        "at": "2026-12-26T11:44:18.012Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Biggleswade FC v Biggleswade Town · 41' · GOAL · Daniel Bond"
+      },
+      {
+        "at": "2026-12-26T11:44:18.012Z",
+        "source": "southern-league",
+        "type": "score",
+        "detail": "Biggleswade FC v Biggleswade Town · 0-0 -> 1-0"
+      },
+      {
+        "at": "2026-12-26T11:40:53.455Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136789247931683048 · 🌲PRE-MATCH WARM UP🌲\n\n🥊BOXING DAY, MID DEVON DERBY! 🥊\n\n☁️Gloomy sky's but the Yellows are out in a bright and hopeful Christmas spirit to brighten the day.☁️\n\n😀3 points up for "
+      },
+      {
+        "at": "2026-12-26T11:40:12.420Z",
+        "source": "southern-league",
+        "type": "incident",
+        "detail": "Biggleswade FC v Biggleswade Town · 38' · FIRST_YELLOW_CARD · Matteo Perkins"
+      },
+      {
+        "at": "2026-12-26T11:30:25.603Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2135128959532601819 · 🧑‍🎄 𝘽𝙊𝙓𝙄𝙉𝙂 𝘿𝘼𝙔 𝘿𝙀𝙍𝘽𝙔 🧑‍🎄 \n\nHere we go then it’s the big one, the Mid-Devon has arrived….\n\nTivvy V Willand. Boxing Day Derby. Early Kick-Off 👀 \n\n🆚 Willand Rovers"
+      },
+      {
+        "at": "2026-12-26T11:30:25.603Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2135308658422546574 · @WillandRovers @swsportsnews Let’s have a Christmas cracker 🤝"
+      },
+      {
+        "at": "2026-12-26T11:30:25.603Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2135379116920901844 · @19webbs71 @swsportsnews @NonLeagueCrowd @WillandRovers @SouthernLeague1 Hi Shane, 11am :)"
+      },
+      {
+        "at": "2026-12-26T11:30:25.603Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2135686193958322218 · The club will be open from 𝟭𝟬𝗔𝗠 on Boxing Day for our game against Willand Rovers 🙌 \n\nGrab a coffee and a bacon roll to start your day for £5 and enjoy some Derby Day action!\n"
+      },
+      {
+        "at": "2026-12-26T11:30:25.603Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2135753455843082736 · 🎁 𝗧𝗛𝗘 𝗕𝗢𝗫𝗜𝗡𝗚 𝗗𝗔𝗬 𝗗𝗘𝗥𝗕𝗬 🎁 \n\nFor the first time in 54 years, Tiverton Town will face Willand Rovers (in the league) this Boxing Day.\n\nLast time out was a Willand w"
+      },
+      {
+        "at": "2026-12-26T11:30:25.603Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136056426820698225 · 👀 𝗠𝗔𝗧𝗖𝗛 𝗣𝗥𝗘𝗩𝗜𝗘𝗪 👀 \n\n“The players know each other, supporters know the faces on both sides and the drive home is short enough for the result to follow you for the rest"
+      },
+      {
+        "at": "2026-12-26T11:30:25.603Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136069400486670559 · Do you want something to read on Christmas Eve? Why not head over to see our matchday programme all ready for our boxing day clash with local rivals @WillandRovers . 💛\nA massive t"
+      },
+      {
+        "at": "2026-12-26T11:30:25.603Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136147102593957934 · Merry Christmas Yellows! 💛\n\nWe look forward to seeing you on Boxing Day! 💛\n\n#OneTivvy https://t.co/TZEyVavBf0"
+      },
+      {
+        "at": "2026-12-26T11:30:25.603Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136769129990299929 · ⚽️ 𝗠𝗔𝗧𝗖𝗛𝗗𝗔𝗬 ⚽️ \n\nBoxing Day Derby. Here we go 🙌 \n\n🆚 Willand Rovers\n⏰ 12pm KO\n🏟️ Slee Blackwell Solicitors Stadium, Tiverton, EX16 6SG\n🎟️ £12 General Admission, £9 Conce"
+      },
+      {
+        "at": "2026-12-26T11:30:25.603Z",
+        "source": "x",
+        "type": "club-post",
+        "detail": "2136780802524684443 · 📝 𝗟𝗜𝗡𝗘𝗨𝗣 📝 \n\nYour Yellow Army for this afternoon’s battle 🤜\n\nThank you to Paul Orchard who is today’s match sponsor 🤝 \n\n#OneTivvy https://t.co/4VNJqqjfon"
+      },
+      {
+        "at": "2026-12-26T11:02:43.771Z",
+        "source": "southern-league",
+        "type": "status",
+        "detail": "Biggleswade FC v Biggleswade Town · NotKickedOff -> FirstHalf"
+      },
+      {
+        "at": "2026-12-19T18:47:34.727Z",
+        "source": "southern-league",
+        "type": "initial-snapshot",
+        "detail": "Baseline: 37 matches, 0 incidents"
+      }
+    ],
+    "recentChecks": [
+      {
+        "at": "2026-12-26T14:48:46.405Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:48:46.405Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:48:27.306Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:48:25.657Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:48:25.657Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:47:55.517Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:47:55.517Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:47:26.758Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:47:25.795Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:47:25.795Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:46:54.384Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:46:54.384Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:46:26.250Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:46:25.578Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:46:25.578Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:45:53.611Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:45:53.611Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:45:25.736Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:45:25.565Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:45:25.565Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:44:45.619Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:44:45.619Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:44:25.223Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:44:19.430Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:44:19.430Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:43:45.623Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:43:45.623Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:43:24.725Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:43:24.548Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:43:24.548Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:42:45.571Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:42:45.571Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:42:24.114Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:42:23.924Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:42:23.924Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:41:45.578Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:41:45.578Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:41:23.491Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:41:23.325Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:41:23.325Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:40:45.620Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:40:45.620Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:40:22.904Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:40:22.718Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:40:22.718Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:39:45.578Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:39:45.578Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:39:22.162Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:39:21.966Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:39:21.966Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:38:45.577Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:38:45.577Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:38:21.440Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:38:21.440Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:38:05.682Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:37:45.797Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:37:45.797Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:37:21.034Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:37:21.034Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:37:00.647Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:37:00.647Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:37:00.436Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:36:40.320Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:36:40.320Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:36:19.975Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:36:19.975Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:35:59.520Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:35:59.342Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:35:59.342Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:35:39.008Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:35:39.008Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:35:18.687Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:35:18.687Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:34:58.234Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:34:58.049Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:34:58.049Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:34:37.730Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:34:37.730Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:34:17.433Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:34:17.433Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:33:57.137Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:33:56.972Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:33:56.972Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:33:36.495Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:33:36.495Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:33:16.116Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:33:16.116Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:32:55.680Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:32:55.527Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:32:55.527Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:32:35.116Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:32:35.116Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:32:14.716Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:32:14.716Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:31:54.307Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:31:54.149Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:31:54.149Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:31:33.681Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:31:33.681Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:31:13.254Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:31:13.254Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:30:52.846Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:30:52.674Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:30:52.674Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:30:32.235Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:30:32.235Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:30:11.797Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:30:11.797Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:29:51.369Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:29:51.369Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:29:50.392Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:29:30.925Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:29:30.925Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:29:10.454Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:29:10.454Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:28:49.915Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:28:49.701Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:28:49.701Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:28:29.252Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:28:29.252Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:28:08.723Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:28:08.723Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:27:48.181Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:27:48.007Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:27:48.007Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:27:27.444Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:27:27.444Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:27:07.054Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:27:07.054Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:26:46.607Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:26:46.607Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:26:45.663Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:26:26.119Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:26:26.119Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:26:05.613Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:26:05.613Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:25:45.404Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:25:45.230Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:25:45.230Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:25:24.758Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:25:24.758Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:25:04.256Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:25:04.256Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      },
+      {
+        "at": "2026-12-26T14:24:43.792Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:24:43.792Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:24:42.371Z",
+        "type": "x",
+        "detail": "HTTP 200; 39 retained posts"
+      },
+      {
+        "at": "2026-12-26T14:24:23.351Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:24:23.351Z",
+        "type": "southern-league",
+        "detail": "HTTP 200; no incident changes"
+      },
+      {
+        "at": "2026-12-26T14:24:02.648Z",
+        "type": "fwp-config",
+        "detail": "FWP_API_KEY and FWP_COMP_ID must be added as Cloudflare Worker secrets"
+      },
+      {
+        "at": "2026-12-26T14:24:02.648Z",
+        "type": "southern-league",
+        "detail": "Source updated; fixtures/incidents changed"
+      }
+    ],
+    "retained": 245,
+    "lastLeagueCollection": "2026-12-26T14:48:46.405Z",
+    "xRequestsToday": 194,
+    "pollIntervalSeconds": 20,
+    "pollingActive": true,
+    "nextAlarmAt": "2026-12-26T14:49:05.511Z",
+    "kickoff": "12:00"
+  },
+  "clubX": {
+    "status": "ok",
+    "checkedAt": "2026-12-26T14:48:27.306Z",
+    "postsOnMatchDate": [
+      {
+        "id": "2136824785992626611",
+        "createdAt": "2026-12-26T14:01:43.000Z",
+        "text": "Full time here at an absolute soaking Slee Blackwell Solicitors Stadium and we are VICTORIOUS!!!!\n\nBoxing Day Derby. 3 Red Cards. 5 goals. Koita last minute derby day winner AGAIN. Definition of Box Office 🍿\n\nWhat an absolute cracking game! 💛 https://t.co/29qQtCqZLI",
+        "media": [
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HaeGL9-WUAET6pd.jpg",
+            "alt": ""
+          },
+          {
+            "type": "video",
+            "url": "https://pbs.twimg.com/amplify_video_thumb/2136824225591599104/img/RbNAReQP7LlYyC-2.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2136824785992626611"
+      },
+      {
+        "id": "2136822481230975014",
+        "createdAt": "2026-12-26T13:52:34.000Z",
+        "text": "90+3 WHAT A SAVE!!! 🧤\n\nSmith with an absolute fantastic save! Sliding away from the ball, he still manages to fly down to his right and gather the ball!\n\n🟡TIVVY⚫️ 3-2 🟢 @WillandRovers🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136822481230975014"
+      },
+      {
+        "id": "2136821867562340561",
+        "createdAt": "2026-12-26T13:50:08.000Z",
+        "text": "90+1' ABSOLUTE SCENES!!!! KOOOOITTTAAAA\n\nKoita has bagged his brace after an absolute scramble! Come on!!!¡\n\n🟡TIVVY⚫️ 3-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136821867562340561"
+      },
+      {
+        "id": "2136821116995870768",
+        "createdAt": "2026-12-26T13:47:09.000Z",
+        "text": "90' \n\nThe referee has indicated a minimum of 5 additonal minutes\n\n🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136821116995870768"
+      },
+      {
+        "id": "2136820474499809338",
+        "createdAt": "2026-12-26T13:44:35.000Z",
+        "text": "86' 🟥 Red card\n\nThomas has now been given his marching orders after he brings down Keates.\n\nWilland down to 9\n\n🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136820474499809338"
+      },
+      {
+        "id": "2136819196784730136",
+        "createdAt": "2026-12-26T13:39:31.000Z",
+        "text": "81' 🟥 Red Card\n\nSlough has been given his marching orders after a tangle of legs with Horne. \n\nWilland with a dangerous free kick.\n\nFree kick taken and sails over the bar.\n\n🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136819196784730136"
+      },
+      {
+        "id": "2136817580820119625",
+        "createdAt": "2026-12-26T13:33:06.000Z",
+        "text": "75' 🟨Booking\n\nThe Willand manager has had his name taken after his protest. \n\n🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136817580820119625"
+      },
+      {
+        "id": "2136816327117422644",
+        "createdAt": "2026-12-26T13:28:07.000Z",
+        "text": "70' Substitution \n\n↩️No.19 Howe\n↪️No.30 Keates\n\n🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136816327117422644"
+      },
+      {
+        "id": "2136815886128255446",
+        "createdAt": "2026-12-26T13:26:22.000Z",
+        "text": "@WillandRovers @sleeblackwell @DiamondTiverton @VX3apparel @SouthernLeague1 https://t.co/tKw4W8AOhS",
+        "media": [
+          {
+            "type": "animated_gif",
+            "url": "https://pbs.twimg.com/tweet_video_thumb/Had-uEDWAAA8CVp.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2136815886128255446"
+      },
+      {
+        "id": "2136815656158773344",
+        "createdAt": "2026-12-26T13:25:27.000Z",
+        "text": "68'\n\nA mixed reaction from the spectators as Horne enters the field of play. \n\n🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136815656158773344"
+      },
+      {
+        "id": "2136813663046517171",
+        "createdAt": "2026-12-26T13:17:32.000Z",
+        "text": "59'\n\nTivvy certainly piling on the pressure. It's just been attack after attack! \n\nPitch has become a new version of strictly come dancing, players sliding everyone.\n\n🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136813663046517171"
+      },
+      {
+        "id": "2136811862763184195",
+        "createdAt": "2026-12-26T13:10:22.000Z",
+        "text": "52' HOOWWEEEE!\n\nHowe equalises from the spot! Come on!!! 💛\n\n🟡TIVVY⚫️ 2-2 🟢 @WillandRovers🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 | https://t.co/E8AQ4KrGEq",
+        "media": [
+          {
+            "type": "video",
+            "url": "https://pbs.twimg.com/amplify_video_thumb/2136811815174656000/img/DPnSYYrhJ-ePy969.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2136811862763184195"
+      },
+      {
+        "id": "2136811680478728609",
+        "createdAt": "2026-12-26T13:09:39.000Z",
+        "text": "52' HOOWWEEEE!\n\nHowe equalises from the spot! Come on!!! 💛\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 | https://t.co/3Yu5ZrcOeH",
+        "media": [
+          {
+            "type": "video",
+            "url": "https://pbs.twimg.com/amplify_video_thumb/2136811612572946434/img/tgQUbvZS9kwallp_.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2136811680478728609"
+      },
+      {
+        "id": "2136811025038987572",
+        "createdAt": "2026-12-26T13:07:03.000Z",
+        "text": "50' 🟥 RED CARD.\n\nROOKE has been given his marching orders and concedes a penalty \n\n🟡TIVVY⚫️ 1-2 🟢 @WillandRovers\n🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136811025038987572"
+      },
+      {
+        "id": "2136809788168163349",
+        "createdAt": "2026-12-26T13:02:08.000Z",
+        "text": "45' SECOND HALF KICK OFF!\n\nHere we go for the second half!\n\nCome on you Yellows! 💛\n\n🟡TIVVY⚫️ 1-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136809788168163349"
+      },
+      {
+        "id": "2136807378544652605",
+        "createdAt": "2026-12-26T12:52:33.000Z",
+        "text": "Half-time here at an all of a sudden very wet and windy Slee Blackwell Solicitors Stadium. The visitors with the lead but Tivvy certainly not out of this. 💛\n\nAll to play for in the second half 💛\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 | https://t.co/PqKKCXuDUF",
+        "media": [
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/Had2-5JXgAAkFMm.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2136807378544652605"
+      },
+      {
+        "id": "2136807131592433956",
+        "createdAt": "2026-12-26T12:51:34.000Z",
+        "text": "Half-time here at an all of a sudden very wet and windy Slee Blackwell Solicitors Stadium. The visitors with the lead but Tivvy certainly not out of this. \n\nAll to play for in the second half! https://t.co/n2jWTL1WNm",
+        "media": [
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/Had2whXWYAACUTO.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2136807131592433956"
+      },
+      {
+        "id": "2136806313866793195",
+        "createdAt": "2026-12-26T12:48:19.000Z",
+        "text": "45' \n\nMy word, the Heavens really have opened. As we are approach the half-time mark. \n\nThe referee has indicated a minimum of 2 additional minutes\n\n🟡TIVVY⚫️ 1-2 🟢 @WillandRovers🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136806313866793195"
+      },
+      {
+        "id": "2136805404348711202",
+        "createdAt": "2026-12-26T12:44:42.000Z",
+        "text": "43' Goal\n\nThe visitors are awarded a penalty and Kempster tucks the ball home.\n\n🟡TIVVY⚫️ 1-2 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136805404348711202"
+      },
+      {
+        "id": "2136804046082080812",
+        "createdAt": "2026-12-26T12:39:19.000Z",
+        "text": "37' CHANCE!\n\nIt's another chance for J.Wellington as an absolute scramble around the penalty spot eventually finds Wellington. Low driven shot towards the far corner and only just wide!\n\n🟡TIVVY⚫️ 1-1 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136804046082080812"
+      },
+      {
+        "id": "2136802118396698782",
+        "createdAt": "2026-12-26T12:31:39.000Z",
+        "text": "30' 🟨Booking\n\nHowe enters the Referee's note book after a cruncher of a challenge. \n\n🟡TIVVY⚫️ 1-1 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136802118396698782"
+      },
+      {
+        "id": "2136801866612605223",
+        "createdAt": "2026-12-26T12:30:39.000Z",
+        "text": "28' Goal\n\nFormer Yellows player Kempster has equalised after a brilliant through ball is played to him, rounds Smith and fires into the far corner. \n\n🟡TIVVY⚫️ 1-1 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136801866612605223"
+      },
+      {
+        "id": "2136801192055321045",
+        "createdAt": "2026-12-26T12:27:58.000Z",
+        "text": "25' \n\nAs the rain starts to come down on a brilliant start for a Mid-Devon Derby. Play has been end-to-end, Willand has had chances but not been clinical. Kennell has been superb in the right-back position so far. \n\n🟡TIVVY⚫️ 1-0 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell |",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136801192055321045"
+      },
+      {
+        "id": "2136798669810610384",
+        "createdAt": "2026-12-26T12:17:57.000Z",
+        "text": "12' KKOOOIITTTTTTAAAAAA!!!!!!\n\nHere we go! Koita has opened the scoring with a superb low driven shot into the far corner. Grubb with a lovely spin and a lay off to create the goal. \n\n🟡Tivvy⚫️ 1-0 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136798669810610384"
+      },
+      {
+        "id": "2136798570632118421",
+        "createdAt": "2026-12-26T12:17:33.000Z",
+        "text": "15' CHANCE!\n\nIt's a lovely chance for J.Wellington as some superb play down the right side gets fired into the six yard box. Wellington couldn't quite sort his feet out and the ball ricochets off him and away from goal.\n\n🟡TIVVY⚫️ 1-0 🟢 @WillandRovers 🟢\n\n|#OneTivvy|",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136798570632118421"
+      },
+      {
+        "id": "2136797827674120565",
+        "createdAt": "2026-12-26T12:14:36.000Z",
+        "text": "12' KKOOOIITTTTTTAAAAAA!!!!!!\n\nHere we go! \"Koita has opened the scoring with a superb low driven shot into the far corner. Grubb with a lovely spin and a lay off to create the goal. \n\n🟡Tivvy⚫️ 1-0 🟢 @WillandRovers 🟢\n\n|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel",
+        "media": [],
+        "url": "https://x.com/tivertontownfc/status/2136797827674120565"
+      },
+      {
+        "id": "2136794510155759790",
+        "createdAt": "2026-12-26T12:01:25.000Z",
+        "text": "00' KICK OFF!\n\nHERE WE GO!!!! https://t.co/nJ5brlu1kb",
+        "media": [
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HadrRigW0AA5xzI.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2136794510155759790"
+      },
+      {
+        "id": "2136790887745175942",
+        "createdAt": "2026-12-26T11:47:01.000Z",
+        "text": "🌲PRE-MATCH WARM UP🌲\n\n🥊BOXING DAY, MID DEVON DERBY! 🥊\n\n☁️Gloomy sky's but the Yellows are out in a bright and hopeful Christmas spirit to brighten the day.☁️\n\n😀3 points up for grabs! \n\n🕛Kick-off in just under 30minutes! https://t.co/FM9X502pO1",
+        "media": [
+          {
+            "type": "video",
+            "url": "https://pbs.twimg.com/amplify_video_thumb/2136789685288480768/img/bF_YU-3TN9TyLtRQ.jpg",
+            "alt": ""
+          },
+          {
+            "type": "video",
+            "url": "https://pbs.twimg.com/amplify_video_thumb/2136790038922899456/img/KHS1cP7eNdSBhdsZ.jpg",
+            "alt": ""
+          },
+          {
+            "type": "video",
+            "url": "https://pbs.twimg.com/amplify_video_thumb/2136790409846132736/img/v9MDb4REKP2UVE4Q.jpg",
+            "alt": ""
+          },
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/Hadn9UWXgAAHsXW.jpg",
+            "alt": ""
+          },
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/Hadn-jSXYAEJ1Gm.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2136790887745175942"
+      },
+      {
+        "id": "2136789247931683048",
+        "createdAt": "2026-12-26T11:40:30.000Z",
+        "text": "🌲PRE-MATCH WARM UP🌲\n\n🥊BOXING DAY, MID DEVON DERBY! 🥊\n\n☁️Gloomy sky's but the Yellows are out in a bright and hopeful Christmas spirit to brighten the day.☁️\n\n😀3 points up for GRABS! \n\n🕛Kick-off in just under 30minutes! https://t.co/OUJxJMsFoc",
+        "media": [
+          {
+            "type": "video",
+            "url": "https://pbs.twimg.com/amplify_video_thumb/2136788226819895296/img/XwGn64VxoqOMUVFt.jpg",
+            "alt": ""
+          },
+          {
+            "type": "video",
+            "url": "https://pbs.twimg.com/amplify_video_thumb/2136788426783330304/img/RW5RuJOD1eXYhPOG.jpg",
+            "alt": ""
+          },
+          {
+            "type": "video",
+            "url": "https://pbs.twimg.com/amplify_video_thumb/2136788685320314880/img/eeWXAaHgOGrAMPsP.jpg",
+            "alt": ""
+          },
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HadmeghWEAAu9Y0.jpg",
+            "alt": ""
+          },
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HadmfT5XAAAaSki.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2136789247931683048"
+      },
+      {
+        "id": "2136780802524684443",
+        "createdAt": "2026-12-26T11:06:57.000Z",
+        "text": "📝 𝗟𝗜𝗡𝗘𝗨𝗣 📝 \n\nYour Yellow Army for this afternoon’s battle 🤜\n\nThank you to Paul Orchard who is today’s match sponsor 🤝 \n\n#OneTivvy https://t.co/4VNJqqjfon",
+        "media": [
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/Hade0DsXoAEkKXk.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2136780802524684443"
+      },
+      {
+        "id": "2136769129990299929",
+        "createdAt": "2026-12-26T10:20:34.000Z",
+        "text": "⚽️ 𝗠𝗔𝗧𝗖𝗛𝗗𝗔𝗬 ⚽️ \n\nBoxing Day Derby. Here we go 🙌 \n\n🆚 Willand Rovers\n⏰ 12pm KO\n🏟️ Slee Blackwell Solicitors Stadium, Tiverton, EX16 6SG\n🎟️ £12 General Admission, £9 Concessions, £3 U16-18, Free for U16’s\n\nWe hope to see you here!\n\n#OneTivvy https://t.co/eYlqBfolr0",
+        "media": [
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HadUMnDXYAACcsn.jpg",
+            "alt": ""
+          }
+        ],
+        "url": "https://x.com/tivertontownfc/status/2136769129990299929"
+      }
+    ]
+  }
+}

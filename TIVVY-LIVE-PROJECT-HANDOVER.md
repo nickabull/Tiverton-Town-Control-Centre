@@ -2,7 +2,15 @@
 
 **Start here when resuming in a new chat.** This is the current status and restart point. The [detailed project history](live/PROJECT-HANDOVER.md) and the [original snapshot](https://github.com/nickabull/Tiverton-Town-Control-Centre/blob/a24b41065d21f11ab86b637013db23b8400bf6b7/TIVVY-LIVE-PROJECT-HANDOVER.md) preserve earlier decisions and evidence. The root `PROJECT-HANDOVER.md` covers the separate programme designer.
 
-**Checkpoint · 24 December 2026, UK**
+**Checkpoint · 26 December 2026, UK**
+
+## 26 December 2026 · Pre-match holding artwork and X team-sheet recognition
+
+- Nick requested the first page of the approved Willand slideshow in the empty TV panel, until the first genuine match posting. Extracted the exact opening Toby Stephens derby slide from the approved silent MP4 at 1 second, 1920×1080, noon text checked. Both TV variants use it only for the 26 Dec Willand fixture, retaining first-event latch and suppression for postponements, demo/replay and other fixtures. No fake posts, no change to countdown or collector. Wix image: https://static.wixstatic.com/media/8aa829_bf613736490e4ef88d14fb21dbe7fe29~mv2.jpg. Compatibility commit `eff488ae0270ae95eeb4fb413ea6a48a0f999023`, standard TV commit `b0914adca922f08dc466c1bc2ae37c40b2af0cf6`. Syntax and six test branches each passed including Slimbridge precedent. Pages run 51925232864 succeeded; fresh cache-busted compatibility page showed the full artwork and accurate live countdown. Wix club TV iframe serves the same page, but cached prior version still observed during initial checks. Physical TV/actual first post not yet verified.
+- As It Happens `tivvy-live-saturday-test.html` commit `32d1e5975290871bdf9f38583795215c810948fe`: pre-match official lineups now probed once per minute. When authentic dated club X posts explicitly announce the team (including stylised text or explicit media alt), show “Published on X” with linked original post and available artwork until the verified Southern League XI replaces it. Never infer player names from the image or assume an unrelated first post is lineup. Real archived Manor Farm, Slimbridge and Swindon examples, four negatives and explicit media metadata passed; public historical replay showed League verified team sheet precedence. GitHub Pages deployed; Wix iframe initially cached previous JS. Today’s real team post not yet received. Independent full inline syntax passed. Existing integration workflow fails unrelated Dec 5 manual Facebook test allowlist, unchanged. Recheck at 10:30 preflight and observe real transition.
+- Keep `/tv`, `/tivvy-live-as-it-happens` and overnight score retention unchanged. No issue 17 change, no replay insertion, no new fixture or commentary.
+
+
 
 ## 24 December 2026 · Club-domain verification and January rearrangement
 

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "checkedAt": "2026-12-26T17:01:32.665Z",
+  "checkedAt": "2026-12-26T20:38:49.725Z",
   "source": "Southern League public match API",
   "status": "ok",
   "matches": [
@@ -159,7 +159,7 @@
       "home": "Rushall Olympic",
       "away": "Stratford Town",
       "kickoff": "15:00",
-      "status": "SecondHalf",
+      "status": "FullTime",
       "homeScore": 2,
       "awayScore": 2,
       "competition": "premiercentral"
@@ -169,8 +169,8 @@
       "home": "Stourbridge FC",
       "away": "Bromsgrove Sporting",
       "kickoff": "15:00",
-      "status": "SecondHalf",
-      "homeScore": 0,
+      "status": "FullTime",
+      "homeScore": 1,
       "awayScore": 2,
       "competition": "premiercentral"
     },
@@ -239,7 +239,7 @@
       "home": "Yate Town FC",
       "away": "Bath City",
       "kickoff": "15:00",
-      "status": "SecondHalf",
+      "status": "FullTime",
       "homeScore": 1,
       "awayScore": 3,
       "competition": "premiersouth"
@@ -249,7 +249,7 @@
       "home": "Aylesbury United",
       "away": "Beaconsfield Town",
       "kickoff": "15:00",
-      "status": "SecondHalf",
+      "status": "FullTime",
       "homeScore": 0,
       "awayScore": 4,
       "competition": "onecentral"
@@ -279,7 +279,7 @@
       "home": "Bideford AFC",
       "away": "Barnstaple Town",
       "kickoff": "15:00",
-      "status": "HalfTime",
+      "status": "FullTime",
       "homeScore": 0,
       "awayScore": 2,
       "competition": "onesouth"
@@ -299,7 +299,7 @@
       "home": "Dorchester Town",
       "away": "Shaftesbury",
       "kickoff": "15:00",
-      "status": "SecondHalf",
+      "status": "FullTime",
       "homeScore": 1,
       "awayScore": 3,
       "competition": "onesouth"
@@ -329,7 +329,7 @@
       "home": "Sporting Club Inkberrow",
       "away": "Worcester Raiders",
       "kickoff": "15:00",
-      "status": "SecondHalf",
+      "status": "FullTime",
       "homeScore": 3,
       "awayScore": 2,
       "competition": "onesouth"
@@ -369,8 +369,8 @@
       "home": "Real Bedford",
       "away": "Hitchin Town",
       "kickoff": "15:30",
-      "status": "NotKickedOff",
-      "homeScore": 0,
+      "status": "FullTime",
+      "homeScore": 2,
       "awayScore": 0,
       "competition": "premiercentral"
     }

@@ -4,7 +4,7 @@
   "status": "FullTime",
   "verified": true,
   "source": "Southern League public API through Tivvy Live collector",
-  "sourceCheckedAt": "2026-12-26T14:48:25.657Z",
+  "sourceCheckedAt": "2026-12-26T14:58:55.163Z",
   "sourceMatchUrl": "https://www.southern-football-league.co.uk/match/6a5a1da9ce9ef452b61f45ea",
   "competition": "SLD1S",
   "home": "Tiverton Town",
@@ -19,132 +19,133 @@
   "incidents": {
     "goals": [
       {
+        "eventType": "GOAL",
         "minute": 11,
         "player": "Dan Koita",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 1,
           "away": 0
-        },
-        "eventType": "GOAL"
+        }
       },
       {
+        "eventType": "GOAL",
         "minute": 27,
         "player": "Bailey Jai Kempster",
         "teamId": "6a0adf9eda5d0d0847a02441",
         "score": {
           "home": 1,
           "away": 1
-        },
-        "eventType": "GOAL"
+        }
       },
       {
+        "eventType": "GOAL_FROM_PENALTY",
         "minute": 42,
         "player": "Bailey Jai Kempster",
         "teamId": "6a0adf9eda5d0d0847a02441",
         "score": {
           "home": 1,
           "away": 2
-        },
-        "eventType": "GOAL_FROM_PENALTY"
+        }
       },
       {
+        "eventType": "GOAL_FROM_PENALTY",
         "minute": 50,
         "player": "Owen Howe",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 2,
           "away": 2
-        },
-        "eventType": "GOAL_FROM_PENALTY"
+        }
       },
       {
+        "eventType": "GOAL",
         "minute": 90,
         "player": "Dan Koita",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 3,
           "away": 2
-        },
-        "eventType": "GOAL"
+        }
       }
     ],
     "yellowCards": [
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 10,
         "player": "Finley James Rooke",
         "teamId": "6a0adf9eda5d0d0847a02441",
         "score": {
           "home": 0,
           "away": 0
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 29,
         "player": "Owen Howe",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 1,
           "away": 1
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 48,
         "player": "Archie Reay",
         "teamId": "6a0adf9eda5d0d0847a02441",
         "score": {
           "home": 1,
           "away": 2
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "FIRST_YELLOW_CARD",
         "minute": 79,
         "player": "Calum Thomas",
         "teamId": "6a0adf9eda5d0d0847a02441",
         "score": {
           "home": 2,
           "away": 2
-        },
-        "eventType": "FIRST_YELLOW_CARD"
+        }
       }
     ],
     "redCards": [
       {
+        "eventType": "SECOND_YELLOW_CARD",
         "minute": 49,
         "player": "Finley James Rooke",
         "teamId": "6a0adf9eda5d0d0847a02441",
         "score": {
           "home": 1,
           "away": 2
-        },
-        "eventType": "SECOND_YELLOW_CARD"
+        }
       },
       {
+        "eventType": "RED_CARD",
         "minute": 80,
         "player": "Louie Slough",
         "teamId": "6a0adf9eda5d0d0847a02400",
         "score": {
           "home": 2,
           "away": 2
-        },
-        "eventType": "RED_CARD"
+        }
       },
       {
+        "eventType": "SECOND_YELLOW_CARD",
         "minute": 86,
         "player": "Calum Thomas",
         "teamId": "6a0adf9eda5d0d0847a02441",
         "score": {
           "home": 2,
           "away": 2
-        },
-        "eventType": "SECOND_YELLOW_CARD"
+        }
       }
     ],
     "substitutions": [
       {
+        "eventType": "SUBSTITUTION",
         "minute": 55,
         "player": "Preston Troy Dean Hopwood",
         "teamId": "6a0adf9eda5d0d0847a02441",
@@ -152,10 +153,10 @@
           "home": 2,
           "away": 2
         },
-        "eventType": "SUBSTITUTION",
         "off": "Harvey Francis Dorothy"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 67,
         "player": "Aiden Lee Horne",
         "teamId": "6a0adf9eda5d0d0847a02441",
@@ -163,10 +164,10 @@
           "home": 2,
           "away": 2
         },
-        "eventType": "SUBSTITUTION",
         "off": "Charlie Thomas Bateson"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 70,
         "player": "Ryan Richard Keates",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -174,10 +175,10 @@
           "home": 2,
           "away": 2
         },
-        "eventType": "SUBSTITUTION",
         "off": "Owen Howe"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 87,
         "player": "James Robert Richards",
         "teamId": "6a0adf9eda5d0d0847a02441",
@@ -185,10 +186,10 @@
           "home": 2,
           "away": 2
         },
-        "eventType": "SUBSTITUTION",
         "off": "Bailey Jai Kempster"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 92,
         "player": "Toby Stephens",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -196,10 +197,10 @@
           "home": 3,
           "away": 2
         },
-        "eventType": "SUBSTITUTION",
         "off": "Evander Marvin Grubb"
       },
       {
+        "eventType": "SUBSTITUTION",
         "minute": 94,
         "player": "Finn Roberts",
         "teamId": "6a0adf9eda5d0d0847a02400",
@@ -207,19 +208,278 @@
           "home": 3,
           "away": 2
         },
-        "eventType": "SUBSTITUTION",
         "off": "Louis Jagger Cane"
       }
     ],
     "other": []
   },
-  "lineupsVerified": false,
-  "starters": [],
-  "substitutes": [],
+  "lineupsVerified": true,
+  "starters": [
+    {
+      "name": "Louis Smith",
+      "number": 1,
+      "captain": false,
+      "position": "GK",
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Corey Koerner",
+      "number": 3,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Louie Slough",
+      "number": 4,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [
+        {
+          "type": "red_card",
+          "minute": "80"
+        }
+      ],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Matt Wood",
+      "number": 5,
+      "captain": true,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Dan Koita",
+      "number": 9,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 2,
+      "goalMinutes": [
+        "11",
+        "90"
+      ],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": [
+        {
+          "minute": "11",
+          "type": "normal"
+        },
+        {
+          "minute": "90",
+          "type": "normal"
+        }
+      ]
+    },
+    {
+      "name": "Louis Jagger Cane",
+      "number": 10,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "90+4",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Jacob Wellington",
+      "number": 11,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Jack Kennell",
+      "number": 14,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Evander Grubb",
+      "number": 18,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "90+2",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Owen Howe",
+      "number": 19,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "70",
+      "goalCount": 1,
+      "goalMinutes": [
+        "50"
+      ],
+      "sub": false,
+      "used": true,
+      "cards": [
+        {
+          "type": "first_yellow_card",
+          "minute": "29"
+        }
+      ],
+      "officialGoalEvents": [
+        {
+          "minute": "50",
+          "type": "penalty"
+        }
+      ]
+    },
+    {
+      "name": "Aaron Wellington",
+      "number": 21,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": false,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    }
+  ],
+  "substitutes": [
+    {
+      "name": "Mason Winter",
+      "number": 2,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": false,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Josh Bissett",
+      "number": 7,
+      "captain": false,
+      "position": null,
+      "onMinute": "",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": false,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Finn Roberts",
+      "number": 12,
+      "captain": false,
+      "position": null,
+      "onMinute": "90+4",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Toby Stephens",
+      "number": 15,
+      "captain": false,
+      "position": null,
+      "onMinute": "90+2",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    },
+    {
+      "name": "Ryan Keates",
+      "number": 30,
+      "captain": false,
+      "position": null,
+      "onMinute": "70",
+      "offMinute": "",
+      "goalCount": 0,
+      "goalMinutes": [],
+      "sub": true,
+      "used": true,
+      "cards": [],
+      "officialGoalEvents": []
+    }
+  ],
   "editorialReview": {
     "leagueTable": "Obtain verified season standings from Results Centre; do not infer from this one match",
     "resultsMatrix": "Import full season league fixture grid separately",
     "matchReport": "Await Darren's reviewed editorial copy",
     "programmeArtwork": "Never overwritten by this export"
-  }
+  },
+  "attendance": 632,
+  "referee": "Callum Waller",
+  "halfTime": "1-2",
+  "incidentSource": "https://www.southern-football-league.co.uk/match/6a5a1da9ce9ef452b61f45ea",
+  "verificationNotes": "Final score, attendance, referee, starting XI and bench verified from the official Southern League line-up supplied by the club editor. All goals, substitutions and cards corroborated by the official match API collector at 14:44 UTC. Stoppage-time substitution minutes retain the official displayed 90+ notation."
 }

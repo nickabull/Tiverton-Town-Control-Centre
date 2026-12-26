@@ -513,14 +513,21 @@ function openClubArtwork(src,alt,caption){
 function fitTimeline(){const root=$("events");root.classList.toggle("tight",root.scrollHeight>root.clientHeight+1)}
 let holdingFinished=false;
 function drawWaiting(root,message,status){
- const eligible=!holdingFinished&&!demoMode&&focusMinute===null&&date==="2026-12-12"&&
-  !!config.home&&matchday.sameFixture(config,{home:"Tiverton Town",away:"Slimbridge"})&&
+ const willand=date==="2026-12-26"&&!!config.home&&matchday.sameFixture(config,{home:"Tiverton Town",away:"Willand Rovers"});
+ const slimbridge=date==="2026-12-12"&&!!config.home&&matchday.sameFixture(config,{home:"Tiverton Town",away:"Slimbridge"});
+ const eligible=!holdingFinished&&!demoMode&&focusMinute===null&&(willand||slimbridge)&&
   !/full[ _-]*time|postponed|cancelled|abandoned/i.test(String(status||""));
  if(!eligible){root.appendChild(element("div","unknown",message));return}
  const holder=element("div","tv-holding-art"),frame=element("div","tv-holding-frame"),crop=element("div","tv-holding-crop");
  const artwork=element("img");
  artwork.alt="Tiverton Town v Slimbridge, Saturday 12 December, 3pm, Slee Blackwell Solicitors Stadium";
  artwork.onerror=function(){if(holder.parentNode===root)root.replaceChild(element("div","unknown",message),holder)};
+ if(willand){
+  artwork.alt="Mid Devon Derby: Tiverton Town v Willand Rovers, Saturday 26 December, 12 noon kick-off";
+  artwork.src="https://static.wixstatic.com/media/8aa829_bf613736490e4ef88d14fb21dbe7fe29~mv2.jpg";
+  artwork.style.maxWidth="100%";artwork.style.maxHeight="100%";artwork.style.width="auto";artwork.style.height="auto";
+  holder.appendChild(artwork);root.appendChild(holder);return;
+ }
  artwork.src="live/artwork/2026-12-12-slimbridge-holding.jpg";
  crop.appendChild(artwork);frame.appendChild(crop);holder.appendChild(frame);root.appendChild(holder);
 }

@@ -454,6 +454,28 @@ function timelineGroups(){
   if(club&&Number.isFinite(Date.parse(club.post.createdAt||"")))return Date.parse(club.post.createdAt)>intervalAt?2:0;
   return g.minute!==null&&g.minute>45?2:0;
  };
+ // Compare unnumbered media/club posts with the actual timed match events,
+ // not elapsed wall time (which includes the interval and stoppages).
+ const timed=displayGroups.filter(g=>g.minute!==null).map(g=>{
+  const incidents=g.items.filter(i=>i.kind==="incident").map(i=>Date.parse(i.event.createdAt||"")).filter(Number.isFinite);
+  const numbered=g.items.filter(i=>i.kind==="post"&&i.claimedMinute!==null).map(i=>Date.parse(i.post.createdAt||"")).filter(Number.isFinite);
+  const times=incidents.length?incidents:numbered;
+  return times.length?{order:g.order,stamp:Math.min(...times),phase:phaseRank(g)}:null;
+ }).filter(Boolean).sort((a,b)=>a.stamp-b.stamp);
+ const liveOrder=g=>{
+  if(!g.standalone||g.minute!==null)return g.order;
+  const club=g.items[0].post;
+  if(isHalfTimePost(club))return g.order;
+  const stamp=Date.parse(club.createdAt||"");
+  if(!Number.isFinite(stamp))return g.order;
+  const anchors=intervalAt===null?timed:timed.filter(a=>a.phase===phaseRank(g));
+  if(!anchors.length)return g.order;
+  const before=anchors.filter(a=>a.stamp<=stamp).pop();
+  const after=anchors.find(a=>a.stamp>stamp);
+  if(before&&after&&after.order>before.order)return before.order+(after.order-before.order)*(stamp-before.stamp)/(after.stamp-before.stamp);
+  if(before)return before.order+Math.min(.99,Math.max(.01,(stamp-before.stamp)/60000));
+  return after.order-Math.min(.99,Math.max(.01,(after.stamp-stamp)/60000));
+ };
  return displayGroups.sort((a,b)=>{
   const aDemo=a.items.some(i=>i.demo),bDemo=b.items.some(i=>i.demo);
   if(aDemo!==bDemo)return aDemo?-1:1;
@@ -462,7 +484,11 @@ function timelineGroups(){
    const bCore=b.minute!==null&&b.minute<=71&&b.minute>=31;
    if(aCore!==bCore)return aCore?-1:1;
   }
-  if(focusMinute===null&&!grubbReplay&&intervalAt!==null){const phaseDifference=phaseRank(b)-phaseRank(a);if(phaseDifference)return phaseDifference;}
+  if(focusMinute===null&&!grubbReplay){
+   if(intervalAt!==null){const phaseDifference=phaseRank(b)-phaseRank(a);if(phaseDifference)return phaseDifference;}
+   const difference=liveOrder(b)-liveOrder(a);if(difference)return difference;
+   if(a.standalone&&b.standalone)return Date.parse(b.items[0].post.createdAt)-Date.parse(a.items[0].post.createdAt);
+  }
   return (b.order??-1)-(a.order??-1);
  });
 }

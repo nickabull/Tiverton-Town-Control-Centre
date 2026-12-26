@@ -5,6 +5,7 @@ Never modify Darren's report copy, programme artwork or hand-crafted embeds.
 """
 import html
 import json
+import re
 from pathlib import Path
 
 SOURCE = Path("data")
@@ -27,8 +28,11 @@ def player_row(player):
     if player.get("captain"):
         bits.append('<span class="yellow">(C)</span>')
     for card in player.get("cards") or []:
-        icon = "🟥" if "red" in str(card.get("type", "")).lower() else "🟨"
-        bits.append('<span class="card">' + icon + " " + minute(card.get("minute")) + "</span>")
+        kind = str(card.get("type") or "").lower()
+        red = "red" in kind or "second_yellow" in kind
+        icon = "🟥" if red else "🟨"
+        colour = "card-red" if red else "card"
+        bits.append('<span class="' + colour + '">' + icon + " " + minute(card.get("minute")) + "</span>")
     for gm in player.get("goalMinutes") or []:
         pen = str(gm) in set(map(str, player.get("penaltyMinutes") or []))
         bits.append('<span class="goal">⚽ ' + minute(gm) + (" (pen)" if pen else "") + "</span>")
@@ -86,14 +90,23 @@ def render(data):
         opponent_goals = [g for g in goals if g.get("teamId") != tv_team_id]
     else:
         tivvy_goals, opponent_goals = [], goals
-    bookings = data["incidents"].get("yellowCards") or []
+    bookings = (data["incidents"].get("yellowCards") or []) + (data["incidents"].get("redCards") or [])
+    def card_minute(c):
+        match = re.fullmatch(r"(\d+)(?:\+(\d+))?", str(c.get("minute") or ""))
+        return (int(match.group(1)), int(match.group(2) or 0)) if match else (999, 0)
+    bookings.sort(key=card_minute)
     our_bookings = [c for c in bookings if tv_team_id and c.get("teamId") == tv_team_id]
     their_bookings = [c for c in bookings if tv_team_id and c.get("teamId") != tv_team_id]
     names = lambda xs: "".join(player_row(x) for x in xs)
     events = lambda xs: "".join(event_row(x) for x in xs) or '<li class="muted">None recorded</li>'
     def bookings_html(xs):
-        return "".join('<li>' + e(x.get("player")) + ' <span class="card">🟨 ' +
-                       minute(x.get("minute")) + "</span></li>" for x in xs) or '<li class="muted">None recorded</li>'
+        def booking_row(x):
+            kind = str(x.get("eventType") or "")
+            red = kind == "SECOND_YELLOW_CARD" or "RED_CARD" in kind
+            icon = "🟥" if red else "🟨"
+            colour = "card-red" if red else "card"
+            return '<li>' + e(x.get("player")) + ' <span class="' + colour + '">' + icon + " " + minute(x.get("minute")) + "</span></li>"
+        return "".join(booking_row(x) for x in xs) or '<li class="muted">None recorded</li>'
     venue = "Home" if data["home"] == TIVVY else "Away"
     source = data.get("source", "verified match record")
     return f"""<!doctype html>
@@ -107,7 +120,7 @@ main{{padding:32px 38px;max-width:1100px;margin:auto}}.eyebrow,h2,.score,.cta{{f
 .score strong{{color:#ed334c}}hr{{border:0;border-top:1px solid #555;margin:0 0 30px}}
 .columns{{display:grid;grid-template-columns:1fr 1fr;gap:36px}}h2{{font-size:clamp(27px,3vw,38px);line-height:1.17;margin:6px 0 20px}}
 ul{{list-style:none;padding:0;margin:0 0 32px}}li{{margin:0 0 17px}}.yellow{{color:#ffda00}}
-.goal{{color:#69aaff}}.card{{color:#ffc16e}}.on{{color:#57e0ad}}.off{{color:#fa6b80}}.muted{{color:#aaa}}
+.goal{{color:#69aaff}}.card{{color:#ffc16e}}.card-red{{color:#fa6b80}}.on{{color:#57e0ad}}.off{{color:#fa6b80}}.muted{{color:#aaa}}
 .cta{{display:block;background:#ffda00;color:#111;text-align:center;padding:18px 10px;text-decoration:none;font-size:27px}}
 .replay{{border-top:1px solid #555;padding:18px 0 20px;margin-top:14px}}
 .replay summary{{font:700 27px Antonio,Impact,'Arial Narrow',sans-serif;color:#ffda00;cursor:pointer}}

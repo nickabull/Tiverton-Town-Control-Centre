@@ -1,38 +1,221 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tiverton Town 3–2 Willand Rovers | Tivvy match facts</title>
-<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}body{background:#242424;color:#fff;font:18px/1.55 Arial,Helvetica,sans-serif;margin:0}
-main{padding:32px 38px;max-width:1100px;margin:auto}.eyebrow,h2,.score,.cta{font-family:Antonio,Impact,'Arial Narrow',sans-serif;text-transform:uppercase;font-weight:700}
-.eyebrow,h2{color:#ffda00}.eyebrow{font-size:clamp(18px,2.2vw,25px)}.score{font-size:clamp(30px,4.5vw,58px);line-height:1.12;margin:20px 0 30px}
-.score strong{color:#ed334c}hr{border:0;border-top:1px solid #555;margin:0 0 30px}
-.columns{display:grid;grid-template-columns:1fr 1fr;gap:36px}h2{font-size:clamp(27px,3vw,38px);line-height:1.17;margin:6px 0 20px}
-ul{list-style:none;padding:0;margin:0 0 32px}li{margin:0 0 17px}.yellow{color:#ffda00}
-.goal{color:#69aaff}.card{color:#ffc16e}.card-red{color:#fa6b80}.on{color:#57e0ad}.off{color:#fa6b80}.muted{color:#aaa}
-.cta{display:block;background:#ffda00;color:#111;text-align:center;padding:18px 10px;text-decoration:none;font-size:27px}
-.replay{border-top:1px solid #555;padding:18px 0 20px;margin-top:14px}
-.replay summary{font:700 27px Antonio,Impact,'Arial Narrow',sans-serif;color:#ffda00;cursor:pointer}
-.replay p{font-size:16px;color:#ddd;margin:8px 0 16px}
-.replay-link{font-size:22px;border-radius:2px}
-.source{font-size:12px;color:#bbb;margin-top:15px}
-@media(max-width:620px){main{padding:23px 21px}.columns{grid-template-columns:1fr;gap:0}li{margin-bottom:13px}}
-</style></head><body><main>
-<div class="eyebrow">26 Dec 2026 · Home · Southern League Div 1 South</div>
-<div class="score">Tiverton Town <strong>3 – 2</strong> Willand Rovers</div><hr>
-<div class="columns"><section><h2>Starting XI</h2><ul><li>Louis Smith <span class="yellow">🧤 GK</span></li><li>Corey Koerner</li><li>Louie Slough <span class="card-red">🟥 80'</span></li><li>Matt Wood <span class="yellow">(C)</span></li><li>Dan Koita <span class="goal">⚽ 11'</span> <span class="goal">⚽ 90'</span></li><li>Louis Jagger Cane <span class="off">▼ off 90+4'</span></li><li>Jacob Wellington</li><li>Jack Kennell</li><li>Evander Grubb <span class="off">▼ off 90+2'</span></li><li>Owen Howe <span class="card">🟨 29'</span> <span class="goal">⚽ 50'</span> <span class="off">▼ off 70'</span></li><li>Aaron Wellington</li></ul></section>
-<section><h2>Substitutes</h2><ul><li>Mason Winter</li><li>Josh Bissett</li><li>Finn Roberts <span class="on">▲ on 90+4'</span></li><li>Toby Stephens <span class="on">▲ on 90+2'</span></li><li>Ryan Keates <span class="on">▲ on 70'</span></li></ul>
-<h2>Tiverton goal scorers</h2><ul><li>Dan Koita <span class="goal">⚽ 11'</span></li><li>Owen Howe <span class="goal">⚽ 50' (pen)</span></li><li>Dan Koita <span class="goal">⚽ 90'</span></li></ul>
-<h2>Opposition goal scorers</h2><ul><li>Bailey Jai Kempster <span class="goal">⚽ 27'</span></li><li>Bailey Jai Kempster <span class="goal">⚽ 42' (pen)</span></li></ul>
-<h2>Tiverton disciplinary</h2><ul><li>Owen Howe <span class="card">🟨 29'</span></li><li>Louie Slough <span class="card-red">🟥 80'</span></li></ul>
-<h2>Willand Rovers disciplinary</h2><ul><li>Finley James Rooke <span class="card">🟨 10'</span></li><li>Archie Reay <span class="card">🟨 48'</span></li><li>Finley James Rooke <span class="card-red">🟥 49'</span></li><li>Calum Thomas <span class="card">🟨 79'</span></li><li>Calum Thomas <span class="card-red">🟥 86'</span></li></ul>
-</section></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiverton Town 3–2 Willand Rovers | Tivvy match facts</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Antonio:wght@700&display=swap');
+html,body{margin:0}
+#tivvy-match-facts,#tivvy-match-facts *{box-sizing:border-box}
+#tivvy-match-facts{--gold:#f6d804;--red:#ff6c77;--green:#59e89d;--blue:#77ccff;background:var(--gold);padding:7px 5px 15px 10px;color:#fff;font:14px/1.55 Arial,sans-serif}
+#tivvy-match-facts .card{background:#242222;padding:17px 16px 24px}
+#tivvy-match-facts .crests{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+#tivvy-match-facts .crests img{width:40px;height:40px;object-fit:contain}
+#tivvy-match-facts .fixture{margin:0 0 6px;color:var(--gold);font-size:13px;font-weight:800}
+#tivvy-match-facts h1{margin:0 0 4px;font:normal clamp(26px,4.8vw,34px)/1.24 Anton,Impact,'Arial Narrow',sans-serif}
+#tivvy-match-facts .meta{margin:0;padding-bottom:1px;border-bottom:1px solid #595450;font-size:15px}
+#tivvy-match-facts .columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:12px}
+#tivvy-match-facts h2{margin:0 0 8px;color:var(--gold);font-size:18px;font-weight:900;text-transform:uppercase}
+#tivvy-match-facts h3{margin:12px 0 6px;color:var(--gold);font-size:15px;font-weight:900;text-transform:uppercase}
+#tivvy-match-facts ul{list-style:none;margin:0;padding:0}
+#tivvy-match-facts li{padding:3px 0}
+#tivvy-match-facts .scorers{margin:4px 0 6px}
+#tivvy-match-facts .off,#tivvy-match-facts .score{color:var(--red)}
+#tivvy-match-facts .on{color:var(--green)}
+#tivvy-match-facts .goal{color:var(--blue)}
+#tivvy-match-facts .gold{color:var(--gold)}
+#tivvy-match-facts .buttons{display:flex;gap:8px;flex-wrap:wrap;margin:27px 0 11px}
+#tivvy-match-facts a.button{display:inline-block;padding:10px 12px;border:1px solid #766f68;color:#fff;text-decoration:none;font-weight:800}
+#tivvy-match-facts a.primary{background:var(--gold);border-color:var(--gold);color:#171510}
+#tivvy-match-facts a:focus-visible,#tivvy-match-facts summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#tivvy-match-facts details{border-top:1px solid #595450;padding:12px 2px 0}
+#tivvy-match-facts summary{cursor:pointer;font-weight:800}
+#tivvy-match-facts summary::marker{color:var(--gold)}
+#tivvy-match-facts .timeline{margin:8px 0 0 14px}
+@media(max-width:480px){#tivvy-match-facts .columns{grid-template-columns:1fr;gap:15px}#tivvy-match-facts .card{padding:15px 13px 20px}#tivvy-match-facts .buttons{margin-top:18px}}
+#tivvy-match-facts .source-x{color:#ddbcff;font-size:12px;white-space:nowrap}
+#tivvy-match-facts .timeline li{padding:5px 0}
+#tivvy-match-facts .ahi-stage{background:#222325;border:1px solid #4b4b4b;padding:12px;margin:0 0 16px;max-height:min(610px,125vw);overflow:auto;overscroll-behavior:contain;scrollbar-color:#7c7768 #222325}
+#tivvy-match-facts .ahi-head{display:flex;align-items:start;justify-content:space-between;gap:12px}
+#tivvy-match-facts .ahi-head h2{margin:0;font:700 clamp(22px,4.5vw,31px)/1.15 Antonio,Anton,Arial,sans-serif}
+#tivvy-match-facts .ahi-head span{font-weight:700;color:#eee;font-size:11px;text-align:right}
+#tivvy-match-facts .ahi-score{display:flex;align-items:center;justify-content:center;gap:8px;margin:5px 0 13px;padding:8px 0 13px;border-bottom:1px solid #505050;text-align:center;font:700 clamp(14px,3vw,21px)/1.25 Antonio,Anton,Arial,sans-serif}
+#tivvy-match-facts .ahi-score b,#tivvy-match-facts .ahi-minute{background:#ffdb00;color:#161616;padding:5px;white-space:nowrap;text-align:center}
+#tivvy-match-facts .ahi-events{border-left:2px solid #ffdb00;margin:0 0 12px 6px;padding:0 0 0 12px}
+#tivvy-match-facts .ahi-event{display:grid;grid-template-columns:48px minmax(0,1fr);gap:9px;position:relative;margin:0 0 9px}
+#tivvy-match-facts .ahi-event::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffdb00;position:absolute;left:-17px;top:12px}
+#tivvy-match-facts .ahi-minute{align-self:start;font:700 16px/1.4 Antonio,Anton,Arial,sans-serif}
+#tivvy-match-facts .ahi-card{--feed:#64e5a2;min-width:0;padding:8px 10px 9px;background:#171819;border:1px solid #494949;border-left:3px solid var(--feed);overflow-wrap:anywhere}
+#tivvy-match-facts .ahi-fb{--feed:#74bdff}#tivvy-match-facts .ahi-x{--feed:#d3aaff}#tivvy-match-facts .ahi-feed{color:var(--feed);font:700 16px/1.25 Antonio,Anton,Arial,sans-serif;margin-bottom:4px}
+#tivvy-match-facts .ahi-card .ahi-team,#tivvy-match-facts .ahi-card time{color:#d8dadb;font-size:12px}#tivvy-match-facts .ahi-card time{display:block;margin-top:5px}
+#tivvy-match-facts .ahi-post{white-space:pre-line;margin-top:4px}#tivvy-match-facts .ahi-link{color:var(--feed);font-weight:700;font-size:12px}
+@media(max-width:420px){#tivvy-match-facts .ahi-event{grid-template-columns:38px minmax(0,1fr);gap:6px}.ahi-minute{font-size:13px}.ahi-card{padding:7px}.ahi-stage{padding:9px}.ahi-feed{font-size:14px}}
+#tivvy-match-facts .ahi-stage{margin-top:10px}
+#tivvy-match-facts .ahi-events{list-style:none}
+#tivvy-match-facts .ahi-event{padding:0!important}
+#tivvy-match-facts .ahi-card p{margin:0 0 4px}
+#tivvy-match-facts .ahi-card .ahi-post{margin:4px 0}
+#tivvy-match-facts .ahi-card .ahi-booking{color:#ffdb00;font-weight:800}
+#tivvy-match-facts .ahi-card a:focus-visible{outline:2px solid #77ccff;outline-offset:3px}
+#tivvy-match-facts .ahi-stage .muted{margin:0;color:#d8dadb;font-size:12px}
 
+#tivvy-match-facts .ahi-stage{border-top:4px solid #ffdb00;padding:18px 16px;background:#222325}
+#tivvy-match-facts .ahi-head{align-items:baseline}
+#tivvy-match-facts .ahi-score{gap:10px;padding-bottom:14px}
+#tivvy-match-facts .ahi-score img{width:42px;height:42px;object-fit:contain}
+#tivvy-match-facts .ahi-score b{font-size:clamp(19px,4vw,29px);padding:7px 9px}
+#tivvy-match-facts .ahi-minute{font-size:22px}
+#tivvy-match-facts .ahi-card{padding:9px 12px;background:#151718}
+#tivvy-match-facts .ahi-x{background:#1a171f}
+#tivvy-match-facts .ahi-feed{font-size:clamp(16px,2.7vw,21px);text-transform:uppercase}
+#tivvy-match-facts .ahi-card time{margin:4px 0 10px}
+#tivvy-match-facts .ahi-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:9px}
+#tivvy-match-facts details.ahi-full{border:0;padding:0;max-width:100%}
+#tivvy-match-facts .ahi-full summary{display:inline-block;border:1px solid var(--feed);background:#34283e;color:#e6cbff;padding:5px 8px;font:700 14px/1.5 Antonio,Arial,sans-serif}
+#tivvy-match-facts .ahi-full summary::after{content:" ▼"}
+#tivvy-match-facts .ahi-full[open] summary::after{content:" ▲"}
+#tivvy-match-facts .ahi-full p{white-space:pre-line;margin-top:8px}
+@media(max-width:480px){#tivvy-match-facts .ahi-stage{padding:12px 8px}#tivvy-match-facts .ahi-score img{width:26px;height:26px}#tivvy-match-facts .ahi-score{gap:5px}#tivvy-match-facts .ahi-minute{font-size:16px}#tivvy-match-facts .ahi-card{padding:7px}}
 
-<details class="replay"><summary>AS IT HAPPENED · MATCH TIMELINE</summary>
-<p>Replay verified Southern League incidents alongside any preserved, attributed matchday commentary.</p>
-<a class="cta replay-link" href="https://nickabull.github.io/Tiverton-Town-Control-Centre/match-replays/2026-12-26.html" target="_blank" rel="noopener noreferrer">EXPLORE THE FULL MATCH TIMELINE ↗</a>
-</details>
-<a class="cta" href="https://www.tivertontownfc.uk/match-centre" target="_blank" rel="noopener">Open the full match centre ↗</a>
-<p class="source">Match facts: Southern League public API through Tivvy Live collector · Checked 2026-12-26T14:58:55.163Z</p>
-</main></body></html>
+#tivvy-match-facts .ahi-card img{display:block;max-width:100%;height:auto;margin:8px 0}
+#tivvy-match-facts .ahi-card.ahi-x .ahi-post{white-space:pre-line}
+</style></head><body><section id="tivvy-match-facts" aria-label="Tiverton Town versus Willand Rovers match summary"><div class="card"><div class="crests"><img src="https://static.wixstatic.com/media/8aa829_88bbff928f6b42f49eba4aef6c32fcb2~mv2.png" alt="Tiverton Town crest" width="40" height="40"><img src="https://static.wixstatic.com/media/8aa829_d3c15347e48c4200a3118dda1ac54a04~mv2.png" alt="Willand Rovers crest" width="40" height="40"></div><p class="fixture">Sat 26 Dec 2026 · Home · Southern League Division One South · 12:00</p><h1>Tiverton Town <span class="score">3</span>–2 Willand Rovers</h1><p class="meta"><strong>Full time</strong> · HT 1–2 · Attendance 632 · Referee Callum Waller</p><div class="columns"><div><h2>Starting XI</h2><ul><li>Louis Smith <b class="gold">🧤 GK</b></li><li>Corey Koerner</li><li>Louie Slough <b class="off" aria-label="Sent off at 80 minutes">■ 80′</b></li><li>Matt Wood <b class="gold">(C)</b></li><li>Dan Koita ⚽ <b class="goal">11′</b> ⚽ <b class="goal">90′</b></li><li>Louis Jagger Cane <b class="off">▼ off 90+4′</b></li><li>Jacob Wellington</li><li>Jack Kennell</li><li>Evander Grubb <b class="off">▼ off 90+2′</b></li><li>Owen Howe ⚽ <b class="goal">50′ (pen)</b> <b class="gold" aria-label="Booked at 29 minutes">■ 29′</b> <b class="off">▼ off 70′</b></li><li>Aaron Wellington</li></ul></div><div><h2>Substitutes</h2><ul><li>Mason Winter <span>· unused</span></li><li>Josh Bissett <span>· unused</span></li><li>Finn Roberts <b class="on">▲ on 90+4′</b></li><li>Toby Stephens <b class="on">▲ on 90+2′</b></li><li>Ryan Keates <b class="on">▲ on 70′</b></li></ul><h3>Goalscorers</h3><p class="scorers"><strong>Tiverton:</strong> ⚽ Dan Koita <b class="goal">11′</b>, Owen Howe <b class="goal">50′ (pen)</b>, Dan Koita <b class="goal">90′</b></p><p class="scorers"><strong>Willand Rovers:</strong> ⚽ Bailey Kempster <b class="goal">27′</b>, Bailey Kempster <b class="goal">42′ (pen)</b></p></div></div><div class="buttons"><a class="button primary" href="https://www.tivertontownfc.uk/match-centre" target="_blank" rel="noopener">Open full Match Centre ↗</a><a class="button" href="https://slc-www.southern-football-league.co.uk/match/6a5a1da9ce9ef452b61f45ea" target="_blank" rel="noopener">Official match record ↗</a></div><details class="ahi"><summary>Explore the full match timeline</summary><div class="ahi-stage" role="region" tabindex="0" aria-label="As It Happened, latest first"><div class="ahi-head"><h2>AS IT HAPPENED</h2><span>FULL TIME · LATEST FIRST</span></div><div class="ahi-score"><img src="https://static.wixstatic.com/media/8aa829_88bbff928f6b42f49eba4aef6c32fcb2~mv2.png" alt="Tiverton Town crest" width="40" height="40"> <span>Tiverton Town</span> <b>3–2</b> <span>Willand Rovers</span> <img src="https://static.wixstatic.com/media/8aa829_d3c15347e48c4200a3118dda1ac54a04~mv2.png" alt="Willand Rovers crest" width="40" height="40"></div><ol class="ahi-events"><li class="ahi-event"><span class="ahi-minute">FT</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T14:01:43.000Z">26/12/2026, 14:01:43</time><p class="ahi-post">Full time here at an absolute soaking Slee Blackwell Solicitors Stadium and we are VICTORIOUS!!!!
+
+Boxing Day Derby. 3 Red Cards. 5 goals. Koita last minute derby day winner AGAIN. Definition of Box Office 🍿
+
+What an absolute cracking game! 💛 https://t.co/29qQtCqZLI</p><img loading="lazy" src="https://pbs.twimg.com/media/HaeGL9-WUAET6pd.jpg" alt="Original club matchday graphic"><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136824785992626611" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">90+4′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Tiverton Town</b></p><p class="on"><b>⇅ SUBSTITUTION</b></p><p class="on"><b>▲ ON · Finn Roberts</b></p><p class="off"><b>▼ OFF · Louis Jagger Cane</b></p></div></li><li class="ahi-event"><span class="ahi-minute">90+3′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T13:52:34.000Z">26/12/2026, 13:52:34</time><p class="ahi-post">90+3 WHAT A SAVE!!! 🧤</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>90+3 WHAT A SAVE!!! 🧤
+
+Smith with an absolute fantastic save! Sliding away from the ball, he still manages to fly down to his right and gather the ball!
+
+🟡TIVVY⚫️ 3-2 🟢 @WillandRovers🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136822481230975014" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">90+2′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Tiverton Town</b></p><p class="on"><b>⇅ SUBSTITUTION</b></p><p class="on"><b>▲ ON · Toby Stephens</b></p><p class="off"><b>▼ OFF · Evander Grubb</b></p></div></li><li class="ahi-event"><span class="ahi-minute">90+1′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T13:50:08.000Z">26/12/2026, 13:50:08</time><p class="ahi-post">90+1&#x27; ABSOLUTE SCENES!!!! KOOOOITTTAAAA</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>90+1&#x27; ABSOLUTE SCENES!!!! KOOOOITTTAAAA
+
+Koita has bagged his brace after an absolute scramble! Come on!!!¡
+
+🟡TIVVY⚫️ 3-2 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136821867562340561" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">90′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T13:47:09.000Z">26/12/2026, 13:47:09</time><p class="ahi-post">90&#x27; </p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>90&#x27; 
+
+The referee has indicated a minimum of 5 additonal minutes
+
+🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136821116995870768" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">90′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Tiverton Town</b></p><p class="goal"><b>⚽ GOAL</b> · Dan Koita · 3–2</p></div></li><li class="ahi-event"><span class="ahi-minute">87′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Willand Rovers</b></p><p class="on"><b>⇅ SUBSTITUTION</b></p><p class="on"><b>▲ ON · James Richards</b></p><p class="off"><b>▼ OFF · Bailey Kempster</b></p></div></li><li class="ahi-event"><span class="ahi-minute">86′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T13:44:35.000Z">26/12/2026, 13:44:35</time><p class="ahi-post">86&#x27; 🟥 Red card</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>86&#x27; 🟥 Red card
+
+Thomas has now been given his marching orders after he brings down Keates.
+
+Willand down to 9
+
+🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136820474499809338" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">86′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Willand Rovers</b></p><p><b class="off">■ RED CARD</b> · Calum Thomas</p></div></li><li class="ahi-event"><span class="ahi-minute">81′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T13:39:31.000Z">26/12/2026, 13:39:31</time><p class="ahi-post">81&#x27; 🟥 Red Card</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>81&#x27; 🟥 Red Card
+
+Slough has been given his marching orders after a tangle of legs with Horne. 
+
+Willand with a dangerous free kick.
+
+Free kick taken and sails over the bar.
+
+🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136819196784730136" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">80′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Tiverton Town</b></p><p><b class="off">■ RED CARD</b> · Louie Slough</p></div></li><li class="ahi-event"><span class="ahi-minute">79′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Willand Rovers</b></p><p><b class="ahi-booking">■ YELLOW CARD</b> · Calum Thomas</p></div></li><li class="ahi-event"><span class="ahi-minute">75′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T13:33:06.000Z">26/12/2026, 13:33:06</time><p class="ahi-post">75&#x27; 🟨Booking</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>75&#x27; 🟨Booking
+
+The Willand manager has had his name taken after his protest. 
+
+🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136817580820119625" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">70′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T13:28:07.000Z">26/12/2026, 13:28:07</time><p class="ahi-post">70&#x27; Substitution </p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>70&#x27; Substitution 
+
+↩️No.19 Howe
+↪️No.30 Keates
+
+🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136816327117422644" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">70′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Tiverton Town</b></p><p class="on"><b>⇅ SUBSTITUTION</b></p><p class="on"><b>▲ ON · Ryan Keates</b></p><p class="off"><b>▼ OFF · Owen Howe</b></p></div></li><li class="ahi-event"><span class="ahi-minute">68′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T13:25:27.000Z">26/12/2026, 13:25:27</time><p class="ahi-post">68&#x27;</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>68&#x27;
+
+A mixed reaction from the spectators as Horne enters the field of play. 
+
+🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136815656158773344" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">67′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Willand Rovers</b></p><p class="on"><b>⇅ SUBSTITUTION</b></p><p class="on"><b>▲ ON · Aiden Horne</b></p><p class="off"><b>▼ OFF · Charlie Bateson</b></p></div></li><li class="ahi-event"><span class="ahi-minute">59′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T13:17:32.000Z">26/12/2026, 13:17:32</time><p class="ahi-post">59&#x27;</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>59&#x27;
+
+Tivvy certainly piling on the pressure. It&#x27;s just been attack after attack! 
+
+Pitch has become a new version of strictly come dancing, players sliding everyone.
+
+🟡TIVVY⚫️ 2-2 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136813663046517171" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">55′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Willand Rovers</b></p><p class="on"><b>⇅ SUBSTITUTION</b></p><p class="on"><b>▲ ON · Preston Hopwood</b></p><p class="off"><b>▼ OFF · Harvey Dorothy</b></p></div></li><li class="ahi-event"><span class="ahi-minute">52′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T13:10:22.000Z">26/12/2026, 13:10:22</time><p class="ahi-post">52&#x27; HOOWWEEEE!</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>52&#x27; HOOWWEEEE!
+
+Howe equalises from the spot! Come on!!! 💛
+
+🟡TIVVY⚫️ 2-2 🟢 @WillandRovers🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 | https://t.co/E8AQ4KrGEq</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136811862763184195" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">50′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T13:07:03.000Z">26/12/2026, 13:07:03</time><p class="ahi-post">50&#x27; 🟥 RED CARD.</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>50&#x27; 🟥 RED CARD.
+
+ROOKE has been given his marching orders and concedes a penalty 
+
+🟡TIVVY⚫️ 1-2 🟢 @WillandRovers
+🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136811025038987572" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">50′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Tiverton Town</b></p><p class="goal"><b>⚽ GOAL (PEN)</b> · Owen Howe · 2–2</p></div></li><li class="ahi-event"><span class="ahi-minute">49′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Willand Rovers</b></p><p><b class="off">■ RED CARD</b> · Finley Rooke</p></div></li><li class="ahi-event"><span class="ahi-minute">48′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Willand Rovers</b></p><p><b class="ahi-booking">■ YELLOW CARD</b> · Archie Reay</p></div></li><li class="ahi-event"><span class="ahi-minute">45′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T13:02:08.000Z">26/12/2026, 13:02:08</time><p class="ahi-post">45&#x27; SECOND HALF KICK OFF!</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>45&#x27; SECOND HALF KICK OFF!
+
+Here we go for the second half!
+
+Come on you Yellows! 💛
+
+🟡TIVVY⚫️ 1-2 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136809788168163349" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">HT</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T12:52:33.000Z">26/12/2026, 12:52:33</time><p class="ahi-post">Half-time here at an all of a sudden very wet and windy Slee Blackwell Solicitors Stadium. The visitors with the lead but Tivvy certainly not out of this. 💛</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>Half-time here at an all of a sudden very wet and windy Slee Blackwell Solicitors Stadium. The visitors with the lead but Tivvy certainly not out of this. 💛
+
+All to play for in the second half 💛
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 | https://t.co/PqKKCXuDUF</p><img loading="lazy" src="https://pbs.twimg.com/media/Had2-5JXgAAkFMm.jpg" alt="Original club matchday graphic"></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136807378544652605" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">45′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T12:48:19.000Z">26/12/2026, 12:48:19</time><p class="ahi-post">45&#x27; </p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>45&#x27; 
+
+My word, the Heavens really have opened. As we are approach the half-time mark. 
+
+The referee has indicated a minimum of 2 additional minutes
+
+🟡TIVVY⚫️ 1-2 🟢 @WillandRovers🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136806313866793195" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">43′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T12:44:42.000Z">26/12/2026, 12:44:42</time><p class="ahi-post">43&#x27; Goal</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>43&#x27; Goal
+
+The visitors are awarded a penalty and Kempster tucks the ball home.
+
+🟡TIVVY⚫️ 1-2 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136805404348711202" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">42′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Willand Rovers</b></p><p class="goal"><b>⚽ GOAL (PEN)</b> · Bailey Kempster · 1–2</p></div></li><li class="ahi-event"><span class="ahi-minute">37′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T12:39:19.000Z">26/12/2026, 12:39:19</time><p class="ahi-post">37&#x27; CHANCE!</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>37&#x27; CHANCE!
+
+It&#x27;s another chance for J.Wellington as an absolute scramble around the penalty spot eventually finds Wellington. Low driven shot towards the far corner and only just wide!
+
+🟡TIVVY⚫️ 1-1 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136804046082080812" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">30′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T12:31:39.000Z">26/12/2026, 12:31:39</time><p class="ahi-post">30&#x27; 🟨Booking</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>30&#x27; 🟨Booking
+
+Howe enters the Referee&#x27;s note book after a cruncher of a challenge. 
+
+🟡TIVVY⚫️ 1-1 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136802118396698782" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">29′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Tiverton Town</b></p><p><b class="ahi-booking">■ YELLOW CARD</b> · Owen Howe</p></div></li><li class="ahi-event"><span class="ahi-minute">28′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T12:30:39.000Z">26/12/2026, 12:30:39</time><p class="ahi-post">28&#x27; Goal</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>28&#x27; Goal
+
+Former Yellows player Kempster has equalised after a brilliant through ball is played to him, rounds Smith and fires into the far corner. 
+
+🟡TIVVY⚫️ 1-1 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel | @SouthernLeague1 |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136801866612605223" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">27′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Willand Rovers</b></p><p class="goal"><b>⚽ GOAL</b> · Bailey Kempster · 1–1</p></div></li><li class="ahi-event"><span class="ahi-minute">25′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T12:27:58.000Z">26/12/2026, 12:27:58</time><p class="ahi-post">25&#x27; </p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>25&#x27; 
+
+As the rain starts to come down on a brilliant start for a Mid-Devon Derby. Play has been end-to-end, Willand has had chances but not been clinical. Kennell has been superb in the right-back position so far. 
+
+🟡TIVVY⚫️ 1-0 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell |</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136801192055321045" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">15′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T12:17:33.000Z">26/12/2026, 12:17:33</time><p class="ahi-post">15&#x27; CHANCE!</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>15&#x27; CHANCE!
+
+It&#x27;s a lovely chance for J.Wellington as some superb play down the right side gets fired into the six yard box. Wellington couldn&#x27;t quite sort his feet out and the ball ricochets off him and away from goal.
+
+🟡TIVVY⚫️ 1-0 🟢 @WillandRovers 🟢
+
+|#OneTivvy|</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136798570632118421" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">12′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T12:17:57.000Z">26/12/2026, 12:17:57</time><p class="ahi-post">12&#x27; KKOOOIITTTTTTAAAAAA!!!!!!</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>12&#x27; KKOOOIITTTTTTAAAAAA!!!!!!
+
+Here we go! Koita has opened the scoring with a superb low driven shot into the far corner. Grubb with a lovely spin and a lay off to create the goal. 
+
+🟡Tivvy⚫️ 1-0 🟢 @WillandRovers 🟢
+
+|#OneTivvy| @sleeblackwell | @DiamondTiverton | @VX3apparel</p></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136798669810610384" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li><li class="ahi-event"><span class="ahi-minute">11′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Tiverton Town</b></p><p class="goal"><b>⚽ GOAL</b> · Dan Koita · 1–0</p></div></li><li class="ahi-event"><span class="ahi-minute">10′</span><div class="ahi-card ahi-sl"><div class="ahi-feed">Southern League · Official data</div><p class="ahi-team"><b>Willand Rovers</b></p><p><b class="ahi-booking">■ YELLOW CARD</b> · Finley Rooke</p></div></li><li class="ahi-event"><span class="ahi-minute">00′</span><div class="ahi-card ahi-x"><div class="ahi-feed">𝕏 · Tiverton Town FC · Official club post</div><time datetime="2026-12-26T12:01:25.000Z">26/12/2026, 12:01:25</time><p class="ahi-post">00&#x27; KICK OFF!</p><div class="ahi-actions"><details class="ahi-full"><summary>READ FULL POST</summary><p>00&#x27; KICK OFF!
+
+HERE WE GO!!!! https://t.co/nJ5brlu1kb</p><img loading="lazy" src="https://pbs.twimg.com/media/HadrRigW0AA5xzI.jpg" alt="Original club matchday graphic"></details></div><a class="ahi-link" href="https://x.com/tivertontownfc/status/2136794510155759790" target="_blank" rel="noopener noreferrer">OPEN ON X ↗</a></div></li></ol></div></details></div></section></body></html>

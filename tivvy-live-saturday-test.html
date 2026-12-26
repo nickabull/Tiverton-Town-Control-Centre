@@ -478,14 +478,18 @@ async function grab(file){
 // Explicit club line-up announcements are published artwork, not verified player names.
 function publishedTeamPost(posts,date,kickoff){
  const tidy=t=>String(t||"").normalize("NFKC").toLowerCase().replace(/https?:\/\/\S+/g," ").replace(/[’‘]/g,"'").replace(/\s+/g," ").trim();
- const announcement=t=>/\b(?:here(?:'s| is) (?:how we line[ -]?up|our (?:team|line[ -]?up|starting xi))|how we line[ -]?up|the line[ -]?up|our (?:starting xi|line[ -]?up|team sheet)|today's (?:starting xi|line[ -]?up|team sheet)|starting xi|team sheet|team news)\b/.test(t)
+ const announcement=raw=>{
+  const t=tidy(raw);
+  const heading=String(raw||"").normalize("NFKC").split(/\r?\n/).find(line=>line.trim())||"";
+  return (/^\W*line[ -]?up\W*$/i.test(heading)||/\b(?:here(?:'s| is) (?:how we line[ -]?up|our (?:team|line[ -]?up|starting xi))|how we line[ -]?up|the line[ -]?up|our (?:starting xi|line[ -]?up|team sheet)|today's (?:starting xi|line[ -]?up|team sheet)|starting xi|team sheet|team news)\b/.test(t))
   && !/\b(?:coming (?:at you )?(?:up |very )?shortly|coming soon|to follow|will (?:be|follow)|shortly|later today|stay tuned|coming up)\b/.test(t);
+ };
  return (Array.isArray(posts)?posts:[]).filter(p=>{
   if(!p||!/^https:\/\/x\.com\/tivertontownfc\/status\/\d+$/i.test(p.url||"")||!String(p.createdAt||"").startsWith(date))return false;
   const when=Date.parse(p.createdAt);
   if(!Number.isFinite(when)||!Number.isFinite(kickoff)||when<kickoff-4*3600000||when>kickoff+30*60000)return false;
   const photos=(Array.isArray(p.media)?p.media:[]).filter(m=>m.type==="photo"&&/^https:\/\/pbs\.twimg\.com\//i.test(m.url||""));
-  return photos.length>0&&(announcement(tidy(p.text))||photos.some(m=>announcement(tidy(m.alt))));
+  return photos.length>0&&(announcement(p.text)||photos.some(m=>announcement(m.alt)));
  }).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt))[0]||null;
 }
 let lastTeamPostUrl="";

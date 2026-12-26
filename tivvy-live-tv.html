@@ -333,8 +333,8 @@ const abbreviate={"joshua william bissett":"Josh Bissett","jacob robert wellingt
 function name(raw){const x=String(raw||"").trim();const k=x.toLowerCase().replace(/\s+/g," ");if(abbreviate[k])return abbreviate[k];const p=x.split(/\s+/);return p.length>2?p[0]+" "+p[p.length-1]:x}
 function person(e){return name(e.person?.name||e.personName||e.player)}
 function type(e){return String(e.eventType||e.type||"").toUpperCase()}
-function kind(e){const t=type(e);return t.startsWith("GOAL")?"goal":t.includes("YELLOW")?"yellow":t.includes("RED")?"red":t.includes("SUB")?"sub":"other"}
-function label(e){const t=type(e);if(t.startsWith("GOAL"))return t.includes("PENALTY")?"⚽ PENALTY GOAL":"⚽ GOAL";if(t.includes("YELLOW"))return "🟨 YELLOW CARD";if(t.includes("RED"))return "🟥 RED CARD";if(t.includes("SUB"))return "↕ SUBSTITUTION";return t.replace(/_/g," ")}
+function kind(e){const t=type(e);return t.startsWith("GOAL")?"goal":t.includes("SECOND_YELLOW")||t.includes("RED")?"red":t.includes("YELLOW")?"yellow":t.includes("SUB")?"sub":"other"}
+function label(e){const t=type(e);if(t.startsWith("GOAL"))return t.includes("PENALTY")?"⚽ PENALTY GOAL":"⚽ GOAL";if(t.includes("SECOND_YELLOW"))return "🟥 SECOND YELLOW / RED CARD";if(t.includes("RED"))return "🟥 RED CARD";if(t.includes("YELLOW"))return "🟨 YELLOW CARD";if(t.includes("SUB"))return "↕ SUBSTITUTION";return t.replace(/_/g," ")}
 function teamMap(match){
  const map=new Map();if(match.homeTeamId)map.set(String(match.homeTeamId),match.home);
  if(match.awayTeamId)map.set(String(match.awayTeamId),match.away);
@@ -357,9 +357,31 @@ function isHalfTimePost(p){return /^[^A-Za-z0-9]*(?:half[\s-]*time|HT)\b/i.test(
 function halfTimeCopy(p){
  return String(p.text||"").split(/\s*\|\s*#OneTivvy\b/i)[0].replace(/https?:\/\/\S+/gi,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 }
+function stoppageMinute(p){
+ const hit=String(p.text||"").trim().match(/^(\d{1,3})\s*\+\s*(\d{1,2})(?:\s*['’′"“”]|\s+|$)/);
+ return hit?{value:Number(hit[1])+Number(hit[2]),label:hit[1]+"+"+hit[2]+"′"}:null;
+}
 function postMinute(p){
+ const extra=stoppageMinute(p);if(extra)return extra.value;
  const hit=String(p.text||"").trim().match(/^(\d{1,3})\s*['’′"“”]/);
  return hit?Number(hit[1]):null;
+}
+function postIncidentKind(p){
+ const body=String(p.text||"").trim().replace(/^\d{1,3}(?:\s*\+\s*\d{1,2})?\s*['’′"“”]?\s*/,"");
+ const head=body.split(/\r?\n/)[0];
+ if(/🟥|\bred\s*card\b|\bsecond\s*yellow\b/i.test(head))return "red";
+ if(/🟨|\byellow\s*card\b|\bbooking\b/i.test(head))return "yellow";
+ if(/\bsubstitution\b/i.test(head))return "sub";
+ if(/^(?:[^a-z0-9]*)goal\b(?!\s*kick)/i.test(head)||/\b(?:equalis(?:es|ed)|equaliz(?:es|ed)|opens? the scoring|opened the scoring|bagged (?:his|her) (?:brace|second|hat-trick)|tucks? (?:the ball|it) home|scores? (?:his|her|the|from)|finds? the (?:back of the )?net|heads? home)\b/i.test(body))return "goal";
+ return null;
+}
+function sameIncident(post,event){
+ const k=postIncidentKind(post);
+ if(!k||kind(event)!==k)return false;
+ const normal=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ const words=" "+normal(post.text)+" ";
+ const names=[event.person&&event.person.name,event.personOff&&event.personOff.name,event.personName,event.personOffName,event.player].filter(Boolean);
+ return names.some(n=>{const surname=normal(n).split(" ").pop();return surname&&surname.length>2&&words.includes(" "+surname+" ");});
 }
 function postsForMatch(){return [...(payload?.x?.posts||[]),...manualFacebookPosts].filter(p=>{
  if(!p.createdAt)return false;
@@ -388,7 +410,7 @@ function timelineItems(){
   const postCopyKey=String(p.source||"x")+"|"+substantive;
   if(substantive.length>=60&&seenPostCopy.has(postCopyKey))continue;
   if(substantive.length>=60)seenPostCopy.add(postCopyKey);
-  const nearest=claimed===null?[]:minutes.filter(m=>Math.abs(m-claimed)<=2).sort((a,b)=>Math.abs(a-claimed)-Math.abs(b-claimed));
+  const nearest=claimed===null||(focusMinute===null&&!grubbReplay)?[]:minutes.filter(m=>Math.abs(m-claimed)<=2).sort((a,b)=>Math.abs(a-claimed)-Math.abs(b-claimed));
   entries.push({kind:"post",minute:nearest.length?nearest[0]:claimed,claimedMinute:claimed,
     post:p,key:"x:"+String(p.id||p.url),grouped:nearest.length>0});
  }
@@ -416,7 +438,7 @@ function timelineGroups(){
  for(const item of posts){
   // Match only X posts explicitly identifying a minute close to an official
   // event, as in the featured-match column. Never invent event minutes.
-  const nearby=item.claimedMinute===null?[]:[...grouped.values()].filter(g=>g.minute!==null&&Math.abs(g.minute-item.claimedMinute)<=2)
+  const nearby=item.claimedMinute===null?[]:[...grouped.values()].filter(g=>g.minute!==null&&Math.abs(g.minute-item.claimedMinute)<=2&&(focusMinute!==null||grubbReplay||g.items.some(i=>i.kind==="incident"&&sameIncident(item.post,i.event))))
     .sort((a,b)=>Math.abs(a.minute-item.claimedMinute)-Math.abs(b.minute-item.claimedMinute));
   if(nearby.length){nearby[0].items.push(item);}
   else standalone.push(item);
@@ -473,8 +495,13 @@ function timelineGroups(){
   const before=anchors.filter(a=>a.stamp<=stamp).pop();
   const after=anchors.find(a=>a.stamp>stamp);
   if(before&&after&&after.order>before.order)return before.order+(after.order-before.order)*(stamp-before.stamp)/(after.stamp-before.stamp);
+  if(before&&!after)return Math.max(...anchors.map(a=>a.order))+Math.min(.99,Math.max(.01,(stamp-before.stamp)/60000));
   if(before)return before.order+Math.min(.99,Math.max(.01,(stamp-before.stamp)/60000));
   return after.order-Math.min(.99,Math.max(.01,(after.stamp-stamp)/60000));
+ };
+ const groupStamp=g=>{
+  const stamps=g.items.map(i=>Date.parse(i.kind==="incident"?(i.event.createdAt||""):(i.post.createdAt||""))).filter(Number.isFinite);
+  return stamps.length?Math.max(...stamps):-1;
  };
  return displayGroups.sort((a,b)=>{
   const aDemo=a.items.some(i=>i.demo),bDemo=b.items.some(i=>i.demo);
@@ -487,7 +514,7 @@ function timelineGroups(){
   if(focusMinute===null&&!grubbReplay){
    if(intervalAt!==null){const phaseDifference=phaseRank(b)-phaseRank(a);if(phaseDifference)return phaseDifference;}
    const difference=liveOrder(b)-liveOrder(a);if(difference)return difference;
-   if(a.standalone&&b.standalone)return Date.parse(b.items[0].post.createdAt)-Date.parse(a.items[0].post.createdAt);
+   const timeDifference=groupStamp(b)-groupStamp(a);if(timeDifference)return timeDifference;
   }
   return (b.order??-1)-(a.order??-1);
  });
@@ -592,7 +619,8 @@ function drawTimeline(){
  for(const group of groups){
   const cluster=element("section","tv-moment");
   if(group.items.some(x=>x.kind==="incident"&&kind(x.event)==="goal"))cluster.classList.add("goal-moment");
-  const minute=element("div","tv-moment-minute",group.minute===null?"𝕏":group.minute+"′");
+  const extra=group.standalone?stoppageMinute(group.items[0].post):null;
+  const minute=element("div","tv-moment-minute",group.minute===null?"𝕏":extra?extra.label:group.minute+"′");
   const content=element("div","tv-moment-content");
   const ev=group.items.filter(x=>x.kind==="incident"),posts=group.items.filter(x=>x.kind==="post");
   // Match Centre presentation: an incident occupies the FULL width.

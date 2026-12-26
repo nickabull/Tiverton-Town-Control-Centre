@@ -218,7 +218,7 @@ const matchdayPath="tivvy-live-"+dateStamp+".json";
 const backupPath="southern-league-matchday-"+dateStamp+".json";
 const xPath=EXPECTED_DATE==="2026-11-23"?"tivvy-x-swindon-20261123.json":null;
 const fixtureLabel=matchday.matchDateLabel(EXPECTED_DATE);
-let midweekBoard=null, lineupLoaded=false, lineupPending=false;
+let midweekBoard=null, lineupLoaded=false, lineupPending=false, lastLineupCheck=0;
 let manualFacebookPosts=[],liveSource="github",lastRenderSignature="",lastTimelineKeys=new Set(),hasRenderedTimeline=false;
 const $=id=>document.getElementById(id);
 let chosen="onesouth",current={};
@@ -475,9 +475,38 @@ async function grab(file){
  if(!response.ok)throw Error("HTTP "+response.status);
  return response.json();
 }
+// Explicit club line-up announcements are published artwork, not verified player names.
+function publishedTeamPost(posts,date,kickoff){
+ const tidy=t=>String(t||"").normalize("NFKC").toLowerCase().replace(/https?:\/\/\S+/g," ").replace(/[’‘]/g,"'").replace(/\s+/g," ").trim();
+ const announcement=t=>/\b(?:here(?:'s| is) (?:how we line[ -]?up|our (?:team|line[ -]?up|starting xi))|how we line[ -]?up|the line[ -]?up|our (?:starting xi|line[ -]?up|team sheet)|today's (?:starting xi|line[ -]?up|team sheet)|starting xi|team sheet|team news)\b/.test(t)
+  && !/\b(?:coming (?:at you )?(?:up |very )?shortly|coming soon|to follow|will (?:be|follow)|shortly|later today|stay tuned|coming up)\b/.test(t);
+ return (Array.isArray(posts)?posts:[]).filter(p=>{
+  if(!p||!/^https:\/\/x\.com\/tivertontownfc\/status\/\d+$/i.test(p.url||"")||!String(p.createdAt||"").startsWith(date))return false;
+  const when=Date.parse(p.createdAt);
+  if(!Number.isFinite(when)||!Number.isFinite(kickoff)||when<kickoff-4*3600000||when>kickoff+30*60000)return false;
+  const photos=(Array.isArray(p.media)?p.media:[]).filter(m=>m.type==="photo"&&/^https:\/\/pbs\.twimg\.com\//i.test(m.url||""));
+  return photos.length>0&&(announcement(tidy(p.text))||photos.some(m=>announcement(tidy(m.alt))));
+ }).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt))[0]||null;
+}
+let lastTeamPostUrl="";
+function refreshClubLineup(){
+ if(lineupLoaded||current.x?.state!=="ok")return;
+ const post=publishedTeamPost(current.x.posts,EXPECTED_DATE,matchday.kickoffTime(EXPECTED_DATE,fixture.kickoff));
+ if(!post||post.url===lastTeamPostUrl)return;
+ lastTeamPostUrl=post.url;
+ const content=$("lineupContent");
+ $("tivvyLineup").querySelector("summary").textContent="Tiverton team sheet · Published on X";
+ const linked=mk("a","x-post-link","View official club team announcement ↗");linked.href=post.url;linked.target="_blank";linked.rel="noopener noreferrer";
+ content.replaceChildren(mk("p","","Team announced by Tiverton Town FC. League player names not yet verified."),linked,mk("p","x-post-text",String(post.text||"")));
+ for(const media of post.media||[]){
+  if(media.type==="photo"&&/^https:\/\/pbs\.twimg\.com\//i.test(media.url||"")){
+   const image=mk("img","x-photo");image.src=media.url;image.alt=media.alt||"Official Tiverton Town team announcement artwork";image.loading="lazy";content.append(image);
+  }
+ }
+}
 async function refreshLineup(){
- if(lineupLoaded||lineupPending)return;
- lineupPending=true;
+ if(lineupLoaded||lineupPending||Date.now()-lastLineupCheck<60000)return;
+ lineupPending=true;lastLineupCheck=Date.now();
  try{
   const r=await fetch("data/tivvy-programme-postmatch-"+dateStamp+".json",{cache:"no-store",signal:AbortSignal.timeout(8000)});
   if(!r.ok)return;
@@ -501,6 +530,7 @@ async function refreshLineup(){
    source.href=sheet.sourceMatchUrl;source.target="_blank";source.rel="noopener";
    content.append(source);
   }
+  $("tivvyLineup").querySelector("summary").textContent="Tiverton team sheet · League verified";
   lineupLoaded=true;
  }catch(_){/* A missing team sheet does not interrupt the live feed. */}
  finally{lineupPending=false;}
@@ -542,6 +572,7 @@ async function refresh(){
   if(results[1].status==="fulfilled")current.backup=results[1].value;
   if(results[2].status==="fulfilled")current.x=results[2].value;
  }
+ refreshClubLineup();
  // Keep existing DOM (and open X cards) when no actual incident/post has changed.
  // The old version rebuilt the whole timeline every 15s, disrupting users.
  const signature=JSON.stringify({featured:current.matchday?.featured,matches:current.matchday?.matches,
@@ -574,7 +605,7 @@ renderFeatured();renderRight();
 $("health").textContent="Fixture schedule loaded · checking official live data…";
 async function poll(){
  await refresh();
- if(/full\s*time/i.test(current.matchday?.featured?.status||""))refreshLineup();
+ refreshLineup();
  setTimeout(poll,matchday.refreshPeriod(fixture,current.matchday?.featured?.status));
 }
 async function refreshMidweek(){

@@ -161,8 +161,9 @@ def main():
             item={"minute":e.get("minute"),"player":(e.get("person") or {}).get("name"),
                   "teamId":e.get("teamId"),"score":e.get("score"),"eventType":kind}
             if kind.startswith("GOAL"):stats["goals"].append(item)
+            # A second yellow is a sending-off, not another standalone booking.
+            elif kind == "SECOND_YELLOW_CARD" or "RED_CARD" in kind:stats["redCards"].append(item)
             elif "YELLOW" in kind:stats["yellowCards"].append(item)
-            elif "RED_CARD" in kind:stats["redCards"].append(item)
             elif "SUB" in kind:
                 item["off"]=(e.get("personOff") or {}).get("name");stats["substitutions"].append(item)
             else:stats["other"].append(item)
@@ -182,8 +183,8 @@ def main():
                 item={k:v for k,v in e.items() if k!="playerOff"}
                 kind=str(e.get("eventType",""))
                 if kind.startswith("GOAL"):final_stats["goals"].append(item)
+                elif kind == "SECOND_YELLOW_CARD" or "RED_CARD" in kind:final_stats["redCards"].append(item)
                 elif "YELLOW" in kind:final_stats["yellowCards"].append(item)
-                elif "RED_CARD" in kind:final_stats["redCards"].append(item)
                 elif "SUB" in kind:
                     item["off"]=e.get("playerOff") or None
                     if not item["off"]:

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "checkedAt": "2026-12-27T00:05:39.041Z",
+  "checkedAt": "2026-12-27T21:14:53.153Z",
   "source": "Southern League public match API",
   "status": "ok",
   "matches": [
@@ -9,8 +9,8 @@
       "home": "Didcot Town",
       "away": "Thame United",
       "kickoff": "13:00",
-      "status": "NotKickedOff",
-      "homeScore": 0,
+      "status": "FullTime",
+      "homeScore": 1,
       "awayScore": 0,
       "competition": "onecentral"
     }

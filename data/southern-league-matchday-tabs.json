@@ -1,20 +1,60 @@
 {
-  "date": "2026-12-27",
-  "checkedAt": "2026-12-27T21:14:53.153Z",
+  "date": "2026-12-28",
+  "checkedAt": "2026-12-28T01:19:13.667Z",
   "source": "Southern League public match API",
   "status": "ok",
   "matches": [
     {
-      "id": "6a5a1da9ce9ef452b61f45d7",
-      "home": "Didcot Town",
-      "away": "Thame United",
-      "kickoff": "13:00",
-      "status": "FullTime",
-      "homeScore": 1,
+      "id": "6a5a1da9ce9ef452b61f45c9",
+      "home": "Worcester City",
+      "away": "Halesowen Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiercentral"
+    },
+    {
+      "id": "6a5a1da9ce9ef452b61f45cc",
+      "home": "Chichester City",
+      "away": "Gosport Borough",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1da9ce9ef452b61f45d3",
+      "home": "Uxbridge",
+      "away": "Chertsey Town",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "premiersouth"
+    },
+    {
+      "id": "6a5a1da9ce9ef452b61f45d8",
+      "home": "Hadley",
+      "away": "London Lions",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
+      "awayScore": 0,
+      "competition": "onecentral"
+    },
+    {
+      "id": "6a5a1da9ce9ef452b61f45de",
+      "home": "Waltham Abbey",
+      "away": "Winslow United",
+      "kickoff": "15:00",
+      "status": "NotKickedOff",
+      "homeScore": 0,
       "awayScore": 0,
       "competition": "onecentral"
     }
   ],
   "unclassified": [],
-  "apiMatches": 1
+  "apiMatches": 5
 }

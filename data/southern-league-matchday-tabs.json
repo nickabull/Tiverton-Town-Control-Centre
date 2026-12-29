@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "checkedAt": "2026-12-29T00:51:16.905Z",
+  "checkedAt": "2026-12-29T22:35:10.122Z",
   "source": "Southern League public match API",
   "status": "ok",
   "matches": [
@@ -9,9 +9,9 @@
       "home": "Leverstock Green",
       "away": "Welwyn Garden City",
       "kickoff": "19:45",
-      "status": "NotKickedOff",
+      "status": "FullTime",
       "homeScore": 0,
-      "awayScore": 0,
+      "awayScore": 3,
       "competition": "onecentral"
     }
   ],

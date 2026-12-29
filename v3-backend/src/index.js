@@ -492,6 +492,12 @@ async function listPageRequests(env,id,actor){
  }
  return json({ok:true,requests});
 }
+// A future assistant poll reads only its authenticated owner's current,
+ // unanswered requests. It never exposes programme snapshots or other editors.
+async function pendingPageRequests(env,actor){
+ const rows=await env.DB.prepare("SELECT q.id,q.issue_id,q.target_page_id,q.detail_json,q.created_at,p.title,p.current_version FROM activity_events q JOIN programme_issues p ON p.id=q.issue_id LEFT JOIN activity_events a ON a.id=q.id||':applied' AND a.issue_id=q.issue_id AND a.actor=q.actor AND a.action='page.request.applied' WHERE q.actor=? AND q.action='page.request' AND p.status='draft' AND substr(p.id,1,5)='work_' AND a.id IS NULL AND json_extract(q.detail_json,'$.version')=p.current_version ORDER BY q.created_at ASC LIMIT 30").bind(actor).all();
+ return json({ok:true,requests:(rows.results||[]).map(row=>{const d=JSON.parse(row.detail_json);return {id:row.id,issue_id:row.issue_id,issue_title:row.title,page_id:row.target_page_id,page_name:d.page_name,version:d.version,text:d.text,created_at:row.created_at,supported:COVER_FOOTER_REQUEST.test(d.text)}})});
+}
 async function applyPageRequest(env,actor,id,requestId){
  if(!/^[0-9a-f-]{36}$/.test(requestId))return failure("Invalid request identifier",400);
  const queued=await env.DB.prepare("SELECT id,target_page_id,detail_json,revision_id FROM activity_events WHERE id=? AND issue_id=? AND actor=? AND action='page.request'").bind(requestId,id,actor).first();
@@ -3463,6 +3469,7 @@ export default {
    }
    if(path==="/api/editorial/lexicon"&&method==="GET"&&allowed(role,"edit"))return json({ok:true,words:britishWords,rules:await editorialRules(env)});
    if(path==="/api/me"&&method==="GET")return json({ok:true,email,role});
+   if(path==="/api/page-requests/pending"&&method==="GET"&&allowed(role,"edit"))return pendingPageRequests(env,actor);
    if(path==="/api/issues"&&method==="GET"){
     if(!allowed(role,"read"))return failure("Forbidden",403);
     const issues=await env.DB.prepare("SELECT id,title,status,current_version,updated_at FROM programme_issues ORDER BY updated_at DESC LIMIT 100").all();

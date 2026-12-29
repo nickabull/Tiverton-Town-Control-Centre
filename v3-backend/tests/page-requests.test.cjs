@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),{DatabaseSync}=require('no
 const source=fs.readFileSync(path.join(__dirname,'../src/index.js'),'utf8');
 const apiSource=source.slice(source.indexOf('const MAX_SNAPSHOT_BYTES'),source.indexOf('async function uploadAsset('));
 const queueSource=source.slice(source.indexOf('async function enqueuePageRequest('),source.indexOf('// Immutable original printed-programme reference JPEGs.'));
-const api=new Function('editorialLexicon',apiSource+queueSource+';return {readIssue,saveIssue,requireIssue,enqueuePageRequest,listPageRequests,applyPageRequest}')(new Set());
+const api=new Function('editorialLexicon',apiSource+queueSource+';return {readIssue,saveIssue,requireIssue,enqueuePageRequest,listPageRequests,applyPageRequest,pendingPageRequests}')(new Set());
 const db=new DatabaseSync(':memory:');
 db.exec(`CREATE TABLE programme_issues(id TEXT PRIMARY KEY,title TEXT,status TEXT,current_version INT,created_at TEXT,updated_at TEXT);CREATE TABLE issue_revisions(id TEXT PRIMARY KEY,issue_id TEXT,version INT,snapshot_json TEXT,summary TEXT,actor TEXT,created_at TEXT,UNIQUE(issue_id,version));CREATE TABLE activity_events(id TEXT PRIMARY KEY,issue_id TEXT,revision_id TEXT,actor TEXT,action TEXT,target_page_id TEXT,target_layer_id TEXT,before_json TEXT,after_json TEXT,detail_json TEXT,created_at TEXT)`);
 const wrap=(sql,args=[])=>({bind:(...params)=>wrap(sql,params),first:async()=>db.prepare(sql).get(...args)||null,all:async()=>({results:db.prepare(sql).all(...args)}),run:async()=>({meta:{changes:Number(db.prepare(sql).run(...args).changes)}}),_run:()=>db.prepare(sql).run(...args)});
@@ -20,6 +20,7 @@ const req=(request_id,version,page_id,text="Can you centre the three lines of te
  const ids=Array.from({length:4},()=>crypto.randomUUID());
  let r=await api.enqueuePageRequest(env,owner,id,req(ids[0],24,cover));assert.equal(r.status,201);assert.equal((await r.json()).status,"queued");
  r=await api.enqueuePageRequest(env,owner,id,req(ids[0],24,cover));assert.equal(r.status,200);assert.equal((await r.json()).duplicate,true);
+ const pending=await (await api.pendingPageRequests(env,owner)).json();assert.equal(pending.requests.length,1);assert.equal(pending.requests[0].page_id,cover);assert.equal((await (await api.pendingPageRequests(env,"other@example.invalid")).json()).requests.length,0);
  const afterQueue=await (await api.readIssue(env,id)).json();assert.deepEqual(afterQueue.document,document);assert.equal(afterQueue.version,24);
  // The operator's active page has moved to 35. The callback only sees the immutable request target.
  let activePage=p35;assert.equal(afterQueue.document.pages[34].id,activePage);
@@ -43,6 +44,7 @@ const req=(request_id,version,page_id,text="Can you centre the three lines of te
  await api.enqueuePageRequest(env,owner,id,req(ids[3],26,p35));assert.equal((await api.applyPageRequest(env,owner,id,ids[3])).status,409);
  const last=await (await api.listPageRequests(env,id,owner)).json();assert.ok(last.requests.find(x=>x.id===ids[2]).status==="review");
  assert.equal(db.prepare("SELECT count(*) n FROM issue_revisions").get().n,3);
+ const remaining=await (await api.pendingPageRequests(env,owner)).json();assert.equal(remaining.requests.length,1);assert.equal(remaining.requests[0].id,ids[3]);
 
 console.log('PASS: actual SQLite queue, atomic receipt, scope, stale revision and retry');
 })().catch(e=>{console.error(e);process.exitCode=1});

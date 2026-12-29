@@ -14,6 +14,8 @@ cropStyle(node,{fit:'contain',cropZoom:118});assert.equal(node.style.transform,'
 assert.equal(cropZoomPercent(-1),100);assert.equal(cropZoomPercent(999),200);assert.equal(cropZoomPercent(NaN),100);
 assert.match(backend,/if\(l\.fit==="cover"&&Number\(l\.cropZoom\)>100\)/);
 const deps=['tivvy-results-matrix-layer.js','tivvy-v3-league-table-layer.js'];
+// Node-side observation loop avoids Playwright waitForFunction's internal eval under strict CSP.
+async function until(page,check,label){for(let i=0;i<150;i++){try{if(await page.evaluate(check))return}catch(e){if(i===149)throw e}await new Promise(r=>setTimeout(r,100))}throw Error('Timed out: '+label)}
 const server=http.createServer((req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname;
  res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'");
@@ -35,9 +37,9 @@ const server=http.createServer((req,res)=>{
   // Wait for native draft recovery before injecting the fixture, not merely script definition.
   await page.addInitScript(()=>window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='tivvy-v3-ready')window.__qaNativeReady=true}));
   await page.goto(url);
-  await page.waitForFunction(()=>window.__qaNativeReady===true);
+  await until(page,()=>window.__qaNativeReady===true,'native editor ready');
   await page.evaluate(({issue,cropPage,layers})=>window.postMessage({type:'tivvy-cloud-load',cloudIssue:issue,pageId:cropPage,layers},location.origin),{issue,cropPage,layers:[image,other]});
-  await page.waitForFunction(()=>JSON.parse(v3Pack())[0]?.id==='qa-photo');
+  await until(page,()=>JSON.parse(v3Pack())[0]?.id==='qa-photo','synthetic photo loaded');
   await page.getByRole('button',{name:'QA photo',exact:true}).press('Enter');
   await page.locator('#cropZoom').waitFor({state:'visible'});
   const get=()=>page.evaluate(()=>{const im=document.querySelector('.artlayer[data-id="qa-photo"] img'),r=im.parentElement.getBoundingClientRect(),style=getComputedStyle(im);return {pack:JSON.parse(v3Pack()),frame:[r.x,r.y,r.width,r.height],transform:style.transform,origin:style.transformOrigin,position:style.objectPosition,clipping:getComputedStyle(im.parentElement).overflow,src:im.getAttribute('src')}});
@@ -48,13 +50,13 @@ const server=http.createServer((req,res)=>{
   assert.deepEqual(after.pack,[{...image,cropZoom:118,cropY:0},other]);
   // Send the persisted native pack back through the real cloud-load entry point.
   await page.evaluate(({issue,cropPage,layers})=>window.postMessage({type:'tivvy-cloud-load',cloudIssue:issue,pageId:cropPage,layers},location.origin),{issue,cropPage,layers:after.pack});
-  await page.waitForFunction(()=>document.querySelector('#cropZoom').value==='118');
+  await until(page,()=>document.querySelector('#cropZoom').value==='118','saved crop readback');
   assert.deepEqual((await get()).pack,after.pack);
   // Reset removes only crop zoom and recentres, leaving image bytes and other layers alone.
   await page.locator('#cropReset').click();const reset=await get();assert.equal(reset.transform,'none');assert.deepEqual(reset.pack,[{...image,cropX:50},other]);
   // Native read-only renderer is also the PDF/PNG composition path.
   const exportPage=await browser.newPage();await exportPage.goto(url+'&exportOnly=1');
-  await exportPage.waitForFunction(()=>typeof window.tivvyRenderExportPage==='function');
+  await until(exportPage,()=>typeof window.tivvyRenderExportPage==='function','export renderer ready');
   const output=await exportPage.evaluate(layers=>{const root=window.tivvyRenderExportPage('qa-photo-crop',layers),im=root.querySelector('.artlayer[data-id="qa-photo"] img');return {transform:im.style.transform,origin:im.style.transformOrigin,position:im.style.objectPosition,clip:getComputedStyle(im.parentElement).overflow,source:im.getAttribute('src'),styles:im.cloneNode(true).getAttribute('style')}},after.pack);
   assert.equal(output.transform,'scale(1.18)');assert.equal(output.origin,'5% 0%');assert.equal(output.clip,'hidden');assert.equal(output.source,src);assert.match(output.styles,/scale\(1\.18\)/);
   console.log('PASS real Chrome: fixed frame, unchanged original and adjacent layer, zoom/crop persistence, reset, read-only export styling');

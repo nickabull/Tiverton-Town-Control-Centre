@@ -149,7 +149,9 @@ jobs:
       - name: Verify isolated Ask Tivvy page request SQL and revisions
         run: node tests/page-requests.test.cjs
       - name: Install Wrangler and pinned UK spelling dictionary
-        run: npm install --no-save wrangler@4 nspell@2.1.5 dictionary-en-gb@3.0.0
+        run: npm install --no-save wrangler@4 nspell@2.1.5 dictionary-en-gb@3.0.0 jsdom@26.1.0
+      - name: Test the generated Designer DOM and protected request fixture
+        run: node tests/page-requests-ui.test.cjs
       - name: Build shared British English lexicon
         run: |
           node --input-type=module <<'JS'
@@ -215,7 +217,7 @@ jobs:
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,req,fp,code,msg,headers,newurl):return None
           opener=urllib.request.build_opener(NoRedirect)
-          for route in ("/api/issues","/cloud-vault","/cloud-import","/cloud-workspace","/artwork-library","/activity-log","/source-hub","/api/library/assets","/api/activity","/api/sources/viv","/api/sources/live","/full-designer","/full-editor-frame","/reference-migration","/native-page-rebuild","/programme-export","/api/issues/work_missing/reference-pages"):
+          for route in ("/api/issues","/cloud-vault","/cloud-import","/cloud-workspace","/artwork-library","/activity-log","/source-hub","/api/library/assets","/api/activity","/api/sources/viv","/api/sources/live","/full-designer","/full-editor-frame","/reference-migration","/native-page-rebuild","/programme-export","/api/issues/work_missing/reference-pages","/api/page-requests/pending","/api/issues/work_missing/page-requests"):
               req=urllib.request.Request(base+route,headers={"User-Agent":"tivvy-storage-deploy-smoke/1.0"})
               try:
                   resp=opener.open(req,timeout=20)

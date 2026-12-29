@@ -32,10 +32,14 @@ const server=http.createServer((req,res)=>{
   const src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="3883" height="2477"><rect width="3883" height="2477" fill="#d9aa00"/><circle cx="2200" cy="400" r="180" fill="#000"/><rect x="0" y="1000" width="3883" height="50" fill="#fff"/></svg>');
   const image={id:'qa-photo',name:'QA photo',type:'image',fit:'cover',src,x:-127,y:130,w:773,h:559,scale:100,rotate:0,z:1,locked:false,hidden:false,transparency:0,cropX:5,cropY:50};
   const other={id:'qa-text',name:'QA text',type:'text',text:'KEEP ME EXACTLY',x:20,y:10,w:400,h:35,z:2,locked:false,hidden:false,font:22,color:'#222222',weight:700,align:'center'};
+  // Wait for native draft recovery before injecting the fixture, not merely script definition.
+  await page.addInitScript(()=>window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='tivvy-v3-ready')window.__qaNativeReady=true}));
   await page.goto(url);
-  await page.waitForFunction(()=>typeof v3Pack==='function');
+  await page.waitForFunction(()=>window.__qaNativeReady===true);
   await page.evaluate(({issue,cropPage,layers})=>window.postMessage({type:'tivvy-cloud-load',cloudIssue:issue,pageId:cropPage,layers},location.origin),{issue,cropPage,layers:[image,other]});
   await page.waitForFunction(()=>JSON.parse(v3Pack())[0]?.id==='qa-photo');
+  await page.getByRole('button',{name:'QA photo',exact:true}).press('Enter');
+  await page.locator('#cropZoom').waitFor({state:'visible'});
   const get=()=>page.evaluate(()=>{const im=document.querySelector('.artlayer[data-id="qa-photo"] img'),r=im.parentElement.getBoundingClientRect(),style=getComputedStyle(im);return {pack:JSON.parse(v3Pack()),frame:[r.x,r.y,r.width,r.height],transform:style.transform,origin:style.transformOrigin,position:style.objectPosition,clipping:getComputedStyle(im.parentElement).overflow,src:im.getAttribute('src')}});
   const before=await get();assert.equal(before.transform,'none');assert.equal(before.clipping,'hidden');assert.deepEqual(before.pack,[image,other]);
   await page.locator('#cropZoom').fill('118');

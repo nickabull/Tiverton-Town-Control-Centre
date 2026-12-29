@@ -1841,7 +1841,7 @@ async function originalFullEditorFrame(url,env){
  // The full, approved V3 renderer is fetched from this repository's source.
  // It runs within this Access-protected Worker origin; the GitHub Pages
  // browser draft database and published site are not changed.
- const upstream="https://raw.githubusercontent.com/nickabull/Tiverton-Town-Control-Centre/5719150b17b4d1a0a11293b9b4eb6c41580eb6c2/programme-designer-v3-editor.html";
+ const upstream="https://raw.githubusercontent.com/nickabull/Tiverton-Town-Control-Centre/295638e96be5e9016d78b3685e8ec4498043e539/programme-designer-v3-editor.html";
  let res;try{res=await fetch(upstream,{cf:{cacheTtl:60}})}catch{return failure("Original V3 editor source temporarily unavailable",503)}
  if(!res.ok)return failure("Original V3 editor source not published: HTTP "+res.status,503);
  let html=await res.text();
@@ -2221,7 +2221,7 @@ function fullDesignerTrialPortal(){
   const canvas=document.createElement("div");canvas.className="miniCanvas";el.append(canvas);el.title="Current layer preview; complex tables and rich text are approximate";
   for(const l of [...layers].sort((a,b)=>(Number(a.z)||0)-(Number(b.z)||0))){
    const item=document.createElement("div");Object.assign(item.style,{left:(Number(l.x)||0)+"px",top:(Number(l.y)||0)+"px",width:Math.max(0,Number(l.w)||0)+"px",height:Math.max(0,Number(l.h)||0)+"px",zIndex:String(Number(l.z)||0),opacity:String(1-(Number(l.transparency)||0)/100),transform:"rotate("+(Number(l.rotate)||0)+"deg) scale("+((Number(l.scale)||100)/100)+")"});
-   if(l.type==="image"){const src=sourceUrl(l.src);if(typeof src==="string"&&src.startsWith("/api/")){const im=document.createElement("img");im.src=src;im.alt="";im.style.objectFit=["fill","contain","cover"].includes(l.fit)?l.fit:"contain";item.append(im)}}
+   if(l.type==="image"){const src=sourceUrl(l.src);if(typeof src==="string"&&src.startsWith("/api/")){const im=document.createElement("img");im.src=src;im.alt="";im.style.objectFit=["fill","contain","cover"].includes(l.fit)?l.fit:"contain";if(l.fit==="cover"&&Number(l.cropZoom)>100){const crop=v=>v==null||!Number.isFinite(Number(v))?50:Math.max(0,Math.min(100,Number(v))),pos=crop(l.cropX)+"% "+crop(l.cropY)+"%";im.style.objectPosition=pos;im.style.transformOrigin=pos;im.style.transform="scale("+(Math.min(200,Number(l.cropZoom))/100)+")"}item.append(im)}}
    else if(l.type==="shape"){item.style.background=l.fill||"#ffda00"}
    else if(l.type==="text"){item.textContent=String(l.text||"");Object.assign(item.style,{fontFamily:"Antonio,Impact,Arial Narrow,sans-serif",fontSize:((Number(l.font)||18)*1.12)+"px",fontWeight:String(l.weight||400),color:l.color||"#111",textAlign:l.align||"left",lineHeight:String((Number(l.lineHeightPct)||117)/100),letterSpacing:(Number(l.letterSpacing)||0)+"px"})}
    else{item.textContent=l.name||"Data layer";item.style.cssText+=";background:#f0e5a0;border:2px solid #777;color:#111;font:700 22px Arial;text-align:center"}

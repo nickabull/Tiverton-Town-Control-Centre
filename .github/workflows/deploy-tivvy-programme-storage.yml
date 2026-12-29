@@ -34,6 +34,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Refresh verified public Flickr fallback from current catalogue
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin main
+          git show FETCH_HEAD:data/flickr-gallery.json > /tmp/tivvy-flickr-fresh.json
+          python3 - <<'PY'
+          import json,pathlib,datetime
+          source=pathlib.Path('/tmp/tivvy-flickr-fresh.json')
+          target=pathlib.Path('../data/flickr-gallery.json')
+          fresh=json.loads(source.read_bytes())
+          previous=json.loads(target.read_bytes())
+          required={'photo_id','album_id','title','date_taken','thumbnail_url','original_url','tags','license'}
+          assert fresh['owner_id']=='90186291@N04' and required.issubset(fresh['photo_fields'])
+          assert isinstance(fresh['rows'],list) and len(fresh['rows'])>=1000 and source.stat().st_size<=12_000_000
+          a=datetime.datetime.fromisoformat(fresh['updated_at'].replace('Z','+00:00'))
+          b=datetime.datetime.fromisoformat(previous['updated_at'].replace('Z','+00:00'))
+          assert a>=b, 'Refusing older fallback'
+          target.write_bytes(source.read_bytes())
+          print(f"Verified fallback: {len(fresh['rows'])} photos; catalogue date {fresh['updated_at']}")
+          PY
       - name: Validate exact isolated source and JavaScript syntax
         run: |
           set -euo pipefail

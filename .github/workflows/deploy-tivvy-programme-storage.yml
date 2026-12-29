@@ -146,6 +146,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Verify isolated Ask Tivvy page request SQL and revisions
+        run: node tests/page-requests.test.cjs
       - name: Install Wrangler and pinned UK spelling dictionary
         run: npm install --no-save wrangler@4 nspell@2.1.5 dictionary-en-gb@3.0.0
       - name: Build shared British English lexicon

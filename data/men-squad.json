@@ -336,13 +336,14 @@
     {
       "id": "finn-roberts",
       "name": "Finn Roberts",
-      "status": "current",
+      "status": "departed",
       "position": "Midfielder",
       "shirt_number": null,
       "previous_club": null,
-      "notes": "",
+      "notes": "Departure confirmed by club editor; retain historical appearances and sponsorship.",
       "source": "Canva CHATGPT LEAGUE TEMPLATE, page 52 (Tiverton Town column)",
-      "status_verified": false,
+      "status_verified": true,
+      "departure_source": "Editor confirmation 29 December 2026",
       "sponsorships": {
         "2026/27": {
           "sponsor_name": "Michael & Carol Pike",

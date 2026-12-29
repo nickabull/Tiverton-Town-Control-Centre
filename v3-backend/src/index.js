@@ -528,21 +528,21 @@ const VIV_INDEXES=[
 const VIV_ORIGINAL_LIMIT=25_000_000;
 function validVivCatalogue(c){return c?.owner_id===VIV_OWNER&&Array.isArray(c.rows)&&Array.isArray(c.photo_fields)}
 async function loadVivCatalogue(){
- let catalogue,from_snapshot=false;
- try{
-  catalogue=await Promise.any(VIV_INDEXES.map(async ([label,index])=>{
-   const response=await fetch(index,{redirect:"error",signal:AbortSignal.timeout(3500),cf:{cacheEverything:true,cacheTtl:300}});
+ // A cached older endpoint must never win the race against a newer catalogue.
+ const candidates=await Promise.allSettled(VIV_INDEXES.map(async ([label,index])=>{
+   const response=await fetch(index,{redirect:"error",signal:AbortSignal.timeout(6500),cf:{cacheEverything:true,cacheTtl:300}});
    if(!response.ok||Number(response.headers.get("content-length")||0)>12_000_000)throw Error(label+" unavailable");
    const raw=await response.text();
    if(raw.length>12_000_000)throw Error(label+" is too large");
    const c=JSON.parse(raw);
-   if(!validVivCatalogue(c))throw Error(label+" has not been verified");
-   return c;
-  }));
- }catch{
-  if(!validVivCatalogue(vivCatalogueSnapshot))throw Error("Viv’s Flickr catalogue is temporarily unavailable");
-  catalogue=vivCatalogueSnapshot;from_snapshot=true;
- }
+   if(!validVivCatalogue(c)||!Number.isFinite(Date.parse(c.updated_at)))throw Error(label+" has not been verified");
+   return {catalogue:c,from_snapshot:false};
+ }));
+ const found=candidates.filter(r=>r.status==="fulfilled").map(r=>r.value);
+ if(validVivCatalogue(vivCatalogueSnapshot)&&Number.isFinite(Date.parse(vivCatalogueSnapshot.updated_at)))found.push({catalogue:vivCatalogueSnapshot,from_snapshot:true});
+ found.sort((a,b)=>Date.parse(b.catalogue.updated_at)-Date.parse(a.catalogue.updated_at)||Number(a.from_snapshot)-Number(b.from_snapshot));
+ if(!found.length)throw Error("Viv’s Flickr catalogue is temporarily unavailable");
+ const {catalogue,from_snapshot}=found[0];
  const get=(row,key)=>String(row[catalogue.photo_fields.indexOf(key)]||"");
  const albums=new Map((catalogue.albums||[]).filter(a=>/^\d{6,24}$/.test(String(a.album_id))).map(a=>[String(a.album_id),a]));
  return {catalogue,get,albums,from_snapshot};
@@ -557,7 +557,9 @@ function vivStaticURL(raw,id,original=false){
 }
 async function vivFlickrDiscovery(url){
  const q=String(url.searchParams.get("q")||"").trim().toLowerCase().slice(0,120);
- const terms=q.split(/\s+/).filter(Boolean);
+ const normalise=v=>String(v||"").normalize("NFKD").toLowerCase().replace(/\p{M}/gu,"").replace(/\.(?:jpe?g|png|webp|avif|gif)$/i,"").replace(/[^a-z0-9]+/g," ").trim();
+ const photoLink=q.match(/^https:\/\/www\.flickr\.com\/photos\/90186291@n04\/(\d{6,24})\/?$/i);
+ const terms=photoLink?[photoLink[1]]:normalise(q).split(/\s+/).filter(Boolean);
  const album=String(url.searchParams.get("album")||"");
  if(album&&!/^\d{6,24}$/.test(album))return failure("Invalid Flickr album",400);
  try{
@@ -568,7 +570,7 @@ async function vivFlickrDiscovery(url){
    const photo_id=get(row,"photo_id"),album_id=get(row,"album_id");
    if(!/^\d{6,24}$/.test(photo_id)||(album&&album!==album_id))continue;
    const details=albums.get(album_id),album_title=String(details?.title||""),title=get(row,"title"),date_taken=get(row,"date_taken"),tags=get(row,"tags");
-   const haystack=[title,album_title,date_taken,tags,photo_id,album_id,String(details?.description||"")].join(" ").toLowerCase();
+   const haystack=normalise([title,album_title,date_taken,tags,photo_id,album_id,String(details?.description||"")].join(" "));
    if(terms.some(term=>!haystack.includes(term)))continue;
    total_matches++;
    if(results.length<100)results.push({photo_id,album_id,album_title,title,date_taken,tags,
@@ -2440,8 +2442,18 @@ function planVerifiedTables(pages,data){
   const [h,m]=fixture.kickoff.split(":").map(Number);
   const displayDate=fmt("weekday")+" "+num+suffix+" "+fmt("month"),displayTime=(h%12||12)+":"+String(m).padStart(2,"0")+(h<12?"AM":"PM")+" KO";
   replace(by(t.opponent,"text"),/^TIVERTON TOWN V .+$/i,("Tiverton Town v "+fixture.away).toUpperCase(),"Fixture");
-  replace(by(t.issue,"text"),/Issue No\\. \\d{1,3}\\b/,"Issue No. "+inputs.issue,"Issue number");
-  replace(by(t.fixture,"text"),/[A-Za-z]+day \\d{1,2}(?:st|nd|rd|th) [A-Za-z]+ \\| \\d{1,2}:\\d{2}(?:AM|PM) KO/i,displayDate+" | "+displayTime,"Date and kick-off");
+  const issueLayer=by(t.issue,"text");
+  if(/Issue No\\. \\d{1,3}\\b/i.test(issueLayer.text))replace(issueLayer,/Issue No\\. \\d{1,3}\\b/i,"Issue No. "+inputs.issue,"Issue number");
+  else replace(issueLayer,/\\bNo\\. \\d{1,3}\\b/i,"No. "+inputs.issue,"Issue number");
+  const fixtureLayer=by(t.fixture,"text");
+  const longDate=/^[A-Za-z]+day \\d{1,2}(?:st|nd|rd|th)? [A-Za-z]+ \\| \\d{1,2}(?::\\d{2})?(?:AM|PM) KO\\b/i;
+  const shortDate=/^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) \\d{1,2}(?:st|nd|rd|th)? (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \\| \\d{1,2}(?::\\d{2})?(?:AM|PM) KO\\b/i;
+  if(longDate.test(fixtureLayer.text))replace(fixtureLayer,longDate,displayDate+" | "+displayTime,"Date and kick-off");
+  else {
+   const shortDisplay=new Intl.DateTimeFormat("en-GB",{weekday:"short",timeZone:"UTC"}).format(date)+" "+num+" "+new Intl.DateTimeFormat("en-GB",{month:"short",timeZone:"UTC"}).format(date);
+   const shortTime=(h%12||12)+(m?":"+String(m).padStart(2,"0"):"")+(h<12?"AM":"PM")+" KO";
+   replace(fixtureLayer,shortDate,shortDisplay+" | "+shortTime,"Date and kick-off");
+  }
   const p=inputs.player?by(t.player,"text"):null;
   if(p){
    const art=c.layers.filter(l=>l.id===t.photo&&l.type==="image"&&!l.hidden);
@@ -2772,7 +2784,7 @@ function planVerifiedTables(pages,data){
     };el.append(button)
    }
    const total=viv?Number(result.total_matches):el.childElementCount;
-   artSay(!el.childElementCount?(viv?"No matching Flickr photos. Try an opponent, player, album or YYYY-MM-DD date.":"No matching images."):(el.childElementCount+" matching images shown"+(total>el.childElementCount?" of "+total:"")+(viv?" · Viv Curtis"+(result.from_snapshot&&result.source_updated_at?" · Catalogue snapshot "+String(result.source_updated_at).slice(0,10):""):"")));
+   artSay(!el.childElementCount?(viv?"No matching Flickr photos."+(result.from_snapshot&&result.source_updated_at?" Cached catalogue dated "+String(result.source_updated_at).slice(0,10)+". Recent photos may be missing.":" Try an opponent, player, album or YYYY-MM-DD date."):"No matching images."):(el.childElementCount+" matching images shown"+(total>el.childElementCount?" of "+total:"")+(viv?" · Viv Curtis"+(result.from_snapshot&&result.source_updated_at?" · Catalogue snapshot "+String(result.source_updated_at).slice(0,10):""):"")));
   }catch(e){if(token===artworkSearchSerial&&$("artworkDialog").open)artSay((viv?"Flickr search unavailable: ":"Library search unavailable: ")+e.message)}
  }
  function openArtwork(data){
@@ -2786,6 +2798,7 @@ function planVerifiedTables(pages,data){
  }
  $("artNew").onclick=()=>artMode("new");$("artExisting").onclick=()=>artMode("existing");$("artViv").onclick=()=>artMode("viv");
  $("artVivAlbum").onchange=()=>void searchArtwork();$("artVivRights").onchange=()=>{$("artInsert").disabled=!$("artVivRights").checked||!chosenArtwork?.original_available};$("artFind").onclick=()=>void searchArtwork();
+ $("artQuery").addEventListener("input",()=>{if(artworkMode==="viv")$("artVivAlbum").value=""});
  $("artQuery").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();void searchArtwork()}});
  $("artFile").onchange=()=>{verifiedUpload=null;const f=$("artFile").files[0];if(f){const title=f.name.replace(/\\.[^.]+$/,"");if(!$("artTitle").value)$("artTitle").value=title;if(!$("artLayerName").value)$("artLayerName").value=title;artSay("Original file selected · "+f.size.toLocaleString()+" bytes")}};
  $("artCancel").onclick=()=>{if(!artworkBusy)$("artworkDialog").close()};

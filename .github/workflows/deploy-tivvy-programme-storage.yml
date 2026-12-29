@@ -149,9 +149,11 @@ jobs:
       - name: Verify isolated Ask Tivvy page request SQL and revisions
         run: node tests/page-requests.test.cjs
       - name: Install Wrangler and pinned UK spelling dictionary
-        run: npm install --no-save wrangler@4 nspell@2.1.5 dictionary-en-gb@3.0.0 jsdom@26.1.0
+        run: npm install --no-save wrangler@4 nspell@2.1.5 dictionary-en-gb@3.0.0 jsdom@26.1.0 playwright-core@1.51.1
       - name: Test the generated Designer DOM and protected request fixture
         run: node tests/page-requests-ui.test.cjs
+      - name: Test fixed-frame photo zoom in native Chrome
+        run: node tests/photo-inner-zoom.test.cjs
       - name: Build shared British English lexicon
         run: |
           node --input-type=module <<'JS'

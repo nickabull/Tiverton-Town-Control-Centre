@@ -1,54 +1,14 @@
 {
-  "date": "2026-12-28",
-  "checkedAt": "2026-12-28T01:19:13.667Z",
+  "date": "2026-12-29",
+  "checkedAt": "2026-12-29T00:51:16.905Z",
   "source": "Southern League public match API",
   "status": "ok",
   "matches": [
     {
-      "id": "6a5a1da9ce9ef452b61f45c9",
-      "home": "Worcester City",
-      "away": "Halesowen Town",
-      "kickoff": "15:00",
-      "status": "NotKickedOff",
-      "homeScore": 0,
-      "awayScore": 0,
-      "competition": "premiercentral"
-    },
-    {
-      "id": "6a5a1da9ce9ef452b61f45cc",
-      "home": "Chichester City",
-      "away": "Gosport Borough",
-      "kickoff": "15:00",
-      "status": "NotKickedOff",
-      "homeScore": 0,
-      "awayScore": 0,
-      "competition": "premiersouth"
-    },
-    {
-      "id": "6a5a1da9ce9ef452b61f45d3",
-      "home": "Uxbridge",
-      "away": "Chertsey Town",
-      "kickoff": "15:00",
-      "status": "NotKickedOff",
-      "homeScore": 0,
-      "awayScore": 0,
-      "competition": "premiersouth"
-    },
-    {
-      "id": "6a5a1da9ce9ef452b61f45d8",
-      "home": "Hadley",
-      "away": "London Lions",
-      "kickoff": "15:00",
-      "status": "NotKickedOff",
-      "homeScore": 0,
-      "awayScore": 0,
-      "competition": "onecentral"
-    },
-    {
-      "id": "6a5a1da9ce9ef452b61f45de",
-      "home": "Waltham Abbey",
-      "away": "Winslow United",
-      "kickoff": "15:00",
+      "id": "6a5a1da9ce9ef452b61f45da",
+      "home": "Leverstock Green",
+      "away": "Welwyn Garden City",
+      "kickoff": "19:45",
       "status": "NotKickedOff",
       "homeScore": 0,
       "awayScore": 0,
@@ -56,5 +16,5 @@
     }
   ],
   "unclassified": [],
-  "apiMatches": 5
+  "apiMatches": 1
 }

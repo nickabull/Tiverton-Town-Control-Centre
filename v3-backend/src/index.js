@@ -449,7 +449,7 @@ async function enqueuePageRequest(env,actor,id,request){
  const prior=await env.DB.prepare("SELECT issue_id,target_page_id,actor,detail_json FROM activity_events WHERE id=? AND action='page.request'").bind(requestId).first();
  if(prior){
   let details={};try{details=JSON.parse(prior.detail_json)}catch{}
-  if(prior.issue_id===id&&prior.target_page_id===pageId&&prior.actor===actor&&details.version===version&&details.text===text)return json({ok:true,id:requestId,status:"queued",duplicate:true});
+  if(prior.issue_id===id&&prior.target_page_id===pageId&&prior.actor===actor&&details.version===version&&details.text===text){const receipt=await requestReceipt(env,id,requestId,actor);return json(receipt?{ok:true,...receipt,duplicate:true}:{ok:true,id:requestId,status:"queued",duplicate:true})}
   return failure("Request ID is already in use",409);
  }
  const issue=await requireIssue(env,id);
@@ -463,9 +463,68 @@ async function enqueuePageRequest(env,actor,id,request){
  if(result.meta?.changes!==1)return failure("Cloud revision changed; request was not queued",409);
  return json({ok:true,id:requestId,status:"queued",dispatch:"not_connected"},201);
 }
-async function listPageRequests(env,id){
- const rows=await env.DB.prepare("SELECT id,issue_id,target_page_id,actor,detail_json,created_at FROM activity_events WHERE issue_id=? AND action='page.request' ORDER BY created_at DESC LIMIT 100").bind(id).all();
- return json({ok:true,requests:(rows.results||[]).map(row=>({id:row.id,issue_id:row.issue_id,page_id:row.target_page_id,created_at:row.created_at,actor:row.actor,...JSON.parse(row.detail_json)}))});
+// The first executable request type is deliberately narrow: a known cover
+// footer alignment. Other natural-language requests remain queued for review.
+const COVER_FOOTER_REQUEST=/^(?:(?:can|could|would) you )?(?:please )?(?:centre|center) the three lines(?: of text)? at the bottom[.!?]?$/i;
+function footerAlignment(doc,pageId){
+ const cover=doc.pages.find(p=>p.include!==false);
+ if(!cover||cover.id!==pageId||pageId!=="issue-20261114-p01"||cover.locked||cover.signedOff||cover.automationProtected)throw Error("This command is only available on the editable standard cover.");
+ const rules=[/^TIVERTON TOWN V .+$/i,/^SOUTHERN LEAGUE DIVISION ONE SOUTH$/i,/^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]* \d{1,2}.*\bKO\b.*\bStadium$/i];
+ const layers=rules.map(re=>{
+  const found=(cover.layers||[]).filter(l=>l.type==="text"&&typeof l.text==="string"&&re.test(l.text.trim()));
+  if(found.length!==1||found[0].hidden||found[0].locked||found[0].automationProtected||!Number.isFinite(found[0].x)||!Number.isFinite(found[0].w)||found[0].w<=0||/(?:text-align\s*:|\balign\s*=)/i.test(found[0].richHtml||""))throw Error("Cover footer not safely identifiable. Manual review needed.");
+  return found[0];
+ });
+ if(new Set(layers.map(l=>l.id)).size!==3||layers.some(l=>Math.abs(l.x-layers[0].x)>0.01||Math.abs(l.w-layers[0].w)>0.01)||Math.abs(layers[0].x+layers[0].w/2-297.5)>1||layers.some(l=>!Number.isFinite(l.y)||l.y<650))throw Error("Cover footer frames differ. Manual review needed.");
+ return layers.map(l=>({id:l.id,before:l.align,after:"center"}));
+}
+async function requestReceipt(env,id,requestId,actor){
+ const result=await env.DB.prepare("SELECT detail_json FROM activity_events WHERE id=? AND issue_id=? AND actor=? AND action='page.request.applied'").bind(requestId+":applied",id,actor).first();
+ return result?JSON.parse(result.detail_json):null;
+}
+async function listPageRequests(env,id,actor){
+ const issue=await requireIssue(env,id);if(!issue)return failure("Issue not found",404);
+ const rows=await env.DB.prepare("SELECT q.id,q.issue_id,q.target_page_id,q.actor,q.detail_json,q.created_at,a.detail_json AS receipt_json FROM activity_events q LEFT JOIN activity_events a ON a.id=q.id||':applied' AND a.issue_id=q.issue_id AND a.actor=q.actor AND a.action='page.request.applied' WHERE q.issue_id=? AND q.actor=? AND q.action='page.request' ORDER BY q.created_at DESC LIMIT 100").bind(id,actor).all();
+ const requests= [];
+ for(const row of rows.results||[]){
+  const detail=JSON.parse(row.detail_json),receipt=row.receipt_json?JSON.parse(row.receipt_json):null;
+  requests.push({id:row.id,issue_id:row.issue_id,page_id:row.target_page_id,created_at:row.created_at,...detail,status:receipt?"applied":issue.current_version!==detail.version?"review": "queued",supported:COVER_FOOTER_REQUEST.test(detail.text),receipt});
+ }
+ return json({ok:true,requests});
+}
+async function applyPageRequest(env,actor,id,requestId){
+ if(!/^[0-9a-f-]{36}$/.test(requestId))return failure("Invalid request identifier",400);
+ const queued=await env.DB.prepare("SELECT id,target_page_id,detail_json,revision_id FROM activity_events WHERE id=? AND issue_id=? AND actor=? AND action='page.request'").bind(requestId,id,actor).first();
+ if(!queued)return failure("Your request was not found",404);
+ const existing=await requestReceipt(env,id,requestId,actor);
+ if(existing)return json({ok:true,...existing,duplicate:true});
+ const detail=JSON.parse(queued.detail_json);
+ if(!COVER_FOOTER_REQUEST.test(detail.text))return failure("This request is awaiting manual review. No changes made.",400);
+ const issue=await requireIssue(env,id);
+ if(!issue||!id.startsWith("work_")||issue.status!=="draft"||issue.current_version!==detail.version)return failure("Cloud revision changed; request needs review against the new version.",409);
+ const previous=await env.DB.prepare("SELECT id,snapshot_json FROM issue_revisions WHERE issue_id=? AND version=?").bind(id,detail.version).first();
+ if(!previous||previous.id!==queued.revision_id)return failure("Request revision cannot be verified.",409);
+ const doc=JSON.parse(previous.snapshot_json);
+ let plan;try{plan=footerAlignment(doc,queued.target_page_id)}catch(e){return failure(e.message,409)}
+ const page=doc.pages.find(p=>p.id===queued.target_page_id),changes=plan.filter(x=>x.before!==x.after);
+ for(const c of changes)page.layers.find(l=>l.id===c.id).align=c.after;
+ const time=now(),rev=changes.length?uid():previous.id,version=detail.version+(changes.length?1:0),event=requestId+":applied";
+ const receipt={id:requestId,status:"applied",issue_id:id,page_id:queued.target_page_id,page_name:detail.page_name,version,revision_id:rev,changes:changes.length,layer_ids:plan.map(x=>x.id)};
+ const batch=[];
+ if(changes.length){
+  const serialized=JSON.stringify(doc);if(bytes(serialized)>MAX_SNAPSHOT_BYTES)return failure("Document size limit",413);
+  batch.push(env.DB.prepare("INSERT INTO issue_revisions(id,issue_id,version,snapshot_json,summary,actor,created_at) SELECT ?,id,?,?,?,?,? FROM programme_issues WHERE id=? AND current_version=? AND NOT EXISTS(SELECT 1 FROM activity_events WHERE id=?)").bind(rev,version,serialized,"Ask Tivvy: centre cover footer",actor,time,id,detail.version,event));
+  batch.push(env.DB.prepare("UPDATE programme_issues SET current_version=?,updated_at=? WHERE id=? AND current_version=? AND EXISTS(SELECT 1 FROM issue_revisions WHERE id=?)").bind(version,time,id,detail.version,rev));
+  batch.push(env.DB.prepare("INSERT INTO activity_events(id,issue_id,revision_id,actor,action,target_page_id,detail_json,created_at) SELECT ?,?,?,?,'page.request.applied',?,?,? FROM issue_revisions WHERE id=?").bind(event,id,rev,actor,queued.target_page_id,JSON.stringify(receipt),time,rev));
+  for(const c of changes)batch.push(env.DB.prepare("INSERT INTO activity_events(id,issue_id,revision_id,actor,action,target_page_id,target_layer_id,before_json,after_json,detail_json,created_at) SELECT ?,?,?,?,?,?,?,?,?,?,? FROM issue_revisions WHERE id=?").bind(uid(),id,rev,actor,"layer.property.change",queued.target_page_id,c.id,JSON.stringify(c.before??null),JSON.stringify(c.after),JSON.stringify({field:"align",from_version:detail.version,to_version:version}),time,rev));
+ }else{
+  batch.push(env.DB.prepare("INSERT INTO activity_events(id,issue_id,revision_id,actor,action,target_page_id,detail_json,created_at) SELECT ?,?,?,?,'page.request.applied',?,?,? FROM programme_issues WHERE id=? AND current_version=? AND NOT EXISTS(SELECT 1 FROM activity_events WHERE id=?)").bind(event,id,rev,actor,queued.target_page_id,JSON.stringify(receipt),time,id,detail.version,event));
+ }
+ // Revision, exact completed receipt and field audit commit atomically.
+ try{await env.DB.batch(batch)}catch(e){const replay=await requestReceipt(env,id,requestId,actor);if(replay)return json({ok:true,...replay,duplicate:true});throw e}
+ const confirmed=await requestReceipt(env,id,requestId,actor);
+ if(!confirmed)return failure("Cloud changed while applying the request; review required.",409);
+ return json({ok:true,...confirmed});
 }
 
 // Immutable original printed-programme reference JPEGs. These are separate from
@@ -1876,7 +1935,7 @@ function fullDesignerTrialPortal(){
  <button id="open">OPEN</button><select id="pages" disabled><option value="">Choose page</option></select>
  <button id="save" class="gold" disabled>SAVE CLOUD REVISION</button>
  </div><div class="toolbar"><span id="cloudStatus" role="status" style="font-weight:700;color:#ffd27d">Cloud not opened</span><button id="backupNow" disabled>DOWNLOAD RECOVERY JSON</button><a href="/editorial-import" target="_blank" rel="noopener">EDITORIAL IMPORT</a><button id="refresh" disabled>RELOAD CLOUD COPY</button><button id="check" disabled>CHECK FOR OTHER EDITS</button>
- <button id="downloadProgramme" class="gold" disabled>DOWNLOAD PROGRAMME</button><button id="proofOpen" disabled>EDITORIAL CHECK</button><button id="assistantOpen" disabled>TIVVY ASSISTANT</button><button id="productionOpen" class="gold" disabled>⚡ PRODUCTION CENTRE</button></div><div class="toolbar"><button id="reviewArtwork" disabled>ARTWORK INVENTORY</button><a id="referenceMigrationLink" href="/reference-migration">REFERENCE PAGES</a>
+ <button id="downloadProgramme" class="gold" disabled>DOWNLOAD PROGRAMME</button><button id="proofOpen" disabled>EDITORIAL CHECK</button><button id="assistantOpen" disabled>ASK TIVVY</button><button id="productionOpen" class="gold" disabled>⚡ PRODUCTION CENTRE</button></div><div class="toolbar"><button id="reviewArtwork" disabled>ARTWORK INVENTORY</button><a id="referenceMigrationLink" href="/reference-migration">REFERENCE PAGES</a>
  <button id="viewReference" disabled>VIEW SOURCE PDF PAGE</button>
  <a href="/cloud-workspace">PREVIOUS CLOUD WORKSPACE</a></div></header>
  <div id="state" role="status">Verifying cloud access and listing working copies…</div>
@@ -1890,7 +1949,7 @@ function fullDesignerTrialPortal(){
  <p>Open a previously created separate cloud working copy. The full V3 editor will appear unchanged, with its typography, rich text, layer controls, resizing and zoom. Changes are automatically sent to D1 with a read-back confirmation and local browser recovery.</p>
  <p style="margin-top:12px"><strong>Cloud edition:</strong> your original GitHub Pages drafts and historical cloud archive are not changed. Reference PDF pages can be imported from the ORIGINAL ZIP using the REFERENCE PAGES link; native preview/tracing only activates after verified import. Brand-new embedded images still require cloud asset registration.</p></div>
  <div id="workspace"><aside id="navigation" hidden><div id="navSticky"><h2>PROGRAMME PAGES</h2><div class="jumpRow"><label for="jumpPage">JUMP TO</label><input id="jumpPage" type="number" min="1" step="1" placeholder="Page" aria-label="Jump to included programme page"><button id="jumpGo">GO</button></div><div class="pageManage"><button type="button" id="renamePage" disabled>RENAME PAGE</button><button type="button" id="floatPage" disabled>FLOAT PAGE</button><button id="newPage" disabled>+ PAGE</button><button id="duplicatePage" disabled>DUPLICATE PAGE</button><button id="pageUp" disabled>↑ MOVE PAGE</button><button id="pageDown" disabled>↓ MOVE PAGE</button><button id="deletePage" disabled>DELETE PAGE</button><button id="recoverPage" disabled>RECOVER PAGE</button></div><p id="pageCount" aria-live="polite"></p><p id="pageListHint">↑ ↓ on page list · previews show current layers</p></div><div id="navScroll"><section id="proofAlert" hidden aria-live="polite"><button type="button" id="proofAlertX" aria-label="Dismiss page warning" style="float:right;padding:2px 8px;width:auto">×</button><strong id="proofAlertTitle"></strong><p id="proofAlertText"></p><button id="proofAlertReview" type="button">REVIEW ERRORS</button><button id="proofAlertLater" type="button">DISMISS FOR NOW</button></section><div id="pageList"></div><details><summary style="cursor:pointer">Legacy page tools</summary><button id="convertLegacy" class="gold" disabled>USE ORIGINAL PAGE ARTWORK</button><p id="convertHint" style="font-size:11px;margin:6px 0"></p></details><h2>EDITORIAL CHECK · CURRENT PAGE</h2><label><input type="checkbox" id="proofLines" checked> Red underlines</label><div id="editorialWarnings" aria-live="polite"></div></div></aside><iframe id="frame" title="Tivvy Programme Designer" hidden></iframe></div>
- <dialog id="productionDialog" style="width:min(1050px,94vw);max-height:88vh;background:#202226;color:#fff;border:2px solid #ffda00;border-radius:8px;padding:20px;overflow:auto"><button id="productionClose" style="float:right" aria-label="Close production centre">×</button><h2 style="color:#ffda00">TIVVY · PROGRAMME MISSION CONTROL</h2><p id="productionRevision"></p><p style="margin:8px 0">Verified matrix, standings, date captions and dependent team summaries. Other sections are checks only. Manual artwork and overrides are protected.</p><label>Matchday source date <input id="productionDate" type="date"></label> <span id="fixtureSuggestion" aria-live="polite" style="display:block;margin:7px 0"></span><button id="productionRun" class="gold" style="font-size:18px;padding:15px">⚡ RUN PRODUCTION CHECKS</button><details id="productionCover" open style="margin:12px 0;padding:12px;border:1px solid #777;border-radius:8px"><summary><strong>1. Cover · fixture, issue number and crest</strong></summary><p>Keep the photo and crop you’ve chosen. The fixture date above supplies the opponent, date and kick-off. Enter the issue number and optionally name the cover player.</p><label>Issue number <input id="coverIssue" type="text" inputmode="numeric" maxlength="3" size="5"></label> <label>Cover player (optional) <input id="coverPlayer" type="text" maxlength="50" placeholder="Keep current name"></label> <button type="button" id="coverPreview">PREVIEW COVER</button> <button type="button" id="coverApply" class="gold" disabled>APPLY COVER UPDATE</button><p id="coverStatus" role="status"></p><ul id="coverDiff"></ul></details><p id="productionStatus" role="status" style="margin:10px 0"></p><section style="padding:12px;background:#17191c;border:1px solid #666;margin:12px 0"><strong id="missionVerdict" style="font-size:22px;color:#ffd200">STANDBY</strong><p id="missionCount"></p><progress id="missionBar" max="4" value="0" style="width:100%;height:24px;accent-color:#ffd200"></progress><p id="missionReadiness"></p><div id="missionLog" role="log" style="max-height:130px;overflow:auto"></div></section><div id="productionGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:8px"></div><details style="margin:12px 0"><summary>Technical audit log / exact changes</summary><section id="productionDataPreview" aria-live="polite"></section></details><label><input type="checkbox" id="productionDataConsent" disabled> Approve displayed data and dependent text changes, including reviewed standings overrides.</label> <button id="productionApply" class="gold" disabled style="font-size:19px;padding:15px">🚀 LAUNCH PROGRAMME REFRESH</button><p style="margin:12px 0"><label><input id="productionApproval" type="checkbox" disabled> I have reviewed this revision, including manually sourced content and artwork.</label></p><button id="productionExport" disabled>OPEN PDF / PNG EXPORT</button><button id="productionProof">EDITORIAL HEALTH CHECK</button></dialog><aside id="assistantPanel" hidden style="position:fixed;right:14px;bottom:14px;width:min(360px,90vw);max-height:75vh;overflow:auto;z-index:1100;background:#24262a;border:2px solid #ffda00;border-radius:8px;padding:14px;box-shadow:0 6px 24px #0009"><button id="assistantClose" style="float:right" aria-label="Close assistant">×</button><h2 style="color:#ffda00;font-size:16px">TIVVY ASSISTANT</h2><p id="assistantContext"></p><p style="margin:8px 0;color:#ccc">Local commands · no external AI connection. Try “swap page 3 with page 29”, “move page 12 to page 20”, “float page 17”, or “rename page: New title”, “float page”, “include page”, or “replace text: old wording → new wording”.</p><div id="assistantLog" role="log" aria-live="polite" style="white-space:pre-wrap;max-height:230px;overflow:auto"></div><textarea id="assistantInput" rows="3" maxlength="2000" style="width:100%;margin:8px 0" placeholder="What would you like to change?"></textarea><button id="assistantPrepare">PREVIEW CHANGE</button> <button id="assistantApply" class="gold" disabled>APPLY CHANGE</button><button id="assistantCancel" disabled>CANCEL</button><hr><h3 style="color:#ffda00">REQUEST WORK ON THIS PAGE</h3><p>Save a private page-specific request. Requests are recorded but not dispatched to Izzy automatically yet.</p><button id="assistantQueue" type="button" class="gold">QUEUE PAGE REQUEST</button> <button id="assistantQueueRefresh" type="button">VIEW QUEUED</button><div id="assistantQueueLog" role="status" style="margin-top:8px"></div></aside><section id="liveProofAlert" hidden role="status" style="position:fixed;top:105px;right:24px;z-index:1000;width:min(390px,85vw);background:#303236;border:2px solid #ffda00;color:#fff;padding:12px;box-shadow:0 5px 20px #0008;border-radius:5px"><button type="button" id="liveProofClose" aria-label="Dismiss editorial notification" style="float:right;padding:2px 8px">×</button><strong style="color:#ffda00">EDITORIAL CHECK · NEW FINDING</strong><div id="liveProofRows"></div></section><dialog id="proofDialog" style="max-width:850px;width:90vw;max-height:80vh;overflow:auto"><h2>EDITORIAL HEALTH CHECK · WHOLE PROGRAMME</h2><p id="proofSummary"></p><button id="proofClose">CLOSE</button> <button id="proofAddName">TEACH NAME VARIATION</button><div id="proofResults"></div></dialog>
+ <dialog id="productionDialog" style="width:min(1050px,94vw);max-height:88vh;background:#202226;color:#fff;border:2px solid #ffda00;border-radius:8px;padding:20px;overflow:auto"><button id="productionClose" style="float:right" aria-label="Close production centre">×</button><h2 style="color:#ffda00">TIVVY · PROGRAMME MISSION CONTROL</h2><p id="productionRevision"></p><p style="margin:8px 0">Verified matrix, standings, date captions and dependent team summaries. Other sections are checks only. Manual artwork and overrides are protected.</p><label>Matchday source date <input id="productionDate" type="date"></label> <span id="fixtureSuggestion" aria-live="polite" style="display:block;margin:7px 0"></span><button id="productionRun" class="gold" style="font-size:18px;padding:15px">⚡ RUN PRODUCTION CHECKS</button><details id="productionCover" open style="margin:12px 0;padding:12px;border:1px solid #777;border-radius:8px"><summary><strong>1. Cover · fixture, issue number and crest</strong></summary><p>Keep the photo and crop you’ve chosen. The fixture date above supplies the opponent, date and kick-off. Enter the issue number and optionally name the cover player.</p><label>Issue number <input id="coverIssue" type="text" inputmode="numeric" maxlength="3" size="5"></label> <label>Cover player (optional) <input id="coverPlayer" type="text" maxlength="50" placeholder="Keep current name"></label> <button type="button" id="coverPreview">PREVIEW COVER</button> <button type="button" id="coverApply" class="gold" disabled>APPLY COVER UPDATE</button><p id="coverStatus" role="status"></p><ul id="coverDiff"></ul></details><p id="productionStatus" role="status" style="margin:10px 0"></p><section style="padding:12px;background:#17191c;border:1px solid #666;margin:12px 0"><strong id="missionVerdict" style="font-size:22px;color:#ffd200">STANDBY</strong><p id="missionCount"></p><progress id="missionBar" max="4" value="0" style="width:100%;height:24px;accent-color:#ffd200"></progress><p id="missionReadiness"></p><div id="missionLog" role="log" style="max-height:130px;overflow:auto"></div></section><div id="productionGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:8px"></div><details style="margin:12px 0"><summary>Technical audit log / exact changes</summary><section id="productionDataPreview" aria-live="polite"></section></details><label><input type="checkbox" id="productionDataConsent" disabled> Approve displayed data and dependent text changes, including reviewed standings overrides.</label> <button id="productionApply" class="gold" disabled style="font-size:19px;padding:15px">🚀 LAUNCH PROGRAMME REFRESH</button><p style="margin:12px 0"><label><input id="productionApproval" type="checkbox" disabled> I have reviewed this revision, including manually sourced content and artwork.</label></p><button id="productionExport" disabled>OPEN PDF / PNG EXPORT</button><button id="productionProof">EDITORIAL HEALTH CHECK</button></dialog><aside id="assistantPanel" hidden style="position:fixed;right:14px;bottom:14px;width:min(360px,90vw);max-height:75vh;overflow:auto;z-index:1100;background:#24262a;border:2px solid #ffda00;border-radius:8px;padding:14px;box-shadow:0 6px 24px #0009"><button id="assistantClose" style="float:right" aria-label="Close assistant">×</button><h2 style="color:#ffda00;font-size:16px">ASK TIVVY</h2><p id="assistantContext"></p><p style="margin:8px 0;color:#ccc">Local commands · no external AI connection. Try “swap page 3 with page 29”, “move page 12 to page 20”, “float page 17”, or “rename page: New title”, “float page”, “include page”, or “replace text: old wording → new wording”.</p><div id="assistantLog" role="log" aria-live="polite" style="white-space:pre-wrap;max-height:230px;overflow:auto"></div><textarea id="assistantInput" rows="3" maxlength="2000" style="width:100%;margin:8px 0" placeholder="What would you like to change?"></textarea><button id="assistantPrepare">PREVIEW CHANGE</button> <button id="assistantApply" class="gold" disabled>APPLY CHANGE</button><button id="assistantCancel" disabled>CANCEL</button><hr><h3 style="color:#ffda00">REQUEST WORK ON THIS PAGE</h3><p>Save a private page-specific request. Supported cover requests can be applied here after review. Other requests are recorded for manual review; automated assistant dispatch is not connected.</p><button id="assistantQueue" type="button" class="gold">QUEUE PAGE REQUEST</button> <button id="assistantQueueRefresh" type="button">VIEW QUEUED</button><div id="assistantQueueLog" role="status" style="margin-top:8px"></div></aside><section id="liveProofAlert" hidden role="status" style="position:fixed;top:105px;right:24px;z-index:1000;width:min(390px,85vw);background:#303236;border:2px solid #ffda00;color:#fff;padding:12px;box-shadow:0 5px 20px #0008;border-radius:5px"><button type="button" id="liveProofClose" aria-label="Dismiss editorial notification" style="float:right;padding:2px 8px">×</button><strong style="color:#ffda00">EDITORIAL CHECK · NEW FINDING</strong><div id="liveProofRows"></div></section><dialog id="proofDialog" style="max-width:850px;width:90vw;max-height:80vh;overflow:auto"><h2>EDITORIAL HEALTH CHECK · WHOLE PROGRAMME</h2><p id="proofSummary"></p><button id="proofClose">CLOSE</button> <button id="proofAddName">TEACH NAME VARIATION</button><div id="proofResults"></div></dialog>
  <dialog id="artworkDialog"><h2>TIVVY · ADD / REPLACE ARTWORK</h2><p id="artworkTarget"></p><div class="artRow"><button id="artNew" class="gold">UPLOAD NEW ARTWORK</button><button id="artExisting">SEARCH ARTWORK LIBRARY</button><button id="artViv">SEARCH VIV’S FLICKR</button></div><section id="artUpload"><label>Original image <input id="artFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label><label>Artwork title<input id="artTitle" maxlength="160"></label><div class="artRow"><label>Category<select id="artCategory"><option>Promotional artwork</option><option>Match photograph</option><option>Player graphic</option><option>Sponsor advert</option><option>Club crest</option><option>Background / branding</option><option>Other</option></select></label><label>Photographer / artwork credit<input id="artCredit" maxlength="160"></label></div><label>Opponent / fixture<input id="artFixture" maxlength="180"></label><label>Description<textarea id="artDescription" maxlength="1200"></textarea></label><label>Search tags (comma separated)<input id="artTags" maxlength="600"></label></section><section id="artSearch" hidden><div class="artRow"><input id="artQuery" aria-label="Search artwork" placeholder="Search titles, tags, credits…"><button id="artFind">SEARCH</button></div><div id="artVivOptions" hidden><label>Flickr album <select id="artVivAlbum"><option value="">All Flickr albums</option></select></label><label><input id="artVivRights" type="checkbox"> I have permission to use this photo in the programme. Credit: Viv Curtis.</label><div class="artRow" id="artVivPaging" hidden><button id="artVivPrev" type="button" disabled>PREVIOUS</button><span id="artVivRange"></span><button id="artVivNext" type="button" disabled>NEXT</button></div></div><div class="artPickerGrid"><div id="artworkResults"></div><div><img id="artPreview" hidden alt="Selected artwork preview" style="width:100%;height: min(42vh,440px);object-fit:contain;background:#141517"><p id="artPreviewLabel">Choose an image to preview it.</p><a id="artVivSource" hidden target="_blank" rel="noopener noreferrer">View original on Flickr</a></div></div></section><label>Layer name in programme<input id="artLayerName" maxlength="90"></label><label id="artPlacementLabel">Placement<select id="artPlacement"><option value="auto">Automatic · A4 fills page</option><option value="full">Fit to full A4 page</option><option value="standard">Standard image layer</option></select></label><p id="artworkStatus" role="status"></p><div class="artRow"><button id="artInsert" class="gold">VERIFY &amp; INSERT</button><button id="artCancel">CANCEL</button></div></dialog>
  <dialog id="artInventory"><h2 style="color:#ffda00">ARTWORK INVENTORY · CURRENT PROGRAMME</h2><p>Review unique artwork references and suggested names from the pages and layers using them. No metadata or image bytes are changed by this review. Archived artwork needs separate safe library registration.</p><p id="artInventorySummary"></p><div id="artInventoryList"></div><p><button id="inventoryDownload" class="gold">DOWNLOAD METADATA REVIEW</button> <a href="/artwork-library" target="_blank" rel="noopener">Open Artwork Library</a> <button id="inventoryClose">CLOSE</button></p></dialog>
  <script>
@@ -2577,15 +2636,41 @@ function planVerifiedTables(pages,data){
  let queuePending=null,queueBusy=false;
  async function refreshPageRequests(){
   if(!copy||!page())return;
-  const issue=copy.issue.id,selected=pageId,el=$("assistantQueueLog");
+  const issue=copy.issue.id,el=$("assistantQueueLog");
   try{
    const result=await api(API+encodeURIComponent(issue)+"/page-requests");
-   if(copy.issue.id!==issue||pageId!==selected)return;
+   if(copy.issue.id!==issue)return;
    el.replaceChildren();
-   const requests=(result.requests||[]).filter(r=>r.page_id===selected);
-   if(!requests.length){el.textContent="No queued requests for this page.";return}
-   for(const r of requests){const line=document.createElement("p");line.textContent="Queued · v"+r.version+" · "+r.text;el.append(line)}
+   const requests=result.requests||[];
+   if(!requests.length){el.textContent="No queued requests for this programme.";return}
+   for(const r of requests){
+    const line=document.createElement("p");
+    line.textContent=r.page_name+" · v"+r.version+" · "+r.text+" · "+(r.status==="applied"?"Applied v"+r.receipt.version:r.status==="review"?"Review: revision changed":r.supported?"Ready for review":"Awaiting manual review");
+    el.append(line);
+    if(r.supported&&r.status==="queued"){
+     const button=document.createElement("button");button.type="button";button.textContent="APPLY COVER FOOTER · "+r.page_name;
+     button.onclick=()=>void applyQueuedRequest(r);el.append(button);
+    }
+   }
   }catch(e){el.textContent="Could not read queued requests: "+e.message}
+ }
+ async function applyQueuedRequest(r){
+  if(queueBusy||!assistantReady()||!copy||copy.issue.id!==r.issue_id||copy.version!==r.version)return assistantSay("Wait for a verified matching revision, then review this request.");
+  if(!confirm("Centre only the three bottom text alignments on "+r.page_name+" at revision "+r.version+"? The current page selection will not change."))return;
+  const active=copy,expected=copy.version,at=serial,route=API+encodeURIComponent(active.issue.id)+"/page-requests/"+encodeURIComponent(r.id)+"/apply";
+  queueBusy=true;$("assistantQueue").disabled=true;$("frame").style.pointerEvents="none";
+  try{
+   let receipt;try{receipt=await api(route,{method:"POST"})}catch(e){if(!transient(e))throw e;receipt=await api(route,{method:"POST"})}
+   if(receipt.issue_id!==active.issue.id||receipt.page_id!==r.page_id||receipt.id!==r.id||receipt.status!=="applied")throw Error("Applied receipt could not be verified.");
+   const current=await api(API+encodeURIComponent(active.issue.id));
+   if(copy!==active||serial!==at||dirty||saving||pendingSave||copy.version!==expected||current.version!==receipt.version){if(copy===active)showConflict(current.version,"Request receipt returned, but current edits need review.");return}
+   const savedTarget=current.document.pages.find(p=>p.id===r.page_id);if(!savedTarget||!Array.isArray(receipt.layer_ids)||receipt.layer_ids.length!==3||!receipt.layer_ids.every(id=>savedTarget.layers.some(l=>l.id===id&&l.align==="center")))throw Error("Saved footer alignment did not match the receipt.");
+   const selected=pageId;copy=current;lastVerifiedAt=new Date().toLocaleTimeString("en-GB");setPages();refreshMini(r.page_id);
+   if(selected===r.page_id)openPage(selected);
+   else {renderNavigation();state("Ask Tivvy · "+r.page_name+" applied and cloud verified v"+receipt.version,"good")}
+   await refreshPageRequests();assistantSay("Applied · "+r.page_name+" · v"+receipt.version+" · "+receipt.changes+" alignment changes. All other pages retained.");
+  }catch(e){assistantSay("Request stopped: "+e.message);await refreshPageRequests()}
+  finally{queueBusy=false;$("assistantQueue").disabled=false;$("frame").style.pointerEvents=""}
  }
  $("assistantQueueRefresh").onclick=()=>void refreshPageRequests();
  $("assistantQueue").onclick=async()=>{
@@ -2602,7 +2687,7 @@ function planVerifiedTables(pages,data){
    if(!await checkRemote()||copy.issue.id!==ctx.issue||copy.version!==ctx.version||pageId!==ctx.page||serial!==ctx.serial||!assistantReady())throw Error("Page or revision changed");
    await api(API+encodeURIComponent(ctx.issue)+"/page-requests",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({request_id:id,version:ctx.version,page_id:ctx.page,text})});
    queuePending=null;
-   if(copy.issue.id===ctx.issue&&pageId===ctx.page){$("assistantInput").value="";await refreshPageRequests();assistantSay("Private page request saved. Automatic dispatch is not yet connected; no artwork changed.")}
+   if(copy.issue.id===ctx.issue&&pageId===ctx.page){$("assistantInput").value="";await refreshPageRequests();assistantSay("Private page request saved. Review its target before applying; no artwork changed.")}
   }catch(e){el.textContent="Request not confirmed: "+e.message}
   finally{queueBusy=false;$("assistantQueue").disabled=false}
  };
@@ -3392,8 +3477,10 @@ export default {
    if(!allowed(role,"read"))return failure("Forbidden",403);
    if(section==="editorial"&&method==="GET"&&allowed(role,"edit")){const review=await editorialReview(env,id,Number(url.searchParams.get("version")));return review?json(review):failure("Current revision required",409)}
    if(section==="editorial"&&method==="POST"&&allowed(role,"edit"))return await editorialAction(env,actor,id,request);
-   if(section==="page-requests"&&method==="GET"&&allowed(role,"edit"))return listPageRequests(env,id);
+   if(section==="page-requests"&&method==="GET"&&allowed(role,"edit"))return listPageRequests(env,id,actor);
    if(section==="page-requests"&&method==="POST"&&allowed(role,"edit"))return enqueuePageRequest(env,actor,id,request);
+   const applyRequest=section.match(/^page-requests\/([0-9a-f-]{36})\/apply$/);
+   if(applyRequest&&method==="POST"&&allowed(role,"edit"))return applyPageRequest(env,actor,id,applyRequest[1]);
    if(section==="reference-pages"&&method==="GET")return listReferencePages(env,id);
    const referencePage=section.match(/^reference-pages\/(\d{1,2})$/);
    if(referencePage){

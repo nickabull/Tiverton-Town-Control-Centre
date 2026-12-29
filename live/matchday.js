@@ -61,13 +61,17 @@
     return unfinished[0] ? configFromFixture(unfinished[0]) : {date: today};
   }
 
-  async function live(date) {
+  async function live(date,config=null) {
     const response = await fetch(collector + "/live?date=" + encodeURIComponent(date), {
       cache: "no-store", signal: AbortSignal.timeout(12000)
     });
     if (!response.ok) throw Error("Collector HTTP " + response.status);
     const value = await response.json();
-    if (value.matchday?.date !== date || value.matchday?.status !== "ok") throw Error("No official matchday data");
+    if (value.matchday?.date !== date || value.matchday?.status !== "ok") {
+      if(config?.date===date&&config.home&&config.away&&value.date===date&&Array.isArray(value.x?.posts)&&value.x.state==="ok")
+        return {...value,display:null,matchday:{date,status:"schedule-only",featured:{id:"schedule-only:"+config.id,home:config.home,away:config.away,kickoff:config.kickoff,status:"source-unavailable",score:null,events:[]},matches:[]}};
+      throw Error("No official matchday data");
+    }
     return value;
   }
 

@@ -102,6 +102,7 @@ header{padding:7px 10px}
 .mobile-switch button{padding:8px 5px;font-size:14px}
 }
 
+.event.feed-fwp{border-left-color:#f5cc72}.event.feed-fwp .source-label{color:#f5cc72}
 /* Official X posts, visibly separated from verified Southern League match incidents. */
 .x-post{background:#17181a;border-left:4px solid #c6a0ff;padding:10px;margin:8px 0;border-radius:4px;overflow-wrap:anywhere}
 .x-post-header{font-weight:700;color:#fff}
@@ -293,13 +294,15 @@ if(!m){
  const root=$("featuredEvents");root.replaceChildren();root.append(mk("p","muted",d?.status==="error"?"Official source unavailable: "+(d.error||"collector error"):d?.warning||"Awaiting today's official Southern League fixture data."));
  return;
 }
-$("featureScore").textContent=formatFixtureScore(m);
-$("featuredMeta").textContent=statusText(m)+" · Southern League source checked "+uk(d.checkedAt);
+const display=current.display?.date===EXPECTED_DATE&&current.display?.officialId===m.id?current.display:null;
+$("featureScore").textContent=display?.scoreSource==="fwp"?scoreText(display.score):formatFixtureScore(m);
+$("featuredMeta").textContent=(display?.scoreSource==="fwp"?"FWP SCORE · awaiting official confirmation":statusText(m))+" · Southern League source checked "+uk(d.checkedAt);
 const root=$("featuredEvents"),scroll=root.scrollTop;
 const oldWasAtTop=scroll<24;
 const stage=document.createElement("div");
 if(root.firstChild?.nodeType===Node.TEXT_NODE)root.textContent="";
-const events=Array.isArray(m.events)?[...m.events].sort((a,b)=>(Number(b.minute)||0)-(Number(a.minute)||0)):[];
+const feedEvents=display?.events||m.events;
+const events=Array.isArray(feedEvents)?[...feedEvents].sort((a,b)=>(Number(b.minute)||0)-(Number(a.minute)||0)):[];
 const teamMap=eventTeamMap(m);
 const todayPosts=[...(current.x?.state==="ok"?(current.x.posts||[]):[]),...manualFacebookPosts].filter(p=>String(p.createdAt||"").startsWith(EXPECTED_DATE));
 // A post's opening minute is attributed club commentary, never an official incident minute.
@@ -345,20 +348,22 @@ if(halfTimePosts.length)groups.push({label:"HT",order:45.5,minute:null,events:[]
 groups.sort((a,b)=>(b.order??b.minute??-1)-(a.order??a.minute??-1));
 for(const group of groups){
  const cluster=mk("section","timeline-cluster");
- const timelineKey=String(group.label??group.minute??"unknown")+"|"+group.events.map(e=>e.eventType+":"+person(e)).join(",")+"|"+group.posts.map(p=>p.id).join(",");
+ const timelineKey=String(group.label??group.minute??"unknown")+"|"+group.events.map(e=>[e.displayId||e.eventType+":"+person(e),e.source,e.confirmedBy,e.minuteLabel,e.sourceConflict].join(":")).join(",")+"|"+group.posts.map(p=>p.id).join(",");
  cluster.dataset.timelineKey=timelineKey;
- if(hasRenderedTimeline&&!lastTimelineKeys.has(timelineKey))cluster.classList.add("new-arrival");
+ const arrivalKey=String(group.label??group.minute??"unknown")+"|"+group.events.map(e=>eventKind(e)==="kind-goal"&&e.score?["goal",e.teamId,e.score.home,e.score.away].join(":"):e.eventType+":"+person(e)).join(",")+"|"+group.posts.map(p=>p.id).join(",");
+ cluster.dataset.arrivalKey=arrivalKey;
+ if(hasRenderedTimeline&&!lastTimelineKeys.has(arrivalKey))cluster.classList.add("new-arrival");
  if(group.events.some(e=>eventKind(e)==="kind-goal"))cluster.classList.add("kind-goal-cluster");
  const header=mk("div","cluster-header");
- header.append(mk("span","cluster-minute",group.label??(group.minute===null?"X":group.minute+"′")));
+ header.append(mk("span","cluster-minute",group.label??(group.minute===null?"X":(group.events.find(e=>e.minuteLabel)?.minuteLabel||group.minute+"′"))));
  const kinds=[...new Set(group.events.map(eventLabel))];
  if(group.posts.length)kinds.push(group.posts.some(p=>p.source==="facebook-manual")?"FACEBOOK FANS · MANUALLY RELAYED":group.label==="HT"?"𝕏 HALF TIME":"𝕏 CLUB COMMENTARY");
  header.append(mk("span","cluster-title",kinds.join(" · ")));
  cluster.append(header);
  for(const e of group.events){
-  const box=mk("div","event feed-sl "+eventKind(e)),top=mk("div","top");
-  box.append(mk("div","source-label","SOUTHERN LEAGUE · OFFICIAL DATA"));
-  top.append(mk("span","event-badge",eventLabel(e)));top.append(scoreTag(e.score,false));box.append(top);
+  const box=mk("div","event "+(e.source==="fwp"?"feed-fwp":"feed-sl")+" "+eventKind(e)),top=mk("div","top");
+  box.append(mk("div","source-label",e.source==="fwp"?"FOOTBALL WEB PAGES · AWAITING OFFICIAL CONFIRMATION":e.confirmedBy==="fwp"?"SOUTHERN LEAGUE · FWP CONFIRMED":"SOUTHERN LEAGUE · OFFICIAL DATA"));
+  top.append(mk("span","event-badge",eventLabel(e)));if(e.score)top.append(scoreTag(e.score,false));box.append(top);
   const team=teamFor(e,m,teamMap);
   if(eventType(e).includes("SUB")){if(team)box.append(mk("div","source",team));box.append(subDetails(e))}
   else box.append(mk("div","name",person(e)+(team?" · "+team:"")));
@@ -381,7 +386,7 @@ const existing=new Map([...root.children].filter(n=>n.dataset.timelineKey).map(n
 const wanted=[...stage.children].map(n=>existing.get(n.dataset.timelineKey)||n);
 wanted.forEach((node,i)=>{if(root.children[i]!==node)root.insertBefore(node,root.children[i]||null);});
 for(const node of [...root.children])if(!wanted.includes(node))node.remove();
-lastTimelineKeys=new Set([...root.querySelectorAll("[data-timeline-key]")].map(e=>e.dataset.timelineKey));
+lastTimelineKeys=new Set([...root.querySelectorAll("[data-timeline-key]")].map(e=>e.dataset.arrivalKey));
 hasRenderedTimeline=true;
 root.scrollTop=oldWasAtTop?0:scroll;
 }
@@ -508,6 +513,27 @@ function refreshClubLineup(){
   }
  }
 }
+function refreshFwpLineup(){
+ if(lineupLoaded)return;
+ const m=current.matchday?.featured, d=current.display;
+ if(!m||!d||d.date!==EXPECTED_DATE||d.officialId!==m.id)return;
+ const team=initials(m.home)==="tiverton town"?d.lineups?.home:d.lineups?.away;
+ if(!team||team.starters?.length!==11)return;
+ const content=$("lineupContent"), prior=content.querySelector(".fwp-lineup");
+ const key=JSON.stringify(team);
+ if(prior&&prior.dataset.lineupKey===key)return;
+ if(prior)prior.remove();
+ const box=mk("div","fwp-lineup");box.dataset.lineupKey=key;
+ box.append(mk("strong","","Football Web Pages team sheet · awaiting league verification"));
+ for(const [label,list] of [["Starting XI",team.starters],["Substitutes",team.substitutes||[]]]){
+  box.append(mk("strong","",label));
+  const ul=mk("ul","");
+  for(const p of list)ul.append(mk("li","",[p.number,shortPlayerName(p.name),p.captain?"(c)":""].filter(x=>x!=="").join(" ")));
+  box.append(ul);
+ }
+ if(!lastTeamPostUrl)content.replaceChildren(box);else content.append(box);
+ $("tivvyLineup").querySelector("summary").textContent=lastTeamPostUrl?"Tiverton team sheet · X + FWP":"Tiverton team sheet · Football Web Pages";
+}
 async function refreshLineup(){
  if(lineupLoaded||lineupPending||Date.now()-lastLineupCheck<60000)return;
  lineupPending=true;lastLineupCheck=Date.now();
@@ -560,15 +586,19 @@ async function refresh(){
  // if it is not deployed or cannot be reached. Never expose the X token here.
  let live=null,errors=[];
  try{
-  const value=await matchday.live(EXPECTED_DATE);
+  const value=await matchday.live(EXPECTED_DATE,fixture);
   if(value.matchday.featured&&!matchday.sameFixture(fixture,value.matchday.featured))
    throw Error("Official featured fixture mismatch");
   live=value;liveSource="live-service";
  }catch(err){errors.push("Live collector: "+err.message);liveSource="github-fallback";}
  if(live){
-  current.matchday=live.matchday;
+  if(live.matchday.status!=="schedule-only"||!current.matchday||current.matchday.status!=="ok"){
+   current.matchday=live.matchday;
+   current.display=live.display||null;
+  }
   if(live.x)current.x=live.x;
  }else{
+  current.display=null;
   const results=await Promise.allSettled([grab(matchdayPath),grab(backupPath),xPath?grab(xPath):Promise.resolve(current.x)]);
   if(results[0].status==="fulfilled"&&results[0].value?.date===EXPECTED_DATE&&matchday.sameFixture(fixture,results[0].value.featured))
    current.matchday=results[0].value;
@@ -577,10 +607,11 @@ async function refresh(){
   if(results[2].status==="fulfilled")current.x=results[2].value;
  }
  refreshClubLineup();
+ refreshFwpLineup();
  // Keep existing DOM (and open X cards) when no actual incident/post has changed.
  // The old version rebuilt the whole timeline every 15s, disrupting users.
  const signature=JSON.stringify({featured:current.matchday?.featured,matches:current.matchday?.matches,
-  posts:current.x?.posts,facebook:manualFacebookPosts,mode:liveSource,status:current.matchday?.status});
+  display:current.display&&{events:current.display.events,score:current.display.score,scoreSource:current.display.scoreSource},posts:current.x?.posts,facebook:manualFacebookPosts,mode:liveSource,status:current.matchday?.status});
  if(signature!==lastRenderSignature){renderFeatured();renderRight();lastRenderSignature=signature;}
  const d=current.matchday,good=d?.status==="ok"&&d.date===EXPECTED_DATE,backup=d?.status==="schedule-only",upToDate=good&&fresh(d);
  $("health").className="health "+(upToDate?"ok":good?"":"bad");

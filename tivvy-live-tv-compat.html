@@ -290,7 +290,7 @@ footer{position:relative;z-index:5;background:#080909;padding:0 .35vw;border-top
 /* Optical alignment and glyph clearance for condensed Antonio team names. */
 .broadcastbar .club{line-height:1.22;padding:.12em 0 .16em;align-self:center;overflow:visible}
 .broadcastbar .matchline{box-sizing:border-box}
-.tv-event.goal,.tv-event.yellow,.tv-event.red,.tv-event.sub,.tv-event{border-left-color:#65db9c}.tv-feed-sl{color:#65db9c;font:700 1.05vw Antonio,Impact,Arial,sans-serif;white-space:nowrap}.tv-event-main{flex-wrap:wrap;gap:.15vw .65vw}.tv-post.feed-x{border-left-color:#c6a2ff}.tv-post.feed-x .tv-post-label{color:#c6a2ff}.tv-post.feed-fb{border-left-color:#72baff}.tv-post.feed-fb .tv-post-label{color:#72baff}.tv-event-detail .on{color:#65db9c}.tv-event-detail .off{color:#ff7078}.tv-event.sub .tv-event-type{color:#65db9c}
+.tv-event.goal,.tv-event.yellow,.tv-event.red,.tv-event.sub,.tv-event{border-left-color:#65db9c}.tv-event.feed-fwp{border-left-color:#f5cc72}.tv-feed-fwp{color:#f5cc72;font:700 1.05vw Antonio,Impact,Arial,sans-serif;white-space:nowrap}.tv-feed-sl{color:#65db9c;font:700 1.05vw Antonio,Impact,Arial,sans-serif;white-space:nowrap}.tv-event-main{flex-wrap:wrap;gap:.15vw .65vw}.tv-post.feed-x{border-left-color:#c6a2ff}.tv-post.feed-x .tv-post-label{color:#c6a2ff}.tv-post.feed-fb{border-left-color:#72baff}.tv-post.feed-fb .tv-post-label{color:#72baff}.tv-event-detail .on{color:#65db9c}.tv-event-detail .off{color:#ff7078}.tv-event.sub .tv-event-type{color:#65db9c}
 /* Matchday artwork is confined to the empty timeline; the broadcast bars keep their geometry. */
 .tv-holding-art{position:absolute;top:.35vw;right:1vw;bottom:.35vw;left:1vw;display:flex;align-items:center;justify-content:center}
 .tv-holding-frame{width:100%;max-width:136vh}
@@ -388,7 +388,10 @@ footer{position:relative;z-index:5;background:#080909;padding:0 .35vw;border-top
   }
 
 
-  function live(date){return request(collector+"/live?date="+encodeURIComponent(date),12000).then(function(response){if(!response.ok)throw Error("Collector HTTP "+response.status);return response.json();}).then(function(value){if(!value.matchday||value.matchday.date!==date||value.matchday.status!=="ok")throw Error("No official matchday data");return value;});}
+  function live(date,config){return request(collector+"/live?date="+encodeURIComponent(date),12000).then(function(response){if(!response.ok)throw Error("Collector HTTP "+response.status);return response.json();}).then(function(value){if(!value.matchday||value.matchday.date!==date||value.matchday.status!=="ok"){
+     if(config&&config.date===date&&config.home&&config.away&&value.date===date&&value.x&&value.x.state==="ok"&&Array.isArray(value.x.posts)){
+      value.display=null;value.matchday={date:date,status:"schedule-only",featured:{id:"schedule-only:"+config.id,home:config.home,away:config.away,kickoff:config.kickoff,status:"source-unavailable",score:null,events:[]},matches:[]};return value;
+     }throw Error("No official matchday data");}return value;});}
   function teamKey(name) {
     return String(name || "").toLowerCase().replace(/\b(fc|afc)\b/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   }
@@ -498,11 +501,15 @@ function postsForMatch(){return [...(safeGet(payload,"x","posts")||[]),...manual
  if(!p.createdAt)return false;
  return Number.isFinite(Date.parse(p.createdAt))&&matchday.londonDate(new Date(p.createdAt))===date;
  }).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt))}
+function currentDisplay(match){
+ const d=payload&&payload.display;return !grubbReplay&&d&&d.date===date&&match&&d.officialId===match.id?d:null;
+}
 function timelineItems(){
  const match=safeGet(payload,"matchday","featured");if(!match)return [];
- const entries=(grubbReplay?(match.events||[]).filter(e=>Number(e.minute)<=replayMinute):(match.events||[])).map((event,i)=>({
+ const display=currentDisplay(match);
+ const entries=(grubbReplay?(match.events||[]).filter(e=>Number(e.minute)<=replayMinute):((display&&display.events)||match.events||[])).map((event,i)=>({
   kind:"incident",minute:Number.isFinite(Number(event.minute))?Number(event.minute):null,event,
-  key:"event:"+String(event._id||event.id||[event.minute,event.eventType,event.teamId,safeGet(event.person,"name"),safeGet(event.personOff,"name")].join("|"))
+  key:"event:"+String((kind(event)==="goal"&&event.score&&Number.isInteger(event.score.home)&&Number.isInteger(event.score.away)?"goal:"+event.teamId+":"+event.score.home+"-"+event.score.away:null)||event._id||event.id||event.displayId||[event.minute,event.eventType,event.teamId,safeGet(event.person,"name"),safeGet(event.personOff,"name")].join("|"))
  }));
  const minutes=entries.map(e=>e.minute).filter(m=>m!==null);
  // Two reissued club posts with the same substantive text are one TV moment.
@@ -629,9 +636,9 @@ function timelineGroups(){
  });
 }
 function incidentNode(item,m,map){
- const e=item.event,el=element("div","tv-event "+kind(e));
+ const e=item.event,el=element("div","tv-event "+kind(e)+(e.source==="fwp"?" feed-fwp":""));
  const line=element("div","tv-event-main");
- line.append(element("strong","tv-feed-sl","SOUTHERN LEAGUE"));
+ line.append(element("strong",e.source==="fwp"?"tv-feed-fwp":"tv-feed-sl",e.source==="fwp"?"FWP · PROVISIONAL":e.confirmedBy==="fwp"?"SOUTHERN LEAGUE + FWP":"SOUTHERN LEAGUE"));
  line.append(element("strong","tv-event-type",label(e)));
  line.append(element("span","tv-event-team",team(e,m,map)));
  el.append(line);
@@ -729,7 +736,7 @@ function drawTimeline(){
   const cluster=element("section","tv-moment");
   if(group.items.some(x=>x.kind==="incident"&&kind(x.event)==="goal"))cluster.classList.add("goal-moment");
   const extra=group.standalone?stoppageMinute(group.items[0].post):null;
-  const minute=element("div","tv-moment-minute",group.minute===null?"𝕏":extra?extra.label:group.minute+"′");
+  const minute=element("div","tv-moment-minute",group.minute===null?"𝕏":extra?extra.label:(group.items.find(x=>x.kind==="incident"&&x.event.minuteLabel)||{event:{}}).event.minuteLabel||group.minute+"′");
   const content=element("div","tv-moment-content");
   const ev=group.items.filter(x=>x.kind==="incident"),posts=group.items.filter(x=>x.kind==="post");
   // Match Centre presentation: an incident occupies the FULL width.
@@ -739,7 +746,7 @@ function drawTimeline(){
   if(ev.length)content.append(left);
   if(posts.length){
    const under=element("div","tv-moment-posts");
-   for(const item of posts.slice(0,focusMinute===null?1:2))under.append(clubNode(item));
+   for(const item of (focusMinute===null?posts:posts.slice(0,2)))under.append(clubNode(item));
    content.append(under);
   }
   if(!ev.length)content.classList.add("only-post");
@@ -765,7 +772,7 @@ function drawTimeline(){
  if(all.some(x=>!x.demo))holdingFinished=true;
  if(!all.length)drawWaiting(root,"Awaiting official match incidents and club commentary.",match.status);
  fitTimeline();
- $("eventFoot").textContent=all.filter(x=>x.kind==="incident").length+" official incidents · "+all.filter(x=>x.kind==="post"&&!x.demo).length+" club posts";
+ $("eventFoot").textContent=all.filter(x=>x.kind==="incident").length+" match incidents · "+all.filter(x=>x.kind==="post"&&!x.demo).length+" club posts";
  $("pageCount").textContent=grubbReplay?"AS IT HAPPENED · GRUBB 28′ + EARLIER REAL MATCH MOMENTS · NO SCROLL":focusMinute!==null?"HISTORICAL PREVIEW · 39′ GOAL + VERIFIED X"+focusMinute+"′ · NO SCROLL":"MOST RECENT MATCH MOMENTS · NO SCROLL";
  knownKeys=new Set(all.map(x=>x.key));initialized=true;
 }
@@ -812,10 +819,15 @@ if(demoMode){
 function updateHeader(){
  const d=safeGet(payload,"matchday"),m=safeGet(d,"featured");
  $("home").textContent=safeGet(m,"home")||config.home||"Tiverton Town";$("away").textContent=safeGet(m,"away")||config.away||"Fixture pending";
+ const display=currentDisplay(m);
  const matchStatus=String(safeGet(m,"status")||"");
  const underway=!!m&&(/live|progress|half|playing|second|first|extra|penalt/i.test(matchStatus)||isFinal(matchStatus));
  $("score").textContent=underway&&safeGet(m,"score")&&Number.isInteger(m.score.home)&&Number.isInteger(m.score.away)?m.score.home+"–"+m.score.away:config.kickoff||"—";
  $("state").textContent=underway?(isFinal(matchStatus)?"FULL TIME":matchStatus.replace(/([a-z])([A-Z])/g,"$1 $2").toUpperCase()):/postponed|cancelled|abandoned/i.test(matchStatus)?matchStatus.toUpperCase():prematchLabel();
+  if(display&&display.scoreSource==="fwp"&&display.score){
+   $("score").textContent=display.score.home+"–"+display.score.away;
+   $("state").textContent="FWP SCORE · AWAITING OFFICIAL";
+  }
   if(grubbReplay&&m){
    const earlier=(m.events||[]).filter(e=>Number(e.minute)<=replayMinute&&e.score&&Number.isInteger(e.score.home)&&Number.isInteger(e.score.away)).sort((a,b)=>Number(b.minute)-Number(a.minute));
    const score=safeGet(earlier[0],"score");
@@ -839,11 +851,14 @@ function refresh(){
       return null;
     }).then(function(snapshot){
       if(snapshot&&snapshot.date===date&&Array.isArray(snapshot.posts))manualFacebookPosts=snapshot.posts.filter(function(p){return p.source==="facebook-manual";});
-    }).catch(function(){}).then(function(){return matchday.live(date);}).then(function(value){
+    }).catch(function(){}).then(function(){return matchday.live(date,config);}).then(function(value){
  const match=value.matchday.featured;
  if(!matchday.sameFixture(config,match))throw Error("Official featured fixture not verified");
- payload=value;lastGood=Date.now();
- const sig=JSON.stringify({match:value.matchday.featured,x:safeGet(value.x,"posts"),facebook:manualFacebookPosts});
+ if(value.matchday.status==="schedule-only"&&payload&&payload.matchday&&payload.matchday.status==="ok"){
+  value.matchday=payload.matchday;value.display=payload.display;
+ }
+ payload=value;if(value.matchday.status==="ok")lastGood=Date.now();
+ const sig=JSON.stringify({match:value.matchday.featured,display:value.display&&{events:value.display.events,score:value.display.score,scoreSource:value.display.scoreSource},x:safeGet(value.x,"posts"),facebook:manualFacebookPosts});
  if(sig!==renderSig){drawTimeline();renderSig=sig}
  updateHeader();
 

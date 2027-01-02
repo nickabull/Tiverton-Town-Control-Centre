@@ -303,6 +303,18 @@ footer{position:relative;z-index:5;background:#080909;padding:0 .35vw;border-top
 .tv-moment.compact-history .tv-post-artwork{height:min(8vh,4.5vw);max-height:8vh}
 .tv-moment.compact-history .tv-post-viewhint{display:none}
 .tv-moment.compact-history .tv-post-copy{font-size:1.03vw;line-height:1.2}
+/* Exmouth away-day clubhouse holding card: only displayed in an empty verified fixture timeline. */
+.tv-exmouth-holding{width:auto;height:auto;max-width:142vh;margin:auto;flex-direction:column;justify-content:center;gap:1.15vw;padding:1.2vw 3vw 1.5vw;box-sizing:border-box;overflow:hidden;text-align:center;border:.13vw solid #4d4540;border-radius:.75vw;background:linear-gradient(150deg,rgba(255,219,0,.13) 0%,transparent 28%,transparent 68%,rgba(255,219,0,.1) 100%),radial-gradient(ellipse at center,#292923 0%,#151618 58%,#0c0d0e 100%);box-shadow:inset 0 .35vw 0 #ffdb00}
+.tv-exmouth-kicker{font:700 1.55vw Antonio,Impact,"Arial Narrow",Arial,sans-serif;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin:0}
+.tv-exmouth-matchup{display:flex;justify-content:center;align-items:center;width:100%;gap:2.1vw}
+.tv-exmouth-team{flex:1;min-width:0;text-align:center;display:flex;align-items:center;flex-direction:column;justify-content:center}
+.tv-exmouth-team img{display:block;width:15vw;height:15vw;max-width:26vh;max-height:26vh;object-fit:contain;margin:0 auto .5vw;filter:drop-shadow(0 .32vw .45vw #000)}
+.tv-exmouth-team strong{font:700 2.7vw/1.08 Antonio,Impact,"Arial Narrow",Arial,sans-serif;letter-spacing:.015em;color:#fff}
+.tv-exmouth-v{flex:none;width:6vw;height:6vw;border:.22vw solid var(--gold);border-radius:50%;background:#101113;color:var(--gold);display:flex;align-items:center;justify-content:center;font:700 2.9vw/1 Antonio,Impact,"Arial Narrow",Arial,sans-serif}
+.tv-exmouth-info{width:90%;border-left:.36vw solid var(--gold);padding:.65vw 1.2vw .8vw;background:#ffdb00;color:#111;border-radius:.28vw;box-shadow:0 .35vw 1vw #0008}
+.tv-exmouth-message{font:700 2.5vw/1.15 Antonio,Impact,"Arial Narrow",Arial,sans-serif;letter-spacing:.01em;margin:0}
+.tv-exmouth-sub{font:600 1.22vw/1.2 Antonio,Impact,"Arial Narrow",Arial,sans-serif;letter-spacing:.07em;color:#fff;margin:0;text-transform:uppercase}
+@media(max-aspect-ratio:16/9){.tv-exmouth-holding{gap:1.6vh;padding:1.8vh 3vw}.tv-exmouth-kicker{font-size:2.6vh}.tv-exmouth-team img{width:25vh;height:25vh}.tv-exmouth-team strong{font-size:4.7vh}.tv-exmouth-v{width:10vh;height:10vh;font-size:5vh}.tv-exmouth-message{font-size:4.1vh}.tv-exmouth-sub{font-size:2.05vh}}
 </style></head><body><main id="tv">
 <svg class="broadcast-ribbon top" viewBox="0 0 1600 88" preserveAspectRatio="none" aria-hidden="true">
 <defs><linearGradient id="broadcastGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#bd8600" stop-opacity="0"/><stop offset="31%" stop-color="#ffdb00"/><stop offset="53%" stop-color="#fff5a3"/><stop offset="76%" stop-color="#ffd000"/><stop offset="100%" stop-color="#b27d00" stop-opacity="0"/></linearGradient></defs>
@@ -693,12 +705,34 @@ function openClubArtwork(src,alt,caption){
 }
 function fitTimeline(){const root=$("events");root.classList.toggle("tight",root.scrollHeight>root.clientHeight+1)}
 let holdingFinished=false;
-function drawWaiting(root,message,status){
+function exmouthHoldingText(){return Number.isFinite(kickoffAt)&&Date.now()<kickoffAt?"Live match updates will appear here from 3.00pm":"Awaiting the first confirmed live match update";}
+ function drawExmouthHolding(root){
+  const holder=element("div","tv-holding-art tv-exmouth-holding");
+  holder.appendChild(element("div","tv-exmouth-kicker","AWAY DAY  ·  SATURDAY 2 JANUARY  ·  3.00PM"));
+  const row=element("div","tv-exmouth-matchup");
+  function clubCard(team,src){
+   const card=element("div","tv-exmouth-team"),crest=element("img");
+   crest.src=src;crest.alt=team+" club crest";
+   crest.onerror=function(){crest.style.visibility="hidden"};
+   card.appendChild(crest);card.appendChild(element("strong",null,team));return card;
+  }
+  row.appendChild(clubCard("EXMOUTH TOWN","https://static.wixstatic.com/media/8aa829_b4cc913ef31345aabfac3ebba6b7df54~mv2.png"));
+  row.appendChild(element("div","tv-exmouth-v","V"));
+  row.appendChild(clubCard("TIVERTON TOWN","https://static.wixstatic.com/media/8aa829_88bbff928f6b42f49eba4aef6c32fcb2~mv2.png"));
+  holder.appendChild(row);
+  const info=element("div","tv-exmouth-info"),msg=element("div","tv-exmouth-message",exmouthHoldingText());
+  msg.id="exmouthHoldingMessage";info.appendChild(msg);holder.appendChild(info);
+  holder.appendChild(element("div","tv-exmouth-sub","SOUTHERN LEAGUE DIVISION ONE SOUTH  ·  TIVVY LIVE"));
+  root.appendChild(holder);
+ }
+ function drawWaiting(root,message,status){
+  const exmouth=date==="2027-01-02"&&!!config.home&&matchday.sameFixture(config,{home:"Exmouth Town",away:"Tiverton Town"});
  const willand=date==="2026-12-26"&&!!config.home&&matchday.sameFixture(config,{home:"Tiverton Town",away:"Willand Rovers"});
  const slimbridge=date==="2026-12-12"&&!!config.home&&matchday.sameFixture(config,{home:"Tiverton Town",away:"Slimbridge"});
- const eligible=!holdingFinished&&!demoMode&&focusMinute===null&&(willand||slimbridge)&&
+ const eligible=!holdingFinished&&!demoMode&&focusMinute===null&&(willand||slimbridge||exmouth)&&
   !/full[ _-]*time|postponed|cancelled|abandoned/i.test(String(status||""));
  if(!eligible){root.appendChild(element("div","unknown",message));return}
+  if(exmouth){drawExmouthHolding(root);return}
  const holder=element("div","tv-holding-art"),frame=element("div","tv-holding-frame"),crop=element("div","tv-holding-crop");
  const artwork=element("img");
  artwork.alt="Tiverton Town v Slimbridge, Saturday 12 December, 3pm, Slee Blackwell Solicitors Stadium";
@@ -810,6 +844,7 @@ if(demoMode){
  // The TV layout opens directly to the ticker. Demos are opt-in buttons only.
 }
 function updateHeader(){
+  const holdingMessage=$("exmouthHoldingMessage");if(holdingMessage)holdingMessage.textContent=exmouthHoldingText();
  const d=safeGet(payload,"matchday"),m=safeGet(d,"featured");
  $("home").textContent=safeGet(m,"home")||config.home||"Tiverton Town";$("away").textContent=safeGet(m,"away")||config.away||"Fixture pending";
  const matchStatus=String(safeGet(m,"status")||"");

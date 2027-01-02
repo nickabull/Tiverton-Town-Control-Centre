@@ -14,8 +14,8 @@ const ukClock=date=>new Date().toLocaleTimeString("en-GB",{timeZone:"Europe/Lond
 
 const LEAGUE_TTL=20_000;
 const MATCH_POLL_MS=20_000;
-const FWP_SCHEMA_VERSION=2;
-const FWP_TTL=20_000; // one shared FootballWebPages request / 20 seconds (3/min, below 10/min limit)
+const FWP_SCHEMA_VERSION=3;
+const FWP_TTL=20_000; // one fixture list + one featured match detail / 20 seconds (6/min, below 10/min limit)
 const AUDIT_LIMIT=1800;
 const X_TTL=60_000; // 1-minute X refresh in the live match window; separate from 20-second football updates
 const MAX_X_CALLS_PER_DAY=210; // hard cap on paid X requests per matchday (about 3.5 hours at 1/min)
@@ -226,9 +226,63 @@ async function collectFWP(env,date){
  const comp=String(env.FWP_COMP_ID);
  if(!/^\d+$/.test(comp))return {status:"configuration-error",date,matches:[],warning:"FWP_COMP_ID must be numeric"};
  const url="https://api.footballwebpages.co.uk/v2/fixtures-results.json?comp="+encodeURIComponent(comp);
- const response=await fetch(url,{headers:{"FWP-API-Key":env.FWP_API_KEY,"Accept":"application/json"},cache:"no-store"});
+ const response=await fetch(url,{headers:{"FWP-API-Key":env.FWP_API_KEY,"Accept":"application/json"},cache:"no-store",signal:AbortSignal.timeout(3500)});
  if(!response.ok)throw Error("FWP HTTP "+response.status);
  return normaliseFWP(await response.json(),date);
+}
+function fwpMinute(value,extra){
+ const n=Number(value),x=extra==null?0:Number(extra);
+ return value!=null&&Number.isInteger(n)&&n>=1&&n<=120&&Number.isInteger(x)&&x>=0&&x<=30?{minute:n,minuteExtra:x}:null;
+}
+function fwpPerson(p){
+ if(!p||typeof p!=="object")return null;
+ const name=[p["first-name"],p["last-name"]].filter(x=>typeof x==="string"&&x.trim()).join(" ").trim();
+ return name?{name,id:p.id??null}:null;
+}
+function normaliseFWPDetail(payload,fixture,date,official){
+ const m=payload?.match,home=m?.["home-team"],away=m?.["away-team"];
+ if(!m||String(m.id)!==String(fixture.id)||m.date!==date||String(home?.id)!==String(fixture.homeId)||String(away?.id)!==String(fixture.awayId))throw Error("FWP detail identity mismatch");
+ const status=String(m.status?.short||"unknown");
+ const events=[];
+ for(const [side,t,teamId,team] of [["home",home,official.homeTeamId,official.home],["away",away,official.awayTeamId,official.away]]){
+  if(!teamId)continue;
+  const push=(type,minute,person,off=null,ordinal=null)=>{
+   if(!minute||!person)return;
+   const obj={eventType:type,...minute,teamId,team,person,source:"FootballWebPages",side,providerMatchId:m.id};
+   if(off)obj.personOff=off;
+   if(ordinal!==null)obj.goalOrdinal=ordinal;
+   obj.id="fwp:"+m.id+":"+side+":"+type+":"+minute.minute+":"+minute.minuteExtra+":"+String(person.id??person.name)+(ordinal!==null?":"+ordinal:"");
+   events.push(obj);
+  };
+  // Goal order uses verified provider ordering within each side, never a guessed scoreline across sides.
+  const rawGoals=Array.isArray(t.goals)?[...t.goals]:[];
+  const goals=rawGoals.filter(g=>fwpMinute(g.minute,g["minute-extra"])&&fwpPerson(g.player)).sort((a,b)=>Number(a.minute)-Number(b.minute)||Number(a["minute-extra"]||0)-Number(b["minute-extra"]||0)||Number(a.sort||0)-Number(b.sort||0));
+  // Incomplete goal list can still be inspected, but ordinal is only safe when all entries are valid.
+  const complete=goals.length===rawGoals.length&&Number.isInteger(t.score)&&t.score===goals.length;
+  goals.forEach((g,i)=>push(/\bpen\b/i.test(String(g.description||""))?"GOAL_FROM_PENALTY":"GOAL",fwpMinute(g.minute,g["minute-extra"]),fwpPerson(g.player),null,complete?i+1:null));
+  for(const l of Array.isArray(t["line-up"])?t["line-up"]:[]){
+   const p=fwpPerson(l.player);if(!p)continue;
+   if(l.cautioned)push("FIRST_YELLOW_CARD",fwpMinute(l.cautioned.minute,l.cautioned["minute-extra"]),p);
+   // Do not infer second yellow vs straight red from the absence/presence of earlier booking.
+   if(l["sent-off"])push("RED_CARD",fwpMinute(l["sent-off"].minute,l["sent-off"]["minute-extra"]),p);
+   if(l.substitution){const off=fwpPerson(l.substitution.replaced?.player||l.substitution.replaced);if(off)push("SUBSTITUTION",fwpMinute(l.substitution.minute,l.substitution["minute-extra"]),p,off);}
+  }
+ }
+ const unique=[...new Map(events.map(e=>[e.id,e])).values()].sort((a,b)=>a.minute-b.minute||a.minuteExtra-b.minuteExtra);
+ const actual=/^(FT|HT|AET|PEN|ET|LIVE|1H|2H|[0-9]{1,3}(?:\+[0-9]{1,2})?['’])$/i.test(status);
+ const score=actual&&Number.isInteger(home.score)&&home.score>=0&&Number.isInteger(away.score)&&away.score>=0?{home:home.score,away:away.score}:null;
+ return {status:"ok",checkedAt:stamp(),matchId:m.id,date,matchStatus:status,home:fixture.home,away:fixture.away,score,events:actual?unique:[]};
+}
+async function collectFWPDetail(env,date,result,official){
+ if(result.status!=="ok"||!official?.home||!official?.away||official.status==="Postponed")return {status:"not-available"};
+ const options=result.matches.filter(x=>x.home===official.home&&x.away===official.away&&Number.isInteger(x.id)&&x.homeId&&x.awayId);
+ if(options.length!==1)return {status:"unmatched"};
+ const fixture=options[0];
+ try{
+  const response=await fetch("https://api.footballwebpages.co.uk/v2/match.json?match="+encodeURIComponent(fixture.id),{headers:{"FWP-API-Key":env.FWP_API_KEY,"Accept":"application/json"},cache:"no-store",signal:AbortSignal.timeout(3500)});
+  if(!response.ok)throw Error("FWP detail HTTP "+response.status);
+  return normaliseFWPDetail(await response.json(),fixture,date,official);
+ }catch(e){return {status:"error",warning:String(e.message||e)}}
 }
 export class MatchCache {
  constructor(state,env){this.state=state;this.env=env;this.pending=null;}
@@ -293,6 +347,7 @@ export class MatchCache {
    record.fwpSchemaVersion=FWP_SCHEMA_VERSION;
    try{
     record.fwp=await collectFWP(this.env,date);
+     if(record.fwp.status==="ok")record.fwp.featured=await collectFWPDetail(this.env,date,record.fwp,record.matchday?.featured);
     record.fwpAt=Date.now();
     if(record.fwp.status==="ok")log("fwp","HTTP 200; "+record.fwp.matches.length+" matching fixtures");
     else log("fwp-config",record.fwp.warning||record.fwp.status);
@@ -353,7 +408,7 @@ export default {
   const url=new URL(request.url);
   if(request.method==="OPTIONS")return json({});
   if(request.method!=="GET")return json({error:"method not allowed"},405);
-  if(url.pathname==="/health")return json({status:"ok",service:"Tivvy Live collector",version:"2027.01.02-fwp-schema-v2",features:["autonomous-20-second-poll","simultaneous-matches","persistent-log","fixture-discovery","optional-fwp-20-second-crosscheck"]});
+  if(url.pathname==="/health")return json({status:"ok",service:"Tivvy Live collector",version:"2027.01.02-fwp-detail-v3",features:["autonomous-20-second-poll","simultaneous-matches","persistent-log","fixture-discovery","optional-fwp-20-second-crosscheck"]});
   if(url.pathname!=="/live"&&url.pathname!=="/log")return json({error:"not found"},404);
   const date=url.searchParams.get("date")||"2026-11-11";
   if(!validDate(date))return json({error:"Unsupported matchday"},400);

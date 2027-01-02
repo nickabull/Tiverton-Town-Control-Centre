@@ -14,6 +14,7 @@ const ukClock=date=>new Date().toLocaleTimeString("en-GB",{timeZone:"Europe/Lond
 
 const LEAGUE_TTL=20_000;
 const MATCH_POLL_MS=20_000;
+const FWP_SCHEMA_VERSION=2;
 const FWP_TTL=20_000; // one shared FootballWebPages request / 20 seconds (3/min, below 10/min limit)
 const AUDIT_LIMIT=1800;
 const X_TTL=60_000; // 1-minute X refresh in the live match window; separate from 20-second football updates
@@ -39,6 +40,12 @@ const inLiveWindow=(date,kickoff=FIXTURES[date]?.kickoff)=>{
  const [nh,nm]=n.clock.split(":").map(Number),t=nh*60+nm;
  return t>=start&&t<=end;
 };
+function shouldPollFWP(date,kickoff,record,now){
+ const n=ukNow();
+ if(n.date!==date||!kickoff||!/^([01]\d|2[0-3]):[0-5]\d$/.test(kickoff))return false;
+ if(inLiveWindow(date,kickoff))return now-(record.fwpAt||0)>=FWP_TTL;
+ return n.clock<kickoff&&record.fwpSchemaVersion!==FWP_SCHEMA_VERSION;
+}
 function recordAudit(record,source,type,detail){
  record.audit=Array.isArray(record.audit)?record.audit:[];
  record.audit.unshift({at:stamp(),source,type,detail});
@@ -282,7 +289,8 @@ export class MatchCache {
     log("southern-league",changed?"Source updated; fixtures/incidents changed":"HTTP 200; no incident changes");
    }catch(e){record.leagueAt=Date.now();log("southern-league-error",String(e.message||e));recordAudit(record,"southern-league","error",String(e.message||e));}
   }
-  if(inLiveWindow(date,kickoff)&&now-(record.fwpAt||0)>=FWP_TTL){
+  if(shouldPollFWP(date,kickoff||record.matchday?.featured?.kickoff,record,now)){
+   record.fwpSchemaVersion=FWP_SCHEMA_VERSION;
    try{
     record.fwp=await collectFWP(this.env,date);
     record.fwpAt=Date.now();
@@ -345,7 +353,7 @@ export default {
   const url=new URL(request.url);
   if(request.method==="OPTIONS")return json({});
   if(request.method!=="GET")return json({error:"method not allowed"},405);
-  if(url.pathname==="/health")return json({status:"ok",service:"Tivvy Live collector",version:"2027.01.02-fwp-schema-qa",features:["autonomous-20-second-poll","simultaneous-matches","persistent-log","fixture-discovery","optional-fwp-20-second-crosscheck"]});
+  if(url.pathname==="/health")return json({status:"ok",service:"Tivvy Live collector",version:"2027.01.02-fwp-schema-v2",features:["autonomous-20-second-poll","simultaneous-matches","persistent-log","fixture-discovery","optional-fwp-20-second-crosscheck"]});
   if(url.pathname!=="/live"&&url.pathname!=="/log")return json({error:"not found"},404);
   const date=url.searchParams.get("date")||"2026-11-11";
   if(!validDate(date))return json({error:"Unsupported matchday"},400);
